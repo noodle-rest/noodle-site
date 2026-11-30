@@ -1,0 +1,26 @@
+---
+title: Noodle 1.0.1
+description: A maintenance release that fixes a clipboard freeze with wl-copy on Linux and a layout issue in the collection switcher.
+date: 2026-11-30
+author:
+  name: Carlos Montecinos
+  title: Developer
+  url: https://github.com/wilfredinni
+  picture: https://github.com/wilfredinni.png
+tags:
+  - release
+---
+
+Noodle 1.0.1 is a small maintenance release. It fixes two problems in the terminal UI and does not change how collections, requests, or the CLI work.
+
+## Copying with wl-copy no longer freezes Noodle
+
+On Linux systems that use `wl-copy` for the clipboard, copying text from Noodle could freeze the application. Noodle now runs clipboard commands with their output and error streams ignored, so the copy returns control to the TUI. If a clipboard command fails, Noodle still tries the next available method, as before. Thank you to the contributor who reported and fixed this in [#296](https://github.com/noodle-rest/noodle/pull/296).
+
+## A steady marker in the collection switcher
+
+The collection switcher marks the active collection with a dot. When a collection name or path was long, the column that holds this marker could collapse. The marker column now keeps its width.
+
+## Install or upgrade
+
+Run `noodle update` for a standalone install, or `brew upgrade noodle` once the Homebrew formula carries 1.0.1. Check the installed version with `noodle --version`. [GitHub release](https://github.com/noodle-rest/noodle/releases/tag/v1.0.1) · [Updating Noodle](/docs/getting-started/installation/#updating)
