@@ -15,7 +15,7 @@ Noodle 1.0.1 is a small maintenance release. It fixes two problems in the termin
 
 ## Copying with wl-copy no longer freezes Noodle
 
-On Linux systems that use `wl-copy` for the clipboard, copying text from Noodle could freeze the application. Noodle now runs clipboard commands with their output and error streams ignored, so the copy returns control to the TUI. If a clipboard command fails, Noodle still tries the next available method, as before. Thank you to the contributor who reported and fixed this in [#296](https://github.com/noodle-rest/noodle/pull/296).
+On Linux systems that use `wl-copy` for the clipboard, copying text from Noodle could freeze the application. Noodle now runs clipboard commands with their output and error streams ignored, so the copy returns control to the TUI. If a clipboard command fails, Noodle still tries the next available method, as before. Thank you to [@Ox7C5](https://github.com/Ox7C5), who reported the freeze in [#295](https://github.com/noodle-rest/noodle/issues/295) and fixed it in [#296](https://github.com/noodle-rest/noodle/pull/296).
 
 ## A steady marker in the collection switcher
 
