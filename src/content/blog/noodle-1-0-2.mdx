@@ -1,0 +1,24 @@
+---
+title: Noodle 1.0.2
+description: Text fields in the terminal UI now hold values longer than 1,000 characters.
+date: 2026-12-01
+author:
+  name: Carlos Montecinos
+  title: Developer
+  url: https://github.com/wilfredinni
+  picture: https://github.com/wilfredinni.png
+tags:
+  - release
+---
+
+Noodle 1.0.2 fixes one problem in the terminal UI. It does not change how collections, requests, or the CLI work.
+
+## Longer values in text fields
+
+Text fields in the TUI stopped at 1,000 characters. If you pasted a long token, certificate, or other value into the environment editor, Noodle silently dropped everything after that limit. Variable-aware fields, which include environment values, the URL bar, headers, parameters, and auth fields, now accept up to 16,384 characters. The fields in the cookie jar's add and edit form now accept up to 4,096 characters.
+
+Thank you to [@Ox7C5](https://github.com/Ox7C5), who reported the limit in [#297](https://github.com/noodle-rest/noodle/issues/297) and fixed it in [#298](https://github.com/noodle-rest/noodle/pull/298).
+
+## Install or upgrade
+
+Run `noodle update` for a standalone install, or `brew upgrade noodle` once the Homebrew formula carries 1.0.2. Check the installed version with `noodle --version`. [GitHub release](https://github.com/noodle-rest/noodle/releases/tag/v1.0.2) · [Updating Noodle](/docs/getting-started/installation/#updating)
