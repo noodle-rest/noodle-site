@@ -1,0 +1,30 @@
+---
+title: Noodle 1.0.3
+description: Move between the response filter and its results with Tab, and get body focus back after an overlay closes.
+date: 2026-12-07
+author:
+  name: Carlos Montecinos
+  title: Developer
+  url: https://github.com/wilfredinni
+  picture: https://github.com/wilfredinni.png
+tags:
+  - release
+---
+
+Noodle 1.0.3 makes the response Body filter work from the keyboard from start to finish. It does not change how collections, requests, or the CLI work.
+
+## Reach filtered results with Tab
+
+Press **/** in the focused Body tab to filter a response with JSONPath in Source or with text search in Visual. Before this release, focus stayed in the filter input after the results appeared, so you could not scroll a long list of matches without the mouse.
+
+Now, while the filter is open, **Tab** and **Shift+Tab** move focus between the filter and its results. Scroll the matches with the usual body keys, then press **Tab** again or **/** to go back and refine the expression. The filter stays visible the whole time, and **Escape** still closes it. The footer shows the Tab and Escape hints in both places, so you can see where focus is.
+
+Thank you to [@Ox7C5](https://github.com/Ox7C5), who reported the problem in [#299](https://github.com/noodle-rest/noodle/issues/299).
+
+## Body focus after overlays
+
+When you close an overlay, such as the command palette or the help overlay, the response body gets keyboard focus back. A response or filter result that arrives while an overlay is open no longer takes focus from that overlay.
+
+## Install or upgrade
+
+Run `noodle update` for a standalone install, or `brew upgrade noodle` once the Homebrew formula carries 1.0.3. Check the installed version with `noodle --version`. [GitHub release](https://github.com/noodle-rest/noodle/releases/tag/v1.0.3) · [Updating Noodle](/docs/getting-started/installation/#updating)

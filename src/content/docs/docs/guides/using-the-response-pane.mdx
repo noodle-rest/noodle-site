@@ -109,7 +109,9 @@ Use **↑**/**↓** to select rows and **Return**, **Space**, or a click to expa
 
 Press **/** in Visual to search labels and values. Search is literal and
 case-insensitive, highlights matches, and keeps surrounding structure visible.
-**Escape** clears the filter. Copying from Visual returns the original body.
+**Escape** clears the filter. While the search is open, **Tab** and
+**Shift+Tab** move focus between the search input and the matching rows.
+Copying from Visual returns the original body.
 Unsupported or malformed bodies show a message directing you back to Source.
 Bodies larger than 5 MiB require choosing **view body** before rendering.
 
@@ -182,6 +184,10 @@ covers jar management, sending rules, storage, and CLI commands.
 When the Body tab is focused in **Source** and contains valid JSON, press
 **/** to enter a JSONPath expression. Noodle replaces the displayed body
 with the matching values and reports invalid expressions inline.
+
+Press **Tab** or **Shift+Tab** to move focus from the filter to the matching
+values, then scroll them with the usual body keys. Press **Tab** again or
+**/** to return to the filter. **Escape** closes the filter.
 
 ## Errors
 
