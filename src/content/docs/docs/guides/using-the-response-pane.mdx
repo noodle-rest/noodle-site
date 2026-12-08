@@ -118,6 +118,23 @@ Bodies larger than 5 MiB require choosing **view body** before rendering.
 Hide the main sidebar with **Ctrl+B** to give the response more room. **g** then
 **s** reopens and focuses it; Tab navigation skips it while hidden.
 
+## Streaming responses
+
+Noodle renders text bodies while chunks arrive. The response header shows
+`connecting`, `streaming` with the received size, `closed`, `cancelled`, or
+`error`. Filtering, copying, folds, scroll position, and the **Cookies** tab
+keep working while the stream is open.
+
+Server-Sent Events (`text/event-stream`) are parsed as they arrive. Press **m**
+on the **Body** tab to switch between the raw stream and a Visual view with one
+row per event: arrival time, event, ID, and data. Noodle does not reconnect a
+closed event stream.
+
+Event streams and responses without `Content-Length` stop retaining data after
+64 MiB or 100,000 events, and a notice appears. Noodle keeps reading the stream.
+Save file refuses a truncated or cancelled body. Cancelling a send keeps the
+bytes received so far.
+
 ## Folding JSON Responses in Source
 
 Use **Ctrl+G** to toggle the JSON block at the cursor, or click a fold marker in

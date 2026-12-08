@@ -299,6 +299,7 @@ the `.yml` extension.
 | `--body` | `false` | Include the redacted response body in human output |
 | `--headers` | `false` | Include redacted response headers in human output |
 | `--cookies` | `false` | Include received-cookie metadata with masked values in human output |
+| `--stream` | `false` | Write the body to stdout as it arrives, or one NDJSON line per Server-Sent Event |
 | `--noproxy` | `false` | Force direct connections for this invocation |
 | `--insecure` | `false` | Disable TLS certificate verification for this invocation |
 | `--json` | `false` | Write a JSON result envelope |
@@ -319,6 +320,11 @@ are redacted, received-cookie values are masked, and terminal controls are escap
 Unknown server payload data remains visible. Binary bodies show a reminder to use
 `--output` instead. `--json` still writes one envelope, including received-cookie
 metadata with masked values when present, regardless of these flags.
+
+Add `--stream` to write the body to stdout as it arrives. It cannot be combined
+with `--json`, `--output`, `--body`, `--headers`, or `--cookies` (exit `2`). Press
+**Ctrl+C** or send SIGTERM to end a running request with exit `130`. See
+[stream a response](/docs/guides/automation/#stream-a-response) for the output contract.
 
 ## Environment set
 

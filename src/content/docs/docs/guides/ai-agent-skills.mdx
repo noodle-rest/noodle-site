@@ -213,6 +213,12 @@ that downloads are unredacted. Binary JSON results contain metadata only;
 body captures/assertions cannot parse them as JSON. Binary timeline and Runner
 details retain no downloadable body.
 
+Agents can pipe a body as it arrives with `noodle request run <id> --collection
+<dir> --stream`. Server-Sent Events become one redacted NDJSON line per event;
+other bodies are original, unredacted bytes. `--stream` rejects `--json` and
+`--output`, Ctrl+C exits `130`, and a closed reader exits `141`. See
+[stream a response](/docs/guides/automation/#stream-a-response).
+
 Agents can add declarative response assertions for status, timing,
 case-insensitive headers, and JSON body paths. Failed HTTP responses or
 assertions make run commands exit nonzero. Human output does not print raw

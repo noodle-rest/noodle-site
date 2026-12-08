@@ -203,6 +203,41 @@ normalized `contentType`, and optional `filename`. Collection runs and Runner
 details retain binary metadata only. Status/header/time expressions still work;
 JSON body captures and assertions fail clearly for binary responses.
 
+## Stream a response
+
+```bash
+noodle request run events/watch --collection ./api --stream
+```
+
+`request run --stream` writes the response body to stdout as it arrives instead
+of printing a summary. For Server-Sent Events (`text/event-stream`), each event
+becomes one NDJSON line:
+
+```json
+{"event":"message","data":"hello","id":"1","timeMs":42}
+```
+
+`event` defaults to `message`, `id` is the last event ID (empty when none),
+multiline `data` is joined with newlines, `retry` appears only when the server
+sends it, and `timeMs` counts from the request start. Known secrets in `event`,
+`id`, and `data` are redacted. Other content types are written as original,
+unredacted bytes, like `--output`. When stdout is a terminal, Noodle escapes
+terminal control characters; pipes and files receive the bytes unchanged. A slow
+reader pauses the download instead of growing memory.
+
+`--stream` cannot be combined with `--json`, `--output`, `--body`, `--headers`,
+or `--cookies`; the command exits `2` before sending. Event streams and responses
+without `Content-Length` stop retaining data after 64 MiB or 100,000 events, but
+Noodle keeps writing; captures, assertions, post scripts, and tests then use the
+retained part. In stream mode, a completed failure writes the human summary to
+stderr, and a closed stdout reader exits `141`. Without `--stream`, `--json`
+buffers the full body and adds a redacted `events` array for SSE responses.
+Noodle never reconnects an event stream automatically.
+
+Press **Ctrl+C** (SIGINT) or send SIGTERM during any `request run` to end the
+request cleanly with exit `130`. Bytes already received stay in the result;
+`--json` reports `cancelled: true`. A second signal exits at once.
+
 ## Pass response values forward
 
 Use [Capture and reuse values](/docs/guides/captures/) to pass IDs or tokens between requests in one ordered run. Separate manual sends require explicit persistence to share values.

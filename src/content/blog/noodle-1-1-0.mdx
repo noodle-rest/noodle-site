@@ -1,0 +1,52 @@
+---
+title: Noodle 1.1.0
+description: Watch response bodies arrive, read Server-Sent Events one row at a time, and pipe streams from the CLI with request run --stream.
+date: 2026-12-08
+author:
+  name: Carlos Montecinos
+  title: Developer
+  url: https://github.com/wilfredinni
+  picture: https://github.com/wilfredinni.png
+tags:
+  - release
+---
+
+Noodle 1.1.0 adds streaming responses. The response pane shows a body while it arrives, Server-Sent Events get their own view, and the CLI can pipe a stream to other tools as it comes in.
+
+## Watch a response arrive
+
+Noodle now reads response bodies incrementally. Text appears in the response pane while chunks arrive, with updates throttled to keep the terminal responsive. The header tells you where the stream is: **connecting**, **streaming** with the size received so far, **closed**, **cancelled**, or **error**. In a narrow pane, lower-priority header badges drop out first.
+
+You do not have to wait for the end to work with the body. Folds, scroll position, and the **Cookies** tab stay available while the stream is open. If you cancel the send, Noodle keeps the bytes it already received and records the cancelled entry in the timeline as before.
+
+## Server-Sent Events
+
+Responses with `text/event-stream` are parsed as the WHATWG specification defines, including multiline data, IDs, retry values, and comments. Press **m** on the **Body** tab to switch between the raw stream and a Visual view with one row for each event: arrival time, event name, ID, and data. Noodle does not reconnect a closed event stream automatically.
+
+Long-running streams do not grow without limit. In the TUI, the Runner, and `request run --stream`, Noodle stops retaining an event stream or a response without `Content-Length` after 64 MiB or 100,000 events, shows a notice, and keeps reading. Bodies with a declared `Content-Length` are retained in full as before. Save As refuses a truncated body, so you never save a partial file by mistake.
+
+## Stream from the CLI
+
+`noodle request run` has a new `--stream` option:
+
+```bash
+noodle request run streaming/sse --collection ./dev/collection --stream
+```
+
+It writes the body to stdout as it arrives. For Server-Sent Events, each event becomes one NDJSON line, with known secrets redacted:
+
+```json
+{"event":"tick","data":"{\"n\":2}","id":"2","timeMs":307.87}
+```
+
+Other bodies are written as received; when stdout is a terminal, Noodle escapes control characters. A slow reader pauses the download instead of filling memory.
+
+`--stream` cannot be combined with `--json`, `--output`, `--body`, `--headers`, or `--cookies`; that mistake exits `2` before anything is sent. Without `--stream`, `--json` still buffers the full response and now adds a parsed `events` array for SSE responses.
+
+## Stop a request cleanly
+
+Press **Ctrl+C** or send SIGTERM during `noodle request run` to end the request and exit `130`. If a stream's stdout reader closes, for example when `head` exits, Noodle exits `141`. See [Stream a response](/docs/guides/automation/#stream-a-response) for the full contract.
+
+## Try it locally
+
+The local development server now has SSE and slow chunked endpoints, with matching requests in `dev/collection/streaming/`. Run `bun run dev:server` from a Noodle checkout, then run the command above.
