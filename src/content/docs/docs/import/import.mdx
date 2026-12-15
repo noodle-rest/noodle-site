@@ -104,6 +104,7 @@ collection, folder, or request pre scripts. Compatible request test events becom
 Noodle tests; collection and folder test events remain unconverted with warnings.
 OAuth 1.0a and OAuth 2.0 configuration map to Noodle's matching auth types;
 review imported signing methods, grant types, endpoints, and token placement.
+Collection-level auth becomes the new collection's `settings.yml` auth.
 
 ## Insomnia
 
@@ -118,6 +119,16 @@ folder, and request hooks without exposing script source. Compatible request
 `preRequestScript` and `afterResponseScript` become pre and post scripts; workspace
 or group hooks and standalone test resources remain unconverted.
 Supported OAuth 1.0a and OAuth 2.0 fields map to Noodle's matching auth types.
+
+## Auth when importing into an existing collection
+
+New requests from OpenAPI, Swagger, and Insomnia inherit auth unless the source
+sets it. OpenAPI operations without declared security inherit; `security: []`,
+an empty requirement, or a requirement Noodle cannot map imports as no auth.
+When you import into an existing collection, Noodle copies the source collection
+auth, or `none` when the source has none, to the imported top-level folders and
+requests that would inherit. Imported requests never send the destination
+collection's credentials.
 
 ## Script compatibility
 

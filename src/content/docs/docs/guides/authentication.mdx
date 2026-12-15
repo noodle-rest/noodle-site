@@ -5,8 +5,8 @@ description: Keep credentials out of request files while configuring bearer, OAu
 
 import AuthInheritanceDiagram from "../../../../components/docs/AuthInheritanceDiagram.astro";
 
-Authentication can live on one request or flow down from a folder. In either
-case, keep credentials in environment variables and declare sensitive values
+Authentication can live on one request or flow down from a folder or the whole
+collection. In every case, keep credentials in environment variables and declare sensitive values
 as secrets so collection files stay safe to share.
 
 ## Authenticate a request
@@ -18,8 +18,9 @@ Save with **Ctrl+S**, then send with **Ctrl+Return**.
 
 Check the response status and the **Network** tab for authentication events.
 A `401` or `403` usually requires checking the token, permissions, or selected
-environment. For shared auth, configure the folder's **Auth** tab and set child
-requests to inherit. The sections below describe each supported scheme.
+environment. For shared auth, configure **F4** → collection **Auth** or a
+folder's **Auth** tab; requests inherit it by default. The sections below
+describe each supported scheme.
 
 <AuthInheritanceDiagram />
 
@@ -203,11 +204,34 @@ Noodle instead.
 
 ## Inheritance
 
-Auth can be defined on a folder or a request. A request with `type: inherit`
-uses the nearest ancestor folder with non-`none` auth. A folder with omitted
-auth or `type: none` does not stop the search. Folders do not accept
-`type: inherit`. Explicit request auth overrides folder auth; omitted request
-auth or request `type: none` opts out for that request.
+Auth can be defined on the collection, a folder, or a request. Requests and
+folders inherit by default: omitted `auth` and `auth: { type: inherit }` mean
+the same thing. Noodle uses the first auth it finds in this order: the request,
+folders from the nearest to the outermost, then the collection `settings.yml`.
+`type: none` on a request or folder sends no auth and stops the search.
+
+Set collection auth in **F4** → collection **Auth**, or in `settings.yml`:
+
+```yaml
+auth:
+  type: bearer
+  token: $API_TOKEN
+```
+
+Collection auth accepts the same fields as request auth, except `type: inherit`.
+
+### Upgrading older collections
+
+Before Noodle 1.1.1, omitted request auth meant no auth, and folder
+`type: none` did not stop inheritance. The first time Noodle 1.1.1 or later
+loads an older collection, it rewrites it once so every request keeps the auth
+it had: requests without auth under a folder with auth get
+`auth: { type: none }`, folder `auth: { type: none }` is removed, and
+`settings.yml` gets `schema_version: 2`. Review and commit these changes, and do
+not remove `schema_version`. Older Noodle versions reject a `settings.yml` that
+contains `schema_version` or `auth`. `collection run --dry-run`,
+`collection list`, `collection inspect`, and read-only browse mode do not
+rewrite files.
 
 See [Folders and inheritance](/docs/guides/using-folders/) for the interactive workflow
 and [Collection YAML](/docs/reference/collection-format/#auth) for the

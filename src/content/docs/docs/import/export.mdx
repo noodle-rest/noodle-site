@@ -58,7 +58,7 @@ Noodle-specific TLS settings and OS-vault credentials are not translated into
 OpenAPI or Postman output.
 
 Postman output uses its matching `ntlm`, `awsv4`, `oauth1`, and `oauth2` auth
-representations. OAuth configuration is preserved, but cached OAuth 2 tokens
+representations and includes collection-level auth. OAuth configuration is preserved, but cached OAuth 2 tokens
 and generated OAuth 1 signatures are not exported. XML bodies use Postman's raw
 XML representation. Discovery-backed OAuth 2 must supply every endpoint required
 by the selected grant before Postman export; Postman has no discovery field.

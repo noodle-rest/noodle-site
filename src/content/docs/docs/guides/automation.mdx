@@ -232,6 +232,14 @@ Noodle keeps writing; captures, assertions, post scripts, and tests then use the
 retained part. In stream mode, a completed failure writes the human summary to
 stderr, and a closed stdout reader exits `141`. Without `--stream`, `--json`
 buffers the full body and adds a redacted `events` array for SSE responses.
+
+NDJSON responses (`application/x-ndjson` or `application/ndjson`) stream
+unchanged with `--stream`. In `--json`, they add an `items` array with one entry
+per non-blank line: `{ "line": number, "value": any }`, or
+`{ "line": number, "invalid": true, "error": string, "text": string }` for a line
+that does not parse. Items are parsed from the redacted body, and known secrets
+in decoded strings and keys are redacted again. `collection run --json` results
+carry the same `items`.
 Noodle never reconnects an event stream automatically.
 
 Press **Ctrl+C** (SIGINT) or send SIGTERM during any `request run` to end the

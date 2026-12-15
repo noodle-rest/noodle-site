@@ -95,6 +95,11 @@ when a filename is occupied. Saves never overwrite files. After saving,
 Configure these shortcuts in **F4 → Global → Keyboard** or with
 `response_save_file` and `response_open_file` in `keybinds.yml`.
 
+Press **Ctrl+Alt+B** on a binary Body tab to copy the body as base64, up to
+1 MiB; truncated or cancelled bodies are refused. **Ctrl+Alt+D** copies the
+status, content type, size, and filename. Both actions are also in the command
+palette and next to **Save file**.
+
 Downloads contain original server data without diagnostic redaction. Binary
 timeline history and Runner details keep redacted metadata only, with no
 download, preview, or open action. History says “Binary body was not retained.”
@@ -114,6 +119,27 @@ case-insensitive, highlights matches, and keeps surrounding structure visible.
 Copying from Visual returns the original body.
 Unsupported or malformed bodies show a message directing you back to Source.
 Bodies larger than 5 MiB require choosing **view body** before rendering.
+Wherever Noodle shows less than the full body, a notice says how much is hidden
+and how to get it.
+
+## NDJSON responses
+
+NDJSON responses (`application/x-ndjson` or `application/ndjson`) show one value
+per line in Source. Press **m** for a Visual view with one row per line, updated
+as lines arrive. Invalid lines are marked `INVALID` with their parse error, a
+notice counts them, and the other lines still parse. The JSONPath filter treats
+the valid lines as an array.
+
+## Large values
+
+JSON strings longer than 64 Ki characters appear as a compact placeholder in
+Source and Visual, such as `<base64 · 2.4MB · image/png?>` or
+`<string · 812.0KB>`. Noodle recognizes base64 and data URIs and guesses the
+type from the first decoded bytes; `?` marks a guess. On the value's line or
+row, press **Return** to expand it, **Ctrl+Alt+Y** to copy the original string,
+or **Ctrl+Alt+V** to save it to a file (base64 is decoded). Placeholders are
+display-only: copying the body, the JSONPath filter, captures, assertions,
+scripts, and history all read the original value.
 
 Hide the main sidebar with **Ctrl+B** to give the response more room. **g** then
 **s** reopens and focuses it; Tab navigation skips it while hidden.
@@ -194,7 +220,7 @@ covers jar management, sending rules, storage, and CLI commands.
 
 | Key | Action |
 |-----|--------|
-| **Ctrl+Alt+B** | Copy response body to clipboard (OSC52, works over SSH) |
+| **Ctrl+Alt+B** | Copy response body to clipboard (OSC52, works over SSH); binary bodies copy as base64 up to 1 MiB |
 
 ## Filter JSON with JSONPath
 

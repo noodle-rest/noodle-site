@@ -39,9 +39,13 @@ listed, reflecting your current custom keybinds.
 | `Ctrl+T`             | Open theme picker                                    |
 | `Ctrl+E`             | Edit request in overlay                              |
 | `Ctrl+Alt+E`         | Edit request YAML in overlay                         |
-| `Ctrl+Alt+B`         | Copy text response body                              |
+| `Ctrl+Alt+B`         | Copy response body (binary: base64, up to 1 MiB)     |
 | `Ctrl+Alt+S`         | Save live binary response file (Body tab focused)     |
 | `Ctrl+Alt+O`         | Open that binary response after saving (Body tab focused) |
+| `Ctrl+Alt+D`         | Copy binary response metadata (Body tab focused)     |
+| `Return`             | Expand or hide the large value on the cursor line or selected row (Body tab focused) |
+| `Ctrl+Alt+Y`         | Copy the original large value (Body tab focused)     |
+| `Ctrl+Alt+V`         | Save the large value to a file; base64 is decoded (Body tab focused) |
 | `/`                  | JSONPath in Source or text search in Visual (Body tab focused) |
 | `Tab` / `Shift+Tab`  | Switch between the open Body filter and its results |
 | `m`                  | Toggle Source / Visual (Body tab focused) |
@@ -212,6 +216,8 @@ When a code editor has focus (JSON/XML bodies, YAML, or inline JavaScript):
 | `Ctrl+Z`       | Undo editable content       |
 | `Ctrl+Shift+Z` | Redo editable content       |
 | `Shift+Return` | Insert newline while editing |
+| `Home` / `End` | Start / end of the current line (`Shift` selects) |
+| `Ctrl+Home` / `Ctrl+End` | Start / end of the buffer (`Shift` selects) |
 
 Response bodies are read-only, but their JSON fold controls remain available.
 Bulk fold and unfold actions are configurable in Settings under **Shortcuts**
@@ -350,6 +356,9 @@ theme_picker: ctrl+t
 layout_toggle: ctrl+l
 pane_expand: f2
 response_copy_body: ctrl+alt+b
+response_copy_metadata: ctrl+alt+d
+response_value_copy: ctrl+alt+y
+response_value_save: ctrl+alt+v
 response_query: /
 response_body_view: m
 request_find: ctrl+f

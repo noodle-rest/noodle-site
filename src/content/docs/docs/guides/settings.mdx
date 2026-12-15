@@ -92,6 +92,13 @@ sends and `request run` do not automatically run these hooks. Unassign a hook
 before renaming or deleting its request, or deleting its containing folder,
 in the TUI. See [Collection Runner](/docs/guides/collection-runner/#setup-and-teardown).
 
+### Auth
+
+Set the default authentication for every request that inherits it. **Auth**
+reuses the request auth editor and saves to `auth` in `settings.yml`. Requests
+and folders inherit it unless they set their own auth or **None**. See
+[Authentication](/docs/guides/authentication/#inheritance).
+
 ### Scripts
 
 Edit **Collection Pre Script**, **Collection Post Script**, and **Collection Tests**

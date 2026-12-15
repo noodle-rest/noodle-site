@@ -326,8 +326,8 @@ body: |-
 
 | Type        | Fields                                                          | Description                                    |
 | ----------- | --------------------------------------------------------------- | ---------------------------------------------- |
-| `none`      | None                                                            | No auth (omit `auth` field entirely)           |
-| `inherit`   | None                                                            | Use nearest parent folder's auth               |
+| `none`      | None                                                            | Send no auth and stop inheritance              |
+| `inherit`   | None                                                            | Inherit folder or collection auth (same as omitting `auth`) |
 | `bearer`    | `token`                                                         | Bearer token auth                              |
 | `basic`     | `user`, `pass`                                                  | Basic auth                                     |
 | `ntlm`      | `username`, `password`, optional `domain`, `workstation`       | Connection-bound server NTLMv2 auth            |
@@ -559,19 +559,26 @@ records produce a test script error, and later blocks are still invoked.
   have no additional effect, descendants cannot remove inherited tags, and a
   root-level `folder.yml` is ignored.
 - **Headers**: Folder headers merge additively. Request's headers win on same key.
-- **Auth**: Requests with `type: inherit` use nearest ancestor folder's auth. Walk tree from child up.
+- **Auth**: Omitted `auth` and `type: inherit` inherit. Noodle uses the first
+  auth found on the request, then folders from the nearest to the outermost,
+  then collection `settings.yml`. `type: none` sends no auth and stops the
+  search. See [Authentication](/docs/guides/authentication/#inheritance).
 
 ## Collection Settings (`settings.yml`)
 
 Single file at collection root:
 
 ```yaml
+schema_version: 2
 collection_id: 123e4567-e89b-42d3-a456-426614174000
 name: Payments API
 description: |-
   Requests for the payments platform.
 timeline_max_entries: 50
 environment: development
+auth:
+  type: bearer
+  token: $api_token
 cookies:
   enabled: true
 proxy:
@@ -592,6 +599,8 @@ tls:
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |
+| `schema_version` | integer | Written by Noodle after the one-time auth upgrade. Keep it; see [upgrading older collections](/docs/guides/authentication/#upgrading-older-collections). |
+| `auth` | object | Optional default auth for every request that inherits it. Accepts the request [auth](#auth) fields except `type: inherit`. |
 | `collection_id` | UUID string | Generated credential-vault namespace. Preserve it when moving a collection; do not copy it into another collection. |
 | `scripts` | object | Optional inline or external `pre`/`post` blocks; collection scripts run before folder and request scripts in both phases. |
 | `tests` | string | Optional inline or external tests that run before descendant test blocks. |

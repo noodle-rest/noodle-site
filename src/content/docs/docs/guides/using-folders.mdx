@@ -14,7 +14,8 @@ everything inside them.
 Open an initialized collection and press **Ctrl+Alt+N** to create a folder.
 Create requests inside it, or use **Ctrl+E** on an existing request to change its
 folder. Select the folder and edit its **Headers** or **Auth** tab, then save
-with **Ctrl+S**. Set a child's auth to **Inherit** when it should use folder auth.
+with **Ctrl+S**. Requests inherit folder auth by default; choose **None** on a
+child that should send no auth.
 Send that child request to verify the shared configuration.
 
 Use the folder context menu to open the [Collection Runner](/docs/guides/collection-runner/)
@@ -65,11 +66,12 @@ reveals empty script and test tabs, while populated tabs remain visible:
 Headers and auth set on a folder apply to all requests inside it: no
 need to repeat config on every request.
 
-Set `auth: { type: inherit }` on a request to use the nearest ancestor
-folder with non-`none` auth. Omitted folder auth and folder `type: none` are
-skipped; they do not block an outer ancestor's auth. Folders do not accept
-`type: inherit`. Omitted request auth or request `type: none` disables auth
-for that request.
+Requests and folders inherit auth by default; the folder **Auth** tab offers
+and defaults to **Inherit**. Noodle uses the first auth it finds on the request,
+then folders from the nearest to the outermost, then the collection. `type: none`
+on a request or folder sends no auth and stops the search. See
+[Authentication](/docs/guides/authentication/#inheritance) for collection auth
+and the one-time upgrade of older collections.
 
 Folder scripts and tests run once for each applicable request. Save changes
 with **Ctrl+S**. See [Scripting](/docs/guides/pre-request-scripting/#author-scripts-in-the-tui)
