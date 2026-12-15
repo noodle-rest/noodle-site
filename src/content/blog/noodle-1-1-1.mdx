@@ -1,0 +1,64 @@
+---
+title: "Noodle 1.1.1: Collection Auth and Large Payloads"
+description: Set authentication once for a whole collection, read NDJSON one line at a time, and keep very large JSON values and binary bodies under control.
+date: 2026-12-15
+author:
+  name: Carlos Montecinos
+  title: Developer
+  url: https://github.com/wilfredinni
+  picture: https://github.com/wilfredinni.png
+tags:
+  - release
+---
+
+Noodle 1.1.1 lets you set authentication once for a whole collection, and it makes large and unusual response bodies easier to read and copy. It also changes how existing collections store auth, so read the upgrade section before you open one.
+
+## Auth for the whole collection
+
+Open **F4** → collection **Auth**, or add `auth` to `settings.yml`, to give every request in the collection the same credentials:
+
+```yaml
+auth:
+  type: bearer
+  token: $API_TOKEN
+```
+
+Requests and folders now inherit by default. Noodle searches the request, then folders from the nearest to the outermost, then the collection, and uses the first auth it finds. `type: none` on a request or folder sends no auth and stops the search, so a public health check can opt out in one line. The folder **Auth** tab offers and defaults to **Inherit**.
+
+New requests follow the same rule. Requests from the TUI, `noodle request create`, and OpenAPI, Swagger, and Insomnia imports inherit unless the source sets auth.
+
+Postman import and export now keep collection-level auth. When you import into an existing collection, Noodle copies the source collection auth, or `none`, to the imported top-level folders and requests, so imported requests never send the destination collection's credentials. `collection inspect` does not print collection auth.
+
+## Upgrading existing collections
+
+Before this release, a request without `auth` sent no auth. The first time Noodle 1.1.1 loads an older collection, it rewrites it once so every request keeps the auth it had:
+
+- Requests without auth under a folder with auth get `auth: { type: none }`.
+- Folder `auth: { type: none }` is removed.
+- `settings.yml` gets `schema_version: 2`.
+
+Review and commit these changes. Older Noodle versions reject a `settings.yml` that has `schema_version` or `auth`, so upgrade everyone who shares the collection. See [Authentication](/docs/guides/authentication/#upgrading-older-collections) for details.
+
+## NDJSON responses
+
+Responses with `application/x-ndjson` or `application/ndjson` now show one value per line. Press **m** for a Visual view with one row per line, updated as lines arrive. Invalid lines are marked `INVALID` with their parse error, a notice counts them, and the other lines still parse. The JSONPath filter treats the valid lines as an array.
+
+From the CLI, `noodle request run --stream` writes NDJSON lines unchanged, and `--json` adds a parsed `items` array with one entry per line. An invalid line appears as `{ line, invalid: true, error, text }`.
+
+## Large values and binary bodies
+
+A JSON string longer than 64 Ki characters, such as an embedded image, now appears as a compact placeholder in Source and Visual:
+
+```text
+<base64 · 2.4MB · image/png?>
+```
+
+Noodle recognizes base64 and data URIs and guesses the type from the first decoded bytes. On the value's line or row, press **Return** to expand it, **Ctrl+Alt+Y** to copy it, or **Ctrl+Alt+V** to save it to a file, decoding base64 on the way. The placeholder only changes what you see: copying the body, the JSONPath filter, captures, assertions, post scripts, and tests all read the original value.
+
+Binary responses can be copied too. **Ctrl+Alt+B** copies a binary body as base64, up to 1 MiB, and **Ctrl+Alt+D** copies its status, content type, size, and filename. Both are also in the command palette and next to **Save file**.
+
+Wherever Noodle shows less than the full body, it now says how much is hidden and how to get it: the 5 MiB render guard, the stream retention limit, large value placeholders, and truncated Timeline and Runner previews.
+
+## Editor fix
+
+In the code editor, **Home** and **End** now move to the start and end of the current line, and **Shift+Home** and **Shift+End** select to them. **Ctrl+Home** and **Ctrl+End** move to the start and end of the whole buffer.
