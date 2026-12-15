@@ -96,7 +96,8 @@ request doesn't already define the same key. Requests can opt out by
 setting their own auth explicitly.
 
 Folders are also how Noodle's **auth inheritance** works: set auth once
-on a folder, and every request inside it picks it up.
+on a folder, or on the whole collection in `settings.yml`, and every request
+inside it picks it up unless it sets its own auth or `type: none`.
 
 ## Environment
 

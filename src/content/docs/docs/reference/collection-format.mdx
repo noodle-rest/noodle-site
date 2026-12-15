@@ -27,7 +27,7 @@ One request per file. Extension must be `.yml` (not `.yaml`).
 | `body`            | string  | no       | None     | Raw body content                                           |
 | `form_data`       | array   | no       | None     | Multipart form entries                                     |
 | `file_path`       | string  | no       | None     | Path to binary upload file                                 |
-| `auth`            | object  | no       | None     | Auth config (omit for no auth)                             |
+| `auth`            | object  | no       | inherit  | Auth config. Omit to inherit folder or collection auth; `type: none` sends no auth |
 | `tls`             | object  | no       | None     | Per-request TLS override; supports only `verify: true` or `verify: false` |
 | `scripts`         | object  | no       | None     | Inline JavaScript or `./file.js` references for `pre` and/or `post`      |
 | `capture`         | map     | no       | None     | Response capture objects for manual and automated runs     |
