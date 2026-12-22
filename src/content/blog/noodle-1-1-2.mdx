@@ -17,24 +17,7 @@ Noodle 1.1.2 answers three questions about a request: where the time went, why i
 
 The **Network** tab now starts with the total time, the time to first byte, and the size, then draws each phase of the request on one time axis:
 
-```text
-Time        182ms · TTFB 148ms
-Size        Wire 12.5KB · Decoded 48.0KB · gzip 3.8:1
-
-DNS         12ms     ━━━───────────────────────────────────
-Connect     24ms     ───━━━━━──────────────────────────────
-TLS         31ms     ────────━━━━━━────────────────────────
-Wait        81ms     ──────────────━━━━━━━━━━━━━━━━━───────
-Download    33ms     ───────────────────────────────━━━━━━━
-
-0ms         GET https://api.example.com/users
-67ms        Connected to 203.0.113.10:443
-67ms        TLS 1.3 · certificate issued by Example CA ·
-            expires 2027-03-01
-148ms       200 OK - 12 headers
-181ms       Body received - 49152 bytes
-182ms       Completed in 182ms
-```
+![Noodle's Network tab showing total time, size, a waterfall of DNS, connect, TLS, wait, and download, and connection events](../../assets/network.png)
 
 A long **Wait** points at the server, and a long **Download** at a large body. When a request goes through redirects or authentication exchanges, each one is listed with its own time to first byte.
 

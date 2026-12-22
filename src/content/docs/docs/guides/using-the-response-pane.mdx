@@ -53,24 +53,7 @@ authentication exchange, the list belongs to the final request.
 
 When a response completes, the **Network** tab shows where the time went:
 
-```text
-Time        182ms · TTFB 148ms
-Size        Wire 12.5KB · Decoded 48.0KB · gzip 3.8:1
-
-DNS         12ms     ━━━───────────────────────────────────
-Connect     24ms     ───━━━━━──────────────────────────────
-TLS         31ms     ────────━━━━━━────────────────────────
-Wait        81ms     ──────────────━━━━━━━━━━━━━━━━━───────
-Download    33ms     ───────────────────────────────━━━━━━━
-
-0ms         GET https://api.example.com/users
-67ms        Connected to 203.0.113.10:443
-67ms        TLS 1.3 · certificate issued by Example CA ·
-            expires 2027-03-01
-148ms       200 OK - 12 headers
-181ms       Body received - 49152 bytes
-182ms       Completed in 182ms
-```
+![Noodle's Network tab showing total time, size, a waterfall of DNS, connect, TLS, wait, and download, and connection events](../../../../assets/network.png)
 
 - **Time** is the total and the time to first byte (TTFB): from the start of the
   send to the final response headers, including OAuth token requests, redirects,
