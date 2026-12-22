@@ -112,8 +112,10 @@ Both flags also work with `collection run`.
 ## Verify the connection
 
 Send one request before running a whole collection. A response confirms that the
-connection completed; use its status and body to check API behavior. If there is
-no response, inspect **Network** and follow [connection troubleshooting](/docs/guides/troubleshooting/#a-request-fails-before-a-response).
+connection completed; use its status and body to check API behavior. The
+**Network** tab shows the server's IP address, or that the request went through the
+proxy, and the TLS version with the certificate issuer and expiry date. Disabled
+verification appears in the warning color. If there is no response, inspect **Network** and follow [connection troubleshooting](/docs/guides/troubleshooting/#a-request-fails-before-a-response).
 
 See [Global configuration](/docs/reference/configuration/) and
 [collection settings YAML](/docs/reference/collection-format/#collection-settings-settingsyml)

@@ -1,0 +1,90 @@
+---
+title: "Noodle 1.1.2: Where the Time Goes"
+description: See DNS, connect, TLS, wait, and download as a waterfall, find out why a request failed, and check the headers that were really sent.
+date: 2026-12-22
+author:
+  name: Carlos Montecinos
+  title: Developer
+  url: https://github.com/wilfredinni
+  picture: https://github.com/wilfredinni.png
+tags:
+  - release
+---
+
+Noodle 1.1.2 answers three questions about a request: where the time went, why it failed, and what was actually sent. The answers are in the response pane, and the timings are in CLI results too.
+
+## A waterfall in the Network tab
+
+The **Network** tab now starts with the total time, the time to first byte, and the size, then draws each phase of the request on one time axis:
+
+```text
+Time        182ms · TTFB 148ms
+Size        Wire 12.5KB · Decoded 48.0KB · gzip 3.8:1
+
+DNS         12ms     ━━━───────────────────────────────────
+Connect     24ms     ───━━━━━──────────────────────────────
+TLS         31ms     ────────━━━━━━────────────────────────
+Wait        81ms     ──────────────━━━━━━━━━━━━━━━━━───────
+Download    33ms     ───────────────────────────────━━━━━━━
+
+0ms         GET https://api.example.com/users
+67ms        Connected to 203.0.113.10:443
+67ms        TLS 1.3 · certificate issued by Example CA ·
+            expires 2027-03-01
+148ms       200 OK - 12 headers
+181ms       Body received - 49152 bytes
+182ms       Completed in 182ms
+```
+
+A long **Wait** points at the server, and a long **Download** at a large body. When a request goes through redirects or authentication exchanges, each one is listed with its own time to first byte.
+
+A phase that did not happen on the request's own connection has no row. A reused connection, for example, has no DNS, Connect, or TLS. Timeline details show the same view for later comparison, and older entries still load without the new values.
+
+## What compression saved
+
+For a compressed response, the response header, the **Network** tab, and timeline details show the received size, the decoded size, the encoding, and the ratio. Noodle also decodes responses that use several encodings at once, such as `gzip, br`. If the encoding is unknown, the body keeps its raw bytes and the **Network** tab says so.
+
+## Clear reasons for failures
+
+A failed request used to say "fetch failed". Now it gives the reason:
+
+```text
+fetch failed: connection refused by localhost:3000 (ECONNREFUSED)
+```
+
+The same goes for a host that was not found, an expired certificate, and other connection and TLS problems. [Troubleshooting](/docs/guides/troubleshooting/#a-request-fails-before-a-response) lists what to check for each one.
+
+For requests that do connect, the **Network** tab shows the server's IP address, whether the connection was reused, and the TLS version with the certificate issuer and expiry date. Redirects list the method change, dropped body, and removed headers.
+
+## The headers that were sent
+
+The **Headers** tab now lists the headers that were sent below the ones received. That includes the headers Noodle adds, such as `Host` and `Accept-Encoding`. Secrets are hidden, and timeline entries keep the list too.
+
+## Timings in the CLI
+
+`noodle request run --headers` prints a `Transfer:` section after the headers:
+
+```text
+Transfer:
+  Time: 11ms · TTFB 9ms
+  Legs: 302 6.1ms → 200 1.6ms
+  Size: Wire 1.3KB · Decoded 11.1KB · gzip 8.6:1
+  Phases: DNS 0.3ms · Connect 0.2ms · TLS not available · Download 0.5ms
+```
+
+With `--json`, `request run` and `collection run` add `timings` and `transfer` to each response, so a script or CI job can track them. See [Timings and transfer size](/docs/guides/automation/#timings-and-transfer-size) for the fields.
+
+## A new HTTP transport
+
+To measure these phases, Noodle now sends requests through its own HTTP/1.1 connections instead of Bun `fetch`. Default headers, header names as you wrote them, proxy behavior, TLS settings, and connection reuse stay the same. Two details differ: headers Noodle adds itself use conventional casing, and the connection of a followed redirect is closed instead of kept idle.
+
+## Fixes
+
+- A secret with spaces or a line break around it is now removed from headers when a redirect leads to another origin, and hidden wherever its trimmed value appears.
+- NTLM responses keep their original `Content-Encoding` and `Content-Length` headers, and an unknown encoding no longer makes the request fail.
+- A gzip response followed by extra non-zero bytes now fails with a decoding error.
+- The **Headers** tab shows response headers while a binary response is still downloading.
+- Timeline rows shorten URLs with wide characters, such as Chinese or emoji, to the space they really take.
+- The transitive `semver` dependency is updated to a patched version.
+
+If your CI pins a Noodle version, check it. Noodle 1.1.1 and later upgrade a collection's `settings.yml` in a way that [older versions reject](/docs/guides/authentication/#upgrading-older-collections), so the pinned version should be at least 1.1.1.

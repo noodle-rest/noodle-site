@@ -32,8 +32,8 @@ checks; **Console** shows script and test logs when available. For a live binary
 | Tab | Content |
 |-----|---------|
 | **Body** | Source/Visual text views, supported image previews, or binary file metadata |
-| **Headers** | Response headers sorted alphabetically |
-| **Network** | Live request, authentication, redirect, response, and failure events |
+| **Headers** | Received headers, then the headers that were sent, sorted alphabetically |
+| **Network** | Timings, transfer size, and live connection, authentication, redirect, response, and failure events |
 | **Timeline** | History of every send for this request |
 | **Cookies** | Cookies sent on the final request leg and received in the final response |
 | **Results** | Script, capture, assertion, and test outcomes from the latest manual send |
@@ -43,6 +43,59 @@ The Network tab updates while a request is sending. OAuth 2 token acquisition,
 refresh, and browser authorization status appear as authentication events
 without exposing token values. Events are retained in timeline entries, so you
 can inspect the trace again after the response is complete.
+
+The **Headers** tab lists received headers first. Under **Sent**, it shows the
+headers of the request as it left Noodle, including the ones Noodle adds, such as
+`Host` and `Accept-Encoding`, with known secrets hidden. After a redirect or an
+authentication exchange, the list belongs to the final request.
+
+## Timings and connection details
+
+When a response completes, the **Network** tab shows where the time went:
+
+```text
+Time        182ms · TTFB 148ms
+Size        Wire 12.5KB · Decoded 48.0KB · gzip 3.8:1
+
+DNS         12ms     ━━━───────────────────────────────────
+Connect     24ms     ───━━━━━──────────────────────────────
+TLS         31ms     ────────━━━━━━────────────────────────
+Wait        81ms     ──────────────━━━━━━━━━━━━━━━━━───────
+Download    33ms     ───────────────────────────────━━━━━━━
+
+0ms         GET https://api.example.com/users
+67ms        Connected to 203.0.113.10:443
+67ms        TLS 1.3 · certificate issued by Example CA ·
+            expires 2027-03-01
+148ms       200 OK - 12 headers
+181ms       Body received - 49152 bytes
+182ms       Completed in 182ms
+```
+
+- **Time** is the total and the time to first byte (TTFB): from the start of the
+  send to the final response headers, including OAuth token requests, redirects,
+  and authentication exchanges.
+- **Legs** appears when the request needed more than one exchange, such as a
+  redirect. It lists each status with its own time to first byte.
+- **Size** compares the bytes received with the decoded body, plus the encoding and
+  ratio. Noodle decodes `gzip`, `deflate`, `br`, and `zstd`. A body with an unknown
+  encoding keeps its raw bytes, and the tab says so.
+- The waterfall covers the final exchange. **Wait** is the time the server took to
+  answer. **Earlier** covers the exchanges before the final one.
+
+A phase that did not happen on the request's own connection has no row. A reused
+connection has no DNS, Connect, or TLS row, an IP address has no DNS row, plain
+HTTP has no TLS row, and through a proxy only the TLS handshake with the target is
+shown.
+
+The events below the waterfall name the server's IP address, or say that the
+connection was reused, and give the TLS version with the certificate issuer and
+expiry date. Through a proxy, Noodle does not show an address. Redirect events
+list what changed: the method, a dropped body, and removed headers.
+
+The response header above the tabs also shows the received and decoded sizes when
+the pane is wide enough. Timeline details show the same timings; older entries
+load without them.
 
 ## Results
 
@@ -234,10 +287,12 @@ values, then scroll them with the usual body keys. Press **Tab** again or
 
 ## Errors
 
-Errors display inline in the response pane for:
+Errors display inline in the response pane with the reason and its error code,
+such as `connection refused by localhost:3000 (ECONNREFUSED)`, for:
 
 - Unreachable servers
 - DNS failures
+- TLS and certificate failures
 - Timeouts
 - Malformed responses
 

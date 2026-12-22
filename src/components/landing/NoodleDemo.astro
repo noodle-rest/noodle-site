@@ -236,9 +236,18 @@ const footerHints: Record<string, string[][]> = {
                         {tab === "Network" && (
                           <>
                             <p class="network-note">Illustrative network timings</p>
+                            <dl class="network-metrics">
+                              <dt>Time</dt><dd>{example.duration}ms · TTFB {example.duration - 1}ms</dd>
+                              <dt>Size</dt><dd>{formatSize(bytes)} · not compressed</dd>
+                            </dl>
+                            <dl class="network-metrics network-waterfall">
+                              <dt>Wait</dt><dd><span>{example.duration - 1}ms</span><i class="wait" aria-hidden="true" /></dd>
+                              <dt>Download</dt><dd><span>1ms</span><i class="download" aria-hidden="true" /></dd>
+                            </dl>
                             <ol class="network-log">
                               <li><span>0ms</span><code>{example.method} {url}</code></li>
-                              <li><span>{example.duration}ms</span><code>{example.status}</code></li>
+                              <li><span>1ms</span><code>Reused connection</code></li>
+                              <li><span>{example.duration - 1}ms</span><code>{example.status}</code></li>
                               <li><span>{example.duration}ms</span><code>Body received · {bytes} bytes</code></li>
                               <li><span>{example.duration}ms</span><code>Completed in {example.duration}ms</code></li>
                             </ol>
@@ -945,13 +954,19 @@ const footerHints: Record<string, string[][]> = {
   .timeline-url { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .timeline-timing { color: var(--demo-text-muted); white-space: nowrap; }
   .network-note { padding: calc(var(--demo-line) / 2) 1ch; color: var(--demo-text-muted); }
+  .network-metrics { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 0 1ch; margin: 0 0 var(--demo-line); padding: 0 1ch; color: var(--demo-text-muted); font-variant-numeric: tabular-nums; }
+  .network-metrics dd { margin: 0; }
+  .network-waterfall dd { display: grid; grid-template-columns: 7ch minmax(0, 1fr); align-items: center; gap: 1ch; color: var(--demo-text); }
+  .network-waterfall i { height: 2px; }
+  .network-waterfall .wait { background: linear-gradient(to right, var(--demo-info) 98%, var(--demo-border-subtle) 98%); }
+  .network-waterfall .download { background: linear-gradient(to right, var(--demo-border-subtle) 98%, var(--demo-success) 98%); }
   .network-log { list-style: none; padding: 0 1ch; }
-  .network-log li { display: grid; grid-template-columns: 7ch minmax(0, 1fr); gap: 1ch; }
+  .network-log li { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 1ch; }
   .network-log li > span { color: var(--demo-text-muted); font-variant-numeric: tabular-nums; }
   .network-log code { font: inherit; overflow-wrap: anywhere; }
   .network-log li:first-child { color: var(--demo-primary); }
-  .network-log li:nth-child(3) { color: var(--demo-text-muted); }
-  .network-log li:nth-child(2) { color: var(--demo-status); }
+  .network-log li:is(:nth-child(2), :nth-child(4)) { color: var(--demo-text-muted); }
+  .network-log li:nth-child(3) { color: var(--demo-status); }
   .network-log li:last-child { color: var(--demo-success); }
   .terminal-foot { justify-content: space-between; gap: 2ch; min-height: 44px; }
   .footer-context { display: flex; flex: 1; min-width: 0; gap: 1ch; overflow-x: auto; }

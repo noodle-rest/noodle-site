@@ -43,19 +43,32 @@ See [Environments and secrets](/docs/guides/using-environments/) for setup.
 
 ## A request fails before a response
 
+The error says why the request failed and usually ends with a code, such as
+`host not found: api.example.test (ENOTFOUND)`. Through a proxy, a connection
+error is about the proxy, and a certificate error can come from the proxy or the
+server.
+
 | Symptom | Check next |
 | --- | --- |
-| DNS or unreachable-host error | Confirm the resolved URL, hostname, VPN, and network access. Check the selected environment. |
-| Connection refused | Confirm the API server is listening on the URL's host and port. |
-| Timeout | Check the server and network, then the request's timeout setting. A larger timeout will not fix a wrong host. |
-| Proxy connection or authentication error | Check global and collection proxy mode, bypass rules, and saved proxy credentials. |
-| Certificate verification failure | Confirm the hostname, certificate expiry, and trusted CA bundle. A custom CA bundle replaces default roots. |
+| `host not found`, `no route to`, or `network unreachable` | Confirm the resolved URL, hostname, VPN, and network access. Check the selected environment. |
+| `connection refused` or `connection closed` | Confirm the API server is listening on the URL's host and port. |
+| Timed out | Check the server and network, then the request's timeout setting. A larger timeout will not fix a wrong host. |
+| `proxy host not found`, an error that names the proxy, or `proxy CONNECT failed` | Check global and collection proxy mode, bypass rules, and saved proxy credentials. |
+| An expired, self-signed, or untrusted certificate, or one that does not match the host name | Confirm the hostname, certificate expiry, and trusted CA bundle. A custom CA bundle replaces default roots. |
+| `the server did not answer with TLS` | The port probably serves plain HTTP. Check the URL scheme and port. |
 | Client certificate failure | Check the exact destination host/port, PEM certificate and key paths, and stored passphrase. |
 
 Use [Proxies and TLS](/docs/guides/proxies-and-tls/) for network configuration.
 The **Network** tab also shows OAuth token acquisition, redirects, and handshake
 events. For an HTTP `401` or `403`, the server did respond: check
 [Authentication](/docs/guides/authentication/) and the selected credential source.
+
+## A request is slow
+
+Open **Response → Network** and compare the waterfall rows. A long **DNS**,
+**Connect**, or **TLS** row points at the network or proxy, a long **Wait** at the
+server, a long **Download** at a large body, and a long **Earlier** at redirects
+or authentication. See [timings and connection details](/docs/guides/using-the-response-pane/#timings-and-connection-details).
 
 ## A capture, assertion, or script fails
 

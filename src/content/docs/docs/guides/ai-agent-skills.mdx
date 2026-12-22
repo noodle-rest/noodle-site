@@ -220,6 +220,11 @@ other bodies are original, unredacted bytes. `--stream` rejects `--json` and
 NDJSON responses add a parsed `items` array with one entry per line. See
 [stream a response](/docs/guides/automation/#stream-a-response).
 
+Agents can tell a slow server from a slow connection with `response.timings` in
+`--json` results, and compare received and decoded sizes with `response.transfer`.
+Failed connections name their reason and error code in `error`. See
+[timings and transfer size](/docs/guides/automation/#timings-and-transfer-size).
+
 Agents can add declarative response assertions for status, timing,
 case-insensitive headers, and JSON body paths. Failed HTTP responses or
 assertions make run commands exit nonzero. Human output does not print raw

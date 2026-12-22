@@ -297,7 +297,7 @@ the `.yml` extension.
 | `--env/-e <name>` | Collection `settings.yml` environment | Select the environment |
 | `--output/-o <file>` | No file | Save original received bytes to a new destination |
 | `--body` | `false` | Include the redacted response body in human output |
-| `--headers` | `false` | Include redacted response headers in human output |
+| `--headers` | `false` | Include redacted response headers, timings, and transfer size in human output |
 | `--cookies` | `false` | Include received-cookie metadata with masked values in human output |
 | `--stream` | `false` | Write the body to stdout as it arrives, or one NDJSON line per Server-Sent Event |
 | `--noproxy` | `false` | Force direct connections for this invocation |
@@ -319,7 +319,9 @@ These flags only add human-readable sections. Known secrets and sensitive header
 are redacted, received-cookie values are masked, and terminal controls are escaped.
 Unknown server payload data remains visible. Binary bodies show a reminder to use
 `--output` instead. `--json` still writes one envelope, including received-cookie
-metadata with masked values when present, regardless of these flags.
+metadata with masked values when present, regardless of these flags. See
+[timings and transfer size](/docs/guides/automation/#timings-and-transfer-size)
+for the `Transfer:` section that `--headers` adds.
 
 Add `--stream` to write the body to stdout as it arrives. It cannot be combined
 with `--json`, `--output`, `--body`, `--headers`, or `--cookies` (exit `2`). Press

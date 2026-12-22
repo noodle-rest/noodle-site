@@ -184,6 +184,51 @@ visible. Binary bodies show a reminder to use `--output`. These flags do not
 change success criteria or the single `--json` envelope; JSON response results
 also include received-cookie metadata with masked values when present.
 
+### Timings and transfer size
+
+`--headers` also prints a `Transfer:` section:
+
+```text
+Transfer:
+  Time: 11ms · TTFB 9ms
+  Legs: 302 6.1ms → 200 1.6ms
+  Size: Wire 1.3KB · Decoded 11.1KB · gzip 8.6:1
+  Phases: DNS 0.3ms · Connect 0.2ms · TLS not available · Download 0.5ms
+```
+
+In `--json`, each response of `request run` and `collection run` can carry the same
+data in `timings` and `transfer`. Times are milliseconds and sizes are bytes:
+
+```json
+{
+  "timeMs": 8.95,
+  "timings": {
+    "ttfbMs": 7.39,
+    "downloadMs": 0.5,
+    "dnsMs": 0.28,
+    "connectMs": 0.18,
+    "legs": [
+      { "status": 302, "ttfbMs": 5.09, "dnsMs": 0.6, "connectMs": 0.5 },
+      { "status": 200, "ttfbMs": 1.06, "dnsMs": 0.28, "connectMs": 0.18 }
+    ]
+  },
+  "transfer": { "wireBytes": 1330, "decodedBytes": 11381, "encoding": "gzip" }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `timings.ttfbMs` | Send start to the final response headers, including OAuth token requests, redirects, and authentication exchanges |
+| `timings.downloadMs` | Final response headers to the last body byte |
+| `timings.dnsMs`, `connectMs`, `tlsMs` | Connection phases of the final exchange |
+| `timings.legs` | One entry per exchange, only when there was more than one |
+| `transfer.wireBytes`, `decodedBytes` | Body size as received and after decompression |
+| `transfer.encoding` | `Content-Encoding` of an encoded body |
+| `transfer.undecoded` | `true` when the encoding is unknown and the body keeps the raw bytes |
+
+Treat every field as optional. A phase that did not happen on the request's own
+connection is absent, never `0`: for example, a reused connection has no phases.
+
 ## Download a response
 
 ```bash
@@ -462,7 +507,7 @@ jobs:
 
       - uses: noodle-rest/setup-noodle@v1
         with:
-          version: v0.11.0
+          version: v1.1.2
 
       - name: Validate collection
         run: noodle collection audit ./my-api

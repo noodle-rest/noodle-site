@@ -87,6 +87,12 @@ averages. Legacy entries without the flag remain readable.
 | `bodyRef` | object | Reference to a gzip sidecar for a body larger than 10 KB |
 | `timeMs` | number | Response time in milliseconds |
 | `size` | number | Response body size in bytes |
+| `timings` | object | Optional time to first byte, download time, connection phases, and per-exchange `legs`, in milliseconds |
+| `transfer` | object | Optional `wireBytes`, `decodedBytes`, `encoding`, and `undecoded` |
+| `sentHeaders` | map | Optional redacted headers of the final request, including the ones Noodle adds |
+
+`timings` and `transfer` use the [same fields as CLI results](/docs/guides/automation/#timings-and-transfer-size).
+Entries saved before Noodle 1.1.2 do not have these three fields.
 
 ### Script diagnostics
 
@@ -122,7 +128,9 @@ New timeline entries resolve ordinary environment variables and redact declared
 environment secrets, proxy/TLS secrets, request credentials, OAuth tokens and
 signatures, and known captured secrets. Response status text, headers, bodies,
 assertion results, script and test diagnostics and logs, network messages, and errors
-receive known-secret redaction.
+receive known-secret redaction. Network messages include the server's IP address
+and TLS certificate issuer, unless a known secret holds that host; a proxy's
+address is not recorded.
 Sensitive headers such as `Set-Cookie` are masked by field, and body redaction
 happens before compression into sidecars. The live response view stays available
 for inspection.
@@ -156,5 +164,6 @@ Agents and scripts can analyze timeline data:
 - **Average response time**: Exclude entries with `cancelled: true`, then sum `response.timeMs` / response count
 - **Success rate**: Exclude entries with `cancelled: true`, then count successful responses / completed attempts
 - **Recent errors**: Filter entries where `error` is present
+- **Slow phases**: Compare `response.timings` across entries; skip entries without it
 - **Response size trend**: Compare `response.size` across entries
 - **Environment usage**: Which `envName` was used per entry
