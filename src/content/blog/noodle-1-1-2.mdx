@@ -69,5 +69,8 @@ To measure these phases, Noodle now sends requests through its own HTTP/1.1 conn
 - The **Headers** tab shows response headers while a binary response is still downloading.
 - Timeline rows shorten URLs with wide characters, such as Chinese or emoji, to the space they really take.
 - The transitive `semver` dependency is updated to a patched version.
+- `tough-cookie` 6.1.1 applies the `__Host-` and `__Secure-` cookie prefix rules in any letter case.
+- Release binaries are built with Bun 1.4.5, which includes security fixes for HTTP, TLS, DNS, and Zstandard. It checks custom root certificates more strictly, so some legacy ones may be rejected.
+- Saving a request quotes text that other YAML tools could read as a date, such as `2026-13-45`.
 
 If your CI pins a Noodle version, check it. Noodle 1.1.1 and later upgrade a collection's `settings.yml` in a way that [older versions reject](/docs/guides/authentication/#upgrading-older-collections), so the pinned version should be at least 1.1.1.
