@@ -63,6 +63,8 @@ To measure these phases, Noodle now sends requests through its own HTTP/1.1 conn
 
 ## Fixes
 
+- Release binaries are about a quarter smaller. For example, the macOS arm64 download goes from 131 MB to 98 MB.
+- On Windows, running several commands at once on the same collection no longer fails with `EPERM: operation not permitted, rename`. This could happen the first time a newer Noodle opened an older collection.
 - A secret with spaces or a line break around it is now removed from headers when a redirect leads to another origin, and hidden wherever its trimmed value appears.
 - NTLM responses keep their original `Content-Encoding` and `Content-Length` headers, and an unknown encoding no longer makes the request fail.
 - A gzip response followed by extra non-zero bytes now fails with a decoding error.
@@ -70,7 +72,7 @@ To measure these phases, Noodle now sends requests through its own HTTP/1.1 conn
 - Timeline rows shorten URLs with wide characters, such as Chinese or emoji, to the space they really take.
 - The transitive `semver` dependency is updated to a patched version.
 - `tough-cookie` 6.1.1 applies the `__Host-` and `__Secure-` cookie prefix rules in any letter case.
-- Release binaries are built with Bun 1.5.0, which includes security fixes for HTTP, TLS, DNS, and Zstandard. Downloads are about 50 MB larger because Bun itself grew. Bun also checks custom root certificates more strictly, so some legacy ones may be rejected.
+- Release binaries are built with Bun 1.5.0, which includes security fixes for HTTP, TLS, DNS, and Zstandard. Bun also checks custom root certificates more strictly, so some legacy ones may be rejected.
 - Saving a request quotes text that other YAML tools could read as a date, such as `2026-13-45`.
 
 If your CI pins a Noodle version, check it. Noodle 1.1.1 and later upgrade a collection's `settings.yml` in a way that [older versions reject](/docs/guides/authentication/#upgrading-older-collections), so the pinned version should be at least 1.1.1.
