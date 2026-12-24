@@ -1,0 +1,82 @@
+---
+// Three hanging curves, four lights on each. The New Year swaps the middle four for 2027.
+const width = 368
+const droop = 46
+const colors = ["--demo-error", "--accent", "--color-green", "--accent"]
+const spots = [0.13, 0.375, 0.625, 0.87]
+const lights = [0, 1, 2].flatMap((curve) =>
+  spots.map((t, index) => ({
+    x: 24 + width * (curve + t),
+    y: 4 * t * (1 - t) * droop,
+    color: colors[index],
+    digit: curve === 1 ? "2027"[index] : undefined,
+    flag: colors[index % 2 ? 0 : 1],
+  })),
+)
+---
+
+<div class="festive-lights" aria-hidden="true">
+  <svg viewBox="0 0 1152 104">
+    <path class="noodle" d={`M24 0${[0, 1, 2].map((curve) => `q${width / 2} ${droop * 2} ${width} 0`).join("")}`} />
+    {lights.map(({ x, y, color, digit, flag }) => (
+      <g transform={`translate(${x} ${y})`}>
+        <g class:list={{ "christmas-only": digit }}>
+          <rect fill="var(--border-hover)" x="-6" y="-1" width="12" height="12" rx="3" />
+          <path fill={`var(${color})`} d="M-8 10H8C15 18 14 30 0 41C-14 30 -15 18 -8 10Z" />
+        </g>
+        {digit && (
+          <g class="new-year-only">
+            <path fill={`var(${flag})`} d="M-27 -3H27V56L0 44L-27 56Z" />
+            <text y="33">{digit}</text>
+          </g>
+        )}
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .festive-lights {
+    position: absolute;
+    inset: -1px 1.5rem auto;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  :global(html:not([data-festive])) .festive-lights {
+    display: none;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  .noodle {
+    fill: none;
+    stroke: var(--noodle);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  text {
+    fill: var(--bg);
+    font-family: var(--font-display);
+    font-size: 38px;
+    text-anchor: middle;
+  }
+
+  @media (max-width: 1100px) {
+    .festive-lights {
+      inset-inline: 0.625rem;
+    }
+  }
+
+  @media (max-width: 680px) {
+    /* Phones show the middle curve only. */
+    svg {
+      width: 288%;
+      margin-left: -94%;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import ThemeSelect from "./ThemeSelect.astro"
 import { Image } from "astro:assets"
+import FestiveHat from "./festive/FestiveHat.astro"
 import krakenLogo from "../assets/noodle/logo-kraken-neutral.svg"
 ---
 
@@ -17,6 +18,7 @@ import krakenLogo from "../assets/noodle/logo-kraken-neutral.svg"
         fetchpriority="high"
         decoding="async"
       />
+      <svg class="brand-mark brand-hat" viewBox="0 0 512 512" aria-hidden="true"><FestiveHat transform="translate(258 84) scale(2.05) rotate(6)" /></svg>
       <span class="brand-name">noodle</span>
     </a>
 
@@ -76,6 +78,7 @@ import krakenLogo from "../assets/noodle/logo-kraken-neutral.svg"
   }
 
   .wordmark {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
@@ -89,6 +92,12 @@ import krakenLogo from "../assets/noodle/logo-kraken-neutral.svg"
     height: 38px;
     flex: none;
     object-fit: contain;
+  }
+
+  .brand-hat {
+    position: absolute;
+    left: 0;
+    overflow: visible;
   }
 
   .brand-name {

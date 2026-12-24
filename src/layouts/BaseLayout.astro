@@ -40,6 +40,14 @@ const jsonLd = structuredData
   <head>
     <meta charset="utf-8" />
     <ThemeProvider />
+    <script is:inline>
+      // Holiday decorations end by themselves on January 10, 2027. After that, revert the commit that added them.
+      (() => {
+        const now = new Date()
+        if (now < new Date(2026, 11, 27)) document.documentElement.dataset.festive = "christmas"
+        else if (now < new Date(2027, 0, 10)) document.documentElement.dataset.festive = "new-year"
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seoTitle}</title>
     <meta name="description" content={description} />
@@ -112,6 +120,11 @@ const jsonLd = structuredData
         width: 100%;
         display: flex;
         flex-direction: column;
+      }
+
+      html:not([data-festive="christmas"]) .christmas-only,
+      html:not([data-festive="new-year"]) .new-year-only {
+        display: none;
       }
 
       :is(h1, h2, h3) {

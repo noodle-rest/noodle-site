@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content"
 import InstallPill from "../InstallPill.astro"
+import FestiveLights from "../festive/FestiveLights.astro"
 import NoodleDemo from "./NoodleDemo.astro"
 
 interface Props {
@@ -15,6 +16,7 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
 ---
 
 <header class="hero">
+  <FestiveLights />
   <div class="hero-grid">
     <div class="hero-copy">
       <h1>API workflows,<br /><em>untangled.</em></h1>
@@ -49,9 +51,14 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
 
 <style>
   .hero {
+    position: relative;
     width: min(100%, 1200px);
     margin-inline: auto;
     padding: clamp(3.5rem, 8vw, 7rem) 1.5rem 0;
+  }
+
+  :global([data-festive]) .hero {
+    padding-top: calc(clamp(3.5rem, 8vw, 7rem) + 1.5rem);
   }
 
   .hero-grid {
@@ -197,6 +204,10 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
   @media (max-width: 680px) {
     .hero {
       padding: 3rem 1rem 0;
+    }
+
+    :global([data-festive]) .hero {
+      padding-top: 6.25rem;
     }
   }
 </style>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  transform: string
+}
+---
+
+{/* Drawn for the middle of the brim at 0,0. BaseLayout shows the hat that matches the date. */}
+<g transform={Astro.props.transform}>
+  <g class="christmas-only">
+    <path fill="var(--demo-error)" d="M-44 -6C-42 -48 -18 -88 20 -88C54 -88 70 -62 74 -32C60 -48 48 -52 38 -46C44 -34 46 -20 44 -6Z" />
+    <circle fill="var(--ivory)" cx="74" cy="-24" r="14" />
+    <rect fill="var(--ivory)" x="-54" y="-14" width="108" height="26" rx="13" />
+  </g>
+  <g class="new-year-only" transform="scale(0.85)">
+    <path fill="var(--noodle)" d="M0 -98L44 6Q0 20 -44 6Z" />
+    <path fill="var(--ivory)" d="M-14 -65L22 -46L31 -25L-23 -43ZM-31 -25L39 -6L44 6Q36 10 25 12L-40 -3Z" />
+    <circle fill="var(--demo-error)" cx="0" cy="-98" r="13" />
+  </g>
+</g>
