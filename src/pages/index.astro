@@ -9,14 +9,20 @@ const [latestRelease] = await getArticles("release")
 
 const capabilities = [
   ["Requests", "URL, params, headers, body, and auth", "/docs/guides/using-the-request-pane/"],
+  ["Authentication", "OAuth, bearer, API key, AWS SigV4, and NTLM, set once per collection", "/docs/guides/authentication/"],
   ["Responses", "Text, image previews, binary downloads, headers, cookies, and results", "/docs/guides/using-the-response-pane/"],
   ["Collections", "Folders, inherited context, and Git-friendly files", "/docs/guides/collections/"],
   ["Environments", "Switchable variables and secure values", "/docs/guides/using-environments/"],
-  ["Transport", "Proxy, TLS, mTLS, and authentication", "/docs/guides/proxies-and-tls/"],
+  ["History", "Earlier sends saved with each request, known secrets masked", "/docs/guides/using-the-response-pane/#timeline"],
+  ["cURL and code", "Paste a cURL command as a request, or turn a request into client code", "/docs/guides/using-the-request-pane/#importing-and-generating-code"],
   ["Portability", "Import OpenAPI, Swagger, Postman, and Insomnia. Export OpenAPI and Postman.", "/docs/import/import/"],
-  ["Chaining", "Capture response values and reuse them in later requests", "/docs/guides/captures/"],
-  ["Automation", "GitHub Actions setup, CLI exit codes, and JSON or JUnit reports", "/docs/guides/automation/"],
+  ["Transport", "Proxy, TLS, and mTLS", "/docs/guides/proxies-and-tls/"],
+  ["Cookies", "A cookie jar for each collection, sent and updated for you", "/docs/guides/cookies/"],
+  ["Streaming", "Watch Server-Sent Events and NDJSON as they arrive", "/docs/guides/using-the-response-pane/#streaming-responses"],
   ["Visualization", "Search and explore JSON or XML responses as trees and tables", "/docs/guides/using-the-response-pane/#source-and-visual"],
+  ["Chaining", "Capture response values and reuse them in later requests", "/docs/guides/captures/"],
+  ["Assertions", "Check status, headers, timing, and JSON values without code", "/docs/guides/assertions/"],
+  ["Automation", "GitHub Actions setup, CLI exit codes, and JSON or JUnit reports", "/docs/guides/automation/"],
 ]
 
 const site = Astro.site ?? Astro.url
