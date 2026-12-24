@@ -12,11 +12,8 @@ const capabilities = [
   ["Responses", "Text, image previews, binary downloads, headers, cookies, and results", "/docs/guides/using-the-response-pane/"],
   ["Collections", "Folders, inherited context, and Git-friendly files", "/docs/guides/collections/"],
   ["Environments", "Switchable variables and secure values", "/docs/guides/using-environments/"],
-  ["Scripting", "Inline pre/post processing, seeded test data, and explicit persistence", "/docs/guides/pre-request-scripting/"],
   ["Transport", "Proxy, TLS, mTLS, and authentication", "/docs/guides/proxies-and-tls/"],
   ["Portability", "Import OpenAPI, Swagger, Postman, and Insomnia. Export OpenAPI and Postman.", "/docs/import/import/"],
-  ["Testing", "Response assertions, scripted tests, and JSON Schema validation", "/docs/guides/scripted-tests/"],
-  ["Collection Runner", "Ordered runs, tag filters, and CSV or JSON iteration data", "/docs/guides/collection-runner/"],
   ["Chaining", "Capture response values and reuse them in later requests", "/docs/guides/captures/"],
   ["Automation", "GitHub Actions setup, CLI exit codes, and JSON or JUnit reports", "/docs/guides/automation/"],
   ["Visualization", "Search and explore JSON or XML responses as trees and tables", "/docs/guides/using-the-response-pane/#source-and-visual"],
@@ -149,6 +146,106 @@ const homeStructuredData = {
       </div>
     </section>
 
+    <section class="features" aria-labelledby="scripting-title">
+      <header>
+        <div><span class="section-kicker">Scripts and tests</span><h2 id="scripting-title">JavaScript <em>before and after.</em></h2></div>
+        <p style="text-wrap: balance">Change a request before it goes out, use what comes back, then test it.</p>
+      </header>
+
+      <div class="feature-grid mirrored">
+        <article>
+          <div class="feature-copy">
+            <h3><a href="/docs/guides/pre-request-scripting/">Script the request<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
+            <p>Sign or change it before it goes.</p>
+          </div>
+          <div class="feature-proof scripting">
+            <svg viewBox="0 0 480 292" role="img" aria-label="A pencil labeled Pre script writing a signature">
+              <path class="ink" d="M52 238C66 176 96 170 92 214S112 262 130 222S156 206 160 236S186 256 214 246" />
+              <g transform="translate(216 246) rotate(-44)">
+                <path class="soft" d="M0 0L52 -34V34ZM244 -34H264V34H244Z" />
+                <path d="M0 0L20 -13V13ZM52 -34H244V34H52Z" />
+                <path class="mid" d="M264 -34H280Q300 -34 300 -14V14Q300 34 280 34H264Z" />
+                <text x="148" y="8">Pre script</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <article>
+          <div class="feature-copy">
+            <h3><a href="/docs/guides/pre-request-scripting/#process-a-response">Script the response<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
+            <p>Save a value for the next request.</p>
+          </div>
+          <div class="feature-proof scripting ticket">
+            <svg viewBox="0 0 664 292" role="img" aria-label="A 200 OK response drawn as a ticket, with a stub reading user_id 42 torn off to keep">
+              <path d="M62 54H422V238H62Q44 238 44 220V162a16 16 0 0 0 0 -32V72Q44 54 62 54Z" />
+              <path class="perforation" d="M422 64V238" />
+              <g class="start">
+                <text x="88" y="102" font-size="22">Post script</text>
+                <text x="88" y="156" font-size="38">200 OK</text>
+                <text x="88" y="202" font-size="22">{'{ "id": 42, … }'}</text>
+              </g>
+              <g transform="translate(14 -6) rotate(9 440 238)">
+                <path d="M440 54H582Q600 54 600 72V130a16 16 0 0 0 0 32V220Q600 238 582 238H440Z" />
+                <path class="perforation" d="M440 64V238" />
+                <text x="520" y="134" font-size="24">user_id</text>
+                <text x="520" y="176" font-size="34">42</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <article>
+          <div class="feature-copy">
+            <h3><a href="/docs/guides/collection-runner/">Run them all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
+            <p>In order, once per CSV or JSON row.</p>
+          </div>
+          <div class="feature-proof scripting">
+            <svg viewBox="0 0 480 292" role="img" aria-label="A train labeled Runner pulling requests as wagons">
+              <path class="track" d="M-400 262H900" />
+              {["", "fetch", "delete"].map((name, index) => (
+                <g transform={`translate(${-140 + index * 130})`}>
+                  <rect class="mid" x="110" y="210" width="24" height="8" /><rect class="soft" y="150" width="116" height="78" rx="14" />
+                  <circle class="mid" cx="28" cy="238" r="19" /><circle class="hole" cx="28" cy="238" r="7" />
+                  <circle class="mid" cx="88" cy="238" r="19" /><circle class="hole" cx="88" cy="238" r="7" />
+                  <text class="light" x="58" y="196" font-size="18">{name}</text>
+                </g>
+              ))}
+              <path class="mid" d="M396 124L388 74H432L424 124ZM446 228L482 254H426V228Z" />
+              <rect x="250" y="72" width="86" height="156" rx="14" /><rect class="hole" x="266" y="90" width="54" height="46" rx="9" />
+              <rect class="mid" x="240" y="58" width="106" height="18" rx="8" /><rect x="320" y="122" width="136" height="106" rx="26" />
+              <text x="388" y="184">Runner</text>
+              <circle class="mid" cx="286" cy="234" r="27" /><circle class="hole" cx="286" cy="234" r="10" />
+              <circle class="mid" cx="350" cy="238" r="22" /><circle class="hole" cx="350" cy="238" r="8" />
+              <circle class="mid" cx="404" cy="238" r="22" /><circle class="hole" cx="404" cy="238" r="8" />
+            </svg>
+          </div>
+        </article>
+
+        <article>
+          <div class="feature-copy">
+            <h3><a href="/docs/guides/scripted-tests/">Test the response<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
+            <p>JavaScript with test() and expect().</p>
+          </div>
+          <div class="feature-proof scripting">
+            <svg viewBox="0 0 480 292" role="img" aria-label="A test paper with three check marks, 3 passed, graded A+">
+              <g class="start" transform="rotate(-5 240 180)">
+                <rect x="112" y="30" width="256" height="320" rx="16" />
+                <text x="140" y="82" font-size="27">Tests</text>
+                <path class="check" d="M140.5 128L148 135.4L160.5 119.6M140.5 174L148 181.4L160.5 165.6M140.5 220L148 227.4L160.5 211.6" />
+                <rect class="mid" x="178" y="121" width="130" height="14" rx="7" />
+                <rect class="mid" x="178" y="167" width="96" height="14" rx="7" />
+                <rect class="mid" x="178" y="213" width="150" height="14" rx="7" />
+                <text x="140" y="268" font-size="19">3 passed</text>
+              </g>
+              <circle class="soft" cx="368" cy="82" r="50" /><circle class="ring" cx="368" cy="82" r="41" />
+              <text class="light" x="369" y="95" font-size="38">A+</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="capability-section" aria-labelledby="capability-title">
       <header>
         <div><span class="section-kicker">The complete workbench</span><h2 id="capability-title">The rest of the workflow</h2></div>
@@ -212,6 +309,16 @@ const homeStructuredData = {
 
   .feature-grid article:is(:first-child, :last-child) {
     grid-column: span 7;
+  }
+
+  @media (min-width: 901px) {
+    .mirrored article:nth-child(n) {
+      grid-column: span 7;
+    }
+
+    .feature-grid.mirrored article:is(:first-child, :last-child) {
+      grid-column: span 5;
+    }
   }
 
   .feature-copy {
@@ -439,6 +546,83 @@ const homeStructuredData = {
     font-size: 26px;
   }
 
+  .scripting {
+    place-items: end center;
+    --mid: color-mix(in srgb, var(--accent) 60%, var(--bg-elevated));
+    --soft: color-mix(in srgb, var(--accent) 32%, var(--bg-elevated));
+  }
+
+  .scripting svg {
+    /* The train and its track run past the drawing to the card edges. */
+    overflow: visible;
+    fill: var(--accent);
+    font-size: 22px;
+  }
+
+  .scripting .mid {
+    fill: var(--mid);
+  }
+
+  .scripting .soft {
+    fill: var(--soft);
+  }
+
+  .scripting .hole {
+    fill: var(--bg-elevated);
+  }
+
+  .scripting :is(.ink, .track, .check) {
+    fill: none;
+    stroke: var(--mid);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .scripting .track {
+    stroke: var(--soft);
+    stroke-width: 7;
+  }
+
+  .ticket {
+    place-items: center;
+  }
+
+  .ticket svg {
+    max-width: 41.5rem;
+  }
+
+  .ticket .perforation {
+    stroke: var(--bg-elevated);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 0 17;
+  }
+
+  .scripting .check {
+    stroke: var(--bg);
+    stroke-width: 4.75;
+  }
+
+  .scripting .ring {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+  }
+
+  .scripting text {
+    fill: var(--bg);
+    text-anchor: middle;
+  }
+
+  .scripting .start text {
+    text-anchor: start;
+  }
+
+  .scripting .light {
+    fill: var(--fg);
+  }
+
   .capability-section {
     padding-block: var(--section-space);
   }
@@ -463,7 +647,7 @@ const homeStructuredData = {
     margin-bottom: 2rem;
   }
 
-  .landing .features h2 {
+  .landing :is(.features, .capability-section) h2 {
     max-width: none;
     font-size: clamp(2.4rem, 4.4vw, 3.5rem);
     letter-spacing: -0.025em;
