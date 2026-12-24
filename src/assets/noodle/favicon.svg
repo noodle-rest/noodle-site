@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="noodle">
+  <!-- drawn on a 16px grid so edges stay crisp at favicon size -->
+  <rect width="16" height="16" rx="3" fill="#181613"/>
+  <g fill="#F2C65A">
+    <path fill-rule="evenodd" d="M8 2C6 2 5 3.3 5 5v4h6V5c0-1.7-1-3-3-3zM6 5h1v2H6zM9 5h1v2H9z"/>
+    <path d="M2 10h12c0 2-1 3.3-3 4H5c-2-.7-3-2-3-4z"/>
+  </g>
+  <path d="M3.25 9V8.5C3.25 7 1.75 7 1.75 5M12.75 9V8.5C12.75 7 14.25 7 14.25 5" fill="none" stroke="#F2C65A" stroke-width="1.5"/>
+</svg>

@@ -1,14 +1,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
-import { execFile } from "node:child_process"
-import { promisify } from "node:util"
+import { crc32 } from "node:zlib"
 import sharp from "sharp"
 
 const root = new URL("..", import.meta.url).pathname
 const svgDir = join(root, "src/assets/noodle/social")
 const pngDir = join(root, "public/social")
-const embedPrompt = join(root, ".agents/skills/impeccable/scripts/embed-prompt.mjs")
-const execFileAsync = promisify(execFile)
 await Promise.all([mkdir(svgDir, { recursive: true }), mkdir(pngDir, { recursive: true })])
 
 const mark = await readFile(join(root, "src/assets/noodle/logo-kraken-dark.svg"))
@@ -150,18 +147,27 @@ const cards = [
   },
 ]
 
+function textChunk(keyword, text) {
+  const body = Buffer.from(`tEXt${keyword}\0${text}`, "latin1")
+  const chunk = Buffer.alloc(body.length + 8)
+  chunk.writeUInt32BE(body.length - 4, 0)
+  body.copy(chunk, 4)
+  chunk.writeUInt32BE(crc32(body), body.length + 4)
+  return chunk
+}
+
 for (const card of cards) {
   const svgPath = join(svgDir, `${card.name}.svg`)
   const pngPath = join(pngDir, `${card.name}.png`)
   await writeFile(svgPath, card.svg)
-  await sharp(Buffer.from(card.svg))
+  const png = await sharp(Buffer.from(card.svg))
     .png({ compressionLevel: 9, adaptiveFiltering: true, palette: true, quality: 100 })
-    .toFile(pngPath)
-  await execFileAsync(process.execPath, [
-    embedPrompt,
-    pngPath,
-    "--prompt",
-    `Origin: rendered from src/assets/noodle/social/${card.name}.svg by scripts/generate-social-images.mjs. Direction: user-selected Saffron Field with a saffron ground and navy kraken.`,
-  ])
+    .toBuffer()
+  // IEND is always the last 12 bytes of a PNG; the provenance chunk goes before it.
+  await writeFile(pngPath, Buffer.concat([
+    png.subarray(0, -12),
+    textChunk("impeccable:prompt", `Origin: rendered from src/assets/noodle/social/${card.name}.svg by scripts/generate-social-images.mjs. Direction: user-selected Saffron Field with a saffron ground and navy kraken.`),
+    png.subarray(-12),
+  ]))
   console.log(`${card.name}: ${card.width}x${card.height}`)
 }
