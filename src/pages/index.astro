@@ -206,8 +206,8 @@ const homeStructuredData = {
               <path class="ink" d="M52 238C66 176 96 170 92 214S112 262 130 222S156 206 160 236S186 256 214 246" />
               <g transform="translate(216 246) rotate(-44)">
                 <path class="soft" d="M0 0L52 -34V34ZM244 -34H264V34H244Z" />
-                <path d="M0 0L20 -13V13ZM52 -34H244V34H52Z" />
-                <path class="mid" d="M264 -34H280Q300 -34 300 -14V14Q300 34 280 34H264Z" />
+                <path d="M52 -34H244V34H52Z" />
+                <path class="mid" d="M0 0L20 -13V13ZM264 -34H280Q300 -34 300 -14V14Q300 34 280 34H264Z" />
                 <text x="148" y="8">Pre script</text>
               </g>
             </svg>
@@ -229,7 +229,7 @@ const homeStructuredData = {
                 <text x="88" y="202" font-size="22">{'{ "id": 42, … }'}</text>
               </g>
               <g transform="translate(14 -6) rotate(9 440 238)">
-                <path d="M440 54H582Q600 54 600 72V130a16 16 0 0 0 0 32V220Q600 238 582 238H440Z" />
+                <path class="mid" d="M440 54H582Q600 54 600 72V130a16 16 0 0 0 0 32V220Q600 238 582 238H440Z" />
                 <path class="perforation" d="M440 64V238" />
                 <text x="520" y="134" font-size="24">user_id</text>
                 <text x="520" y="176" font-size="34">42</text>
@@ -282,7 +282,7 @@ const homeStructuredData = {
                 <text x="140" y="268" font-size="19">3 passed</text>
               </g>
               <circle class="soft" cx="368" cy="82" r="50" /><circle class="ring" cx="368" cy="82" r="41" />
-              <text class="light" x="369" y="95" font-size="38">A+</text>
+              <text x="369" y="95" font-size="38">A+</text>
             </svg>
           </div>
         </article>
@@ -306,6 +306,7 @@ const homeStructuredData = {
         <svg class="price-tag bubble" viewBox="0 0 600 470" role="img" aria-label="A speech bubble that says: Add a GET request for user profiles. Below it: done, user-profiles.yml">
           <g transform="rotate(-6 300 220)">
             <path class="tag" d="M80 40H520Q560 40 560 80V322Q560 362 520 362H252L150 446L160 362H80Q40 362 40 322V80Q40 40 80 40Z" />
+            <path class="band" d="M40 302H560V322Q560 362 520 362H252L150 446L160 362H80Q40 362 40 322Z" />
             <text class="price"><tspan x="80" y="126">Add a GET</tspan><tspan x="80" y="198">request for</tspan><tspan x="80" y="270">user profiles.</tspan></text>
             <path class="dash" d="M82 302H518" /><text x="82" y="338">done: user-profiles.yml</text>
           </g>
@@ -530,12 +531,12 @@ const homeStructuredData = {
   }
 
   .plane .fold {
-    fill: color-mix(in srgb, var(--accent) 60%, var(--bg-elevated));
+    fill: var(--noodle);
   }
 
   .plane .trail {
     fill: none;
-    stroke: color-mix(in srgb, var(--accent) 32%, var(--bg-elevated));
+    stroke: color-mix(in srgb, var(--noodle) 55%, var(--bg-elevated));
     stroke-width: 9;
     stroke-linecap: round;
   }
@@ -551,9 +552,8 @@ const homeStructuredData = {
 
   .secret-key circle {
     fill: none;
-    stroke: var(--bg);
-    stroke-opacity: 0.35;
-    stroke-width: 1.5;
+    stroke: var(--noodle);
+    stroke-width: 8;
   }
 
   .secret-key text {
@@ -573,6 +573,7 @@ const homeStructuredData = {
   }
 
   .lens path {
+    stroke: var(--noodle);
     stroke-width: 34;
     stroke-linecap: round;
   }
@@ -587,7 +588,7 @@ const homeStructuredData = {
   }
 
   .lens .time {
-    fill: var(--accent);
+    fill: var(--noodle);
     font-size: 17px;
   }
 
@@ -603,8 +604,8 @@ const homeStructuredData = {
     fill: color-mix(in srgb, var(--accent) 22%, var(--bg-elevated));
   }
 
-  .helper .eye {
-    fill: var(--muted);
+  .team :is(.eye, circle.antenna) {
+    fill: var(--noodle);
   }
 
   .agent {
@@ -637,7 +638,8 @@ const homeStructuredData = {
     transform: translate(35px, 42.7px) scale(0.854);
   }
 
-  .team .prompt {
+  .team .agent .prompt {
+    stroke: var(--noodle);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -674,6 +676,14 @@ const homeStructuredData = {
     fill: var(--soft);
   }
 
+  .scripting :is(path.mid, circle.mid, circle.soft) {
+    fill: var(--noodle);
+  }
+
+  .scripting path.soft {
+    fill: var(--ivory);
+  }
+
   .scripting .hole {
     fill: var(--bg-elevated);
   }
@@ -684,6 +694,10 @@ const homeStructuredData = {
     stroke-width: 8;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .scripting .ink {
+    stroke: var(--noodle);
   }
 
   .scripting .track {
@@ -713,7 +727,7 @@ const homeStructuredData = {
 
   .scripting .ring {
     fill: none;
-    stroke: var(--accent);
+    stroke: var(--bg);
     stroke-width: 4;
   }
 
@@ -854,12 +868,16 @@ const homeStructuredData = {
     stroke: var(--mid);
   }
 
+  .ramen g .rim {
+    fill: var(--ivory);
+  }
+
   .ramen .yolk {
-    fill: var(--mid);
+    fill: var(--noodle);
   }
 
   .ramen .scallion {
-    stroke: color-mix(in srgb, var(--accent) 55%, var(--fg));
+    stroke: var(--noodle);
     stroke-width: 4.5;
   }
 
@@ -868,7 +886,7 @@ const homeStructuredData = {
   }
 
   .ramen .stripe {
-    stroke: var(--mid);
+    stroke: var(--noodle);
     stroke-width: 7;
   }
 
@@ -883,7 +901,7 @@ const homeStructuredData = {
   }
 
   .nori path {
-    stroke: var(--accent);
+    stroke: var(--noodle);
     stroke-width: 3;
     stroke-dasharray: 3 6;
   }
@@ -921,8 +939,8 @@ const homeStructuredData = {
     fill: var(--accent);
   }
 
-  .price-tag .ring {
-    fill: color-mix(in srgb, var(--accent) 60%, var(--bg-elevated));
+  .price-tag :is(.ring, .band) {
+    fill: var(--noodle);
   }
 
   .price-tag .hole {
@@ -949,13 +967,13 @@ const homeStructuredData = {
   }
 
   .price-tag .dash {
-    stroke: color-mix(in srgb, var(--accent) 60%, var(--bg-elevated));
+    stroke: color-mix(in srgb, var(--bg) 35%, transparent);
     stroke-width: 4;
     stroke-dasharray: 9 8;
   }
 
   .price-tag .string {
-    stroke: color-mix(in srgb, var(--accent) 55%, var(--fg));
+    stroke: var(--noodle);
     stroke-width: 8;
     stroke-linecap: round;
   }
