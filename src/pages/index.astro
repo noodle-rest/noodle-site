@@ -34,14 +34,6 @@ const requestDiff = [
   [7, "+", "  type:", "bearer"],
   [8, "+", "  token:", "$API_TOKEN"],
 ]
-const responseBody = [
-  ["", "{"],
-  ['  "id":', "42,", "syntax-green"],
-  ['  "name":', '"Ada Lovelace",'],
-  ['  "email":', '"ada@example.com",'],
-  ['  "role":', '"developer"'],
-  ["", "}"],
-]
 
 const site = Astro.site ?? Astro.url
 const homeUrl = new URL("/", site).href
@@ -99,7 +91,7 @@ const homeStructuredData = {
         <article>
           <div class="feature-copy">
             <h3><a href="/docs/reference/collection-format/">Requests are files<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
-            <p>Plain YAML, versioned in Git and reviewed beside your code.</p>
+            <p>Plain YAML, versioned in Git.</p>
           </div>
           <div class="feature-proof">
             <div class="proof-bar"><span>api/users/get.yml</span><span><span class="syntax-green">+4</span> <span class="syntax-red">-1</span></span></div>
@@ -110,37 +102,36 @@ const homeStructuredData = {
         <article>
           <div class="feature-copy">
             <h3><a href="/docs/guides/using-environments/">Secrets stay out of Git<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
-            <p>Switch environments freely. Secret values live in your OS vault.</p>
+            <p>They live in your OS vault.</p>
           </div>
-          <div class="feature-proof">
-            <ul class="environments" aria-label="Example environments">
-              <li>development</li>
-              <li class="is-active">staging <span class="syntax-green">active</span></li>
-              <li>production</li>
-            </ul>
-            <dl class="variables" aria-label="Example variables">
-              <div><dt>$base_url</dt><dd>staging.example.com</dd></div>
-              <div><dt>$API_TOKEN</dt><dd><span aria-hidden="true">••••••••</span> OS vault</dd></div>
-            </dl>
+          <div class="feature-proof secret-key">
+            <svg viewBox="0 0 470 292" role="img" aria-label="A key engraved with API_TOKEN and a hidden value">
+              <path fill-rule="evenodd" d="M203.6 118H424L446 146 424 174H410V206H386V174H366V194H342V174H203.6A92 92 0 1 1 203.6 118ZM76 146a40 40 0 1 0 80 0a40 40 0 1 0-80 0Z" />
+              <circle cx="116" cy="146" r="66" />
+              <text x="216" y="152">API_TOKEN ••••••••</text>
+            </svg>
           </div>
         </article>
 
         <article>
           <div class="feature-copy">
             <h3><a href="/docs/guides/using-the-response-pane/">See the whole exchange<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
-            <p>Body, headers, cookies, and timing, all from the keyboard.</p>
+            <p>Body, headers, cookies, timing.</p>
           </div>
-          <div class="feature-proof">
-            <div class="proof-bar"><span><span class="syntax-orange">GET</span> /users/42</span><span><span class="syntax-green">200 OK</span> 87ms</span></div>
-            <div class="response-tabs" aria-hidden="true"><span class="is-active">Body</span><span>Headers</span><span>Cookies</span><span>Timeline</span></div>
-            <pre tabindex="0" aria-label="Example response body"><code>{responseBody.map(([key, value, tone], index) => <span class="line"><i>{index + 1}</i><i></i>{key && <><span class="syntax-violet">{key}</span>{" "}</>}<span class={tone}>{value}</span></span>)}</code></pre>
+          <div class="feature-proof lens">
+            <svg viewBox="0 0 470 292" role="img" aria-label="A magnifier over a JSON response, showing 200 OK in 87 ms">
+              <text x="32" y="66">{"{"}</text><text x="51" y="100">"id": 42,</text><text x="51" y="134">"name": "Ada Lovelace",</text><text x="51" y="168">"email": "ada@example.com",</text><text x="51" y="202">"role": "developer"</text><text x="32" y="236">{"}"}</text>
+              <path d="M352 190L408 246" />
+              <circle cx="292" cy="130" r="86" />
+              <text class="status" x="292" y="134">200 OK</text><text class="time" x="292" y="162">87 ms</text>
+            </svg>
           </div>
         </article>
 
         <article>
           <div class="feature-copy">
             <h3><a href="/docs/guides/automation/">Run it anywhere<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
-            <p>The same collection in the TUI, the CLI, CI, or a coding agent.</p>
+            <p>In the TUI, the CLI, CI, or an agent.</p>
           </div>
           <div class="feature-proof">
             <dl class="commands" aria-label="Commands for each surface">
@@ -305,12 +296,9 @@ const homeStructuredData = {
   }
 
   .feature-copy p {
-    max-width: 40ch;
-    min-height: 3.1em;
     color: var(--muted);
     font-size: 1.0625rem;
     line-height: 1.55;
-    text-wrap: balance;
   }
 
   .feature-proof {
@@ -347,22 +335,12 @@ const homeStructuredData = {
   .syntax-green { color: var(--green); }
   .syntax-red { color: var(--color-red); }
 
-  .proof-bar,
-  .response-tabs {
+  .proof-bar {
     display: flex;
+    justify-content: space-between;
     gap: 1.5rem;
     padding: 0 var(--inset) 0.75rem;
     color: var(--muted);
-  }
-
-  .proof-bar {
-    justify-content: space-between;
-  }
-
-  .response-tabs .is-active {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.5em;
   }
 
   .line {
@@ -387,31 +365,63 @@ const homeStructuredData = {
   .added { background: color-mix(in srgb, var(--green) 13%, transparent); }
   .removed { background: color-mix(in srgb, var(--color-red) 13%, transparent); }
 
-  .environments li,
-  .variables > div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1rem;
-    padding: 0.375rem var(--inset);
+  .secret-key,
+  .lens {
+    display: grid;
+    place-items: center;
+    padding-block: 0;
   }
 
-  .environments {
-    color: var(--muted);
-    list-style: none;
+  :is(.secret-key, .lens) svg {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
   }
 
-  .environments .is-active {
-    color: var(--fg);
-    background: color-mix(in srgb, var(--accent) 16%, transparent);
+  .secret-key path {
+    fill: var(--accent);
   }
 
-  .variables {
-    margin-top: 1rem;
+  .secret-key circle {
+    fill: none;
+    stroke: var(--bg);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
   }
 
-  .variables dt {
-    color: var(--violet);
+  .secret-key text {
+    fill: var(--bg);
+    font-size: 17px;
+  }
+
+  .lens text {
+    fill: color-mix(in srgb, var(--muted) 62%, var(--bg-elevated));
+    font-size: 16px;
+  }
+
+  .lens :is(path, circle) {
+    fill: var(--bg-elevated);
+    stroke: var(--accent);
+    stroke-width: 20;
+  }
+
+  .lens path {
+    stroke-width: 34;
+    stroke-linecap: round;
+  }
+
+  .lens :is(.status, .time) {
+    text-anchor: middle;
+  }
+
+  .lens .status {
+    fill: var(--fg);
+    font-size: 32px;
+  }
+
+  .lens .time {
+    fill: var(--accent);
+    font-size: 17px;
   }
 
   .commands > div {
@@ -551,10 +561,6 @@ const homeStructuredData = {
   @media (max-width: 900px) {
     .feature-grid article:nth-child(n) {
       grid-column: 1 / -1;
-    }
-
-    .feature-copy p {
-      min-height: 0;
     }
 
     .landing header,
