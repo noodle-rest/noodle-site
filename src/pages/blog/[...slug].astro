@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content"
 import BaseLayout from "../../layouts/BaseLayout.astro"
-import { getArticles } from "../../lib/articles"
+import { getArticles, splitTitle } from "../../lib/articles"
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog")
@@ -14,11 +14,20 @@ export async function getStaticPaths() {
 const { post } = Astro.props
 const { Content, headings } = await render(post)
 const articleHeadings = headings.filter(({ depth }) => depth === 2)
-const relatedPosts = (await getArticles()).filter(({ id }) => id !== post.id).slice(0, 3)
+const isRelease = post.data.tags.includes("release")
+const { version, name } = splitTitle(post.data.title)
+const siblings = await getArticles(isRelease ? "release" : undefined)
+const position = siblings.findIndex(({ id }) => id === post.id)
+// Rough title width in em, a little generous, so long titles shrink to fill one line.
+const titleWidth = [...(version ? `${version} ${name}` : name)]
+  .reduce((sum, character) => sum + (/[ .,ijlt1-]/.test(character) ? 0.285 : /[A-Zmw]/.test(character) ? 0.675 : 0.53), 0)
+// One newer and two older articles, or the closest three at either end of the list.
+const start = Math.max(0, Math.min(position - 1, siblings.length - 4))
+const closest = siblings.slice(start, start + 4).filter(({ id }) => id !== post.id).slice(0, 3)
 const site = Astro.site ?? Astro.url
 const postUrl = new URL(`/blog/${post.id}/`, site)
 const modifiedDate = post.data.updatedDate ?? post.data.date
-const socialImage = post.data.tags.includes("release") ? "/social/release.png" : "/social/blog.png"
+const socialImage = isRelease ? "/social/release.png" : "/social/blog.png"
 const articleStructuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -45,10 +54,10 @@ const articleStructuredData = {
   keywords: post.data.tags.join(", "),
 }
 
-const formatDate = (date: Date) => {
+const formatDate = (date: Date, month: "long" | "short" = "long") => {
   return date.toLocaleDateString("en-US", {
     year: "numeric",
-    month: "long",
+    month,
     day: "numeric",
     timeZone: "UTC",
   })
@@ -67,34 +76,16 @@ const formatDate = (date: Date) => {
 >
   <main class="post-container">
     <header class="post-header">
-      <div class="post-meta">
-        <time datetime={post.data.date.toISOString()}>
-          {formatDate(post.data.date)}
-        </time>
-        {post.data.updatedDate && (
-          <>
-            <span class="meta-separator">·</span>
-            <span>Updated <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time></span>
-          </>
-        )}
-        {post.data.tags && post.data.tags.length > 0 && (
-          <>
-            <span class="meta-separator">·</span>
-            <div class="meta-tags">
-              {post.data.tags.map((tag) => (
-                <span class="post-tag">#{tag}</span>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-
-      <h1 class="post-title">{post.data.title}</h1>
+      <p>
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.updatedDate && <>, updated <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time></>}
+      </p>
+      <h1 style={`--width: ${titleWidth.toFixed(2)}`}>{version && <span>{version}</span>} {name}</h1>
     </header>
 
     {articleHeadings.length > 0 && (
       <aside class="article-nav">
-        <p>On this article</p>
+        <p>On this page</p>
         <nav aria-label="Article sections">
           <ol>
             {articleHeadings.map(({ slug, text }) => (
@@ -110,60 +101,31 @@ const formatDate = (date: Date) => {
     </article>
 
     {post.data.author && (
-      <div class="author-bio-card">
+      <div class="author">
         {post.data.author.picture && (
-          <img src={post.data.author.picture} alt={post.data.author.name} width="72" height="72" loading="lazy" decoding="async" class="bio-avatar" />
+          <img src={post.data.author.picture} alt="" width="56" height="56" loading="lazy" decoding="async" />
         )}
-        <div class="bio-content">
-          <span class="bio-name">
-            {post.data.author.url ? (
-              <a href={post.data.author.url} target="_blank" rel="noopener noreferrer">
-                {post.data.author.name}
-              </a>
-            ) : (
-              post.data.author.name
-            )}
-          </span>
-          {post.data.author.title && (
-            <span class="bio-subtitle">{post.data.author.title}</span>
-          )}
-          <div class="bio-buttons">
-            {post.data.author.url && (
-              <a href={post.data.author.url} target="_blank" rel="noopener noreferrer" class="bio-btn">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
-                GitHub
-              </a>
-            )}
-            <a href="mailto:carlos.w.montecinos@gmail.com" class="bio-btn">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              Email
-            </a>
-          </div>
-        </div>
+        <p>
+          <strong>{post.data.author.name}</strong>
+          {post.data.author.title}
+        </p>
+        {post.data.author.url && <a href={post.data.author.url} target="_blank" rel="noopener noreferrer">GitHub</a>}
+        <a href="mailto:carlos.w.montecinos@gmail.com">Email</a>
       </div>
     )}
 
-    {relatedPosts.length > 0 && (
-      <section class="related-articles" aria-labelledby="related-title">
-        <span>More from Noodle</span>
-        <h2 id="related-title">Continue reading</h2>
-        <ul>
-          {relatedPosts.map((relatedPost) => (
-            <li>
-              <a href={`/blog/${relatedPost.id}/`}>
-                <strong>{relatedPost.data.title}</strong>
-                <time datetime={relatedPost.data.date.toISOString()}>{formatDate(relatedPost.data.date)}</time>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <nav class="closest" aria-label={isRelease ? "Other releases" : "Other posts"}>
+      {closest.map(({ id, data }) => {
+        const { version, name } = splitTitle(data.title)
+        return (
+          <a href={`/blog/${id}/`}>
+            {version && <span>{version}</span>}
+            <strong>{name}</strong>
+            <time datetime={data.date.toISOString()}>{formatDate(data.date, "short")}</time>
+          </a>
+        )
+      })}
+    </nav>
   </main>
 </BaseLayout>
 
@@ -175,57 +137,46 @@ const formatDate = (date: Date) => {
   .post-container {
     display: grid;
     grid-template-areas:
-      "header nav"
+      "header header"
       "article nav"
-      "author nav"
-      "related nav";
-    grid-template-columns: minmax(0, 46rem) 15rem;
-    column-gap: clamp(3rem, 7vw, 6rem);
+      "author author"
+      "more more";
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: clamp(2.5rem, 7.5vw, 6rem);
     width: 100%;
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 4vw, 2.5rem) 5rem;
+    padding: clamp(4rem, 8.2vw, 6.5rem) 1.5rem 5rem;
   }
 
   .post-header {
     grid-area: header;
+    container-type: inline-size;
+    margin-bottom: 3.75rem;
+    padding-bottom: 3.75rem;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .post-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .meta-separator {
-    color: var(--border-hover);
-  }
-
-  .meta-tags {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .post-tag {
-    color: var(--coral);
-    font-weight: 600;
-  }
-
-  .post-title {
-    max-width: 14ch;
-    margin: 0 0 clamp(3rem, 7vw, 5rem);
+  .post-header h1 {
     color: var(--fg);
     font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 6rem);
+    font-size: clamp(2.5rem, calc(100cqi / var(--width)), 5.5rem);
     font-weight: 400;
-    letter-spacing: -0.05em;
-    line-height: 0.98;
-    text-wrap: balance;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .post-header h1 span {
+    color: var(--accent);
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0;
+  }
+
+  .post-header p {
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+    font-size: 1.125rem;
+    line-height: 1.55;
   }
 
   .article-nav {
@@ -233,17 +184,13 @@ const formatDate = (date: Date) => {
     top: 7rem;
     grid-area: nav;
     align-self: start;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
   }
 
   .article-nav > p {
-    margin-bottom: 0.75rem;
-    color: var(--noodle);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    color: var(--fg);
+    font-size: 1rem;
+    font-weight: 500;
   }
 
   .article-nav ol {
@@ -258,8 +205,8 @@ const formatDate = (date: Date) => {
     min-height: 44px;
     padding: 0.45rem 0;
     color: var(--muted);
-    font-size: 0.875rem;
-    line-height: 1.35;
+    font-size: 0.9375rem;
+    line-height: 1.4;
     text-decoration: none;
   }
 
@@ -270,26 +217,33 @@ const formatDate = (date: Date) => {
 
   .post-content {
     grid-area: article;
+    min-width: 0;
+    max-width: 46rem;
     font-family: var(--font-sans);
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: var(--fg);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--fg) 72%, var(--muted));
+  }
+
+  .post-content > :global(:first-child) {
+    margin-top: 0;
   }
 
   .post-content :global(p) {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.25rem;
     text-wrap: pretty;
     max-width: 70ch;
   }
 
   .post-content :global(h2) {
-    margin: 4.5rem 0 1.25rem;
+    margin: 4rem 0 1rem;
     color: var(--fg);
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 4vw, 4rem);
+    font-size: 2.5rem;
     font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
     scroll-margin-top: 7rem;
   }
 
@@ -343,10 +297,9 @@ const formatDate = (date: Date) => {
     font-family: var(--font-mono);
     font-size: 0.9em;
     background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    padding: 0.15em 0.3em;
-    border-radius: 8px;
-    color: var(--color-orange);
+    padding: 0.15em 0.35em;
+    border-radius: 5px;
+    color: var(--fg);
   }
 
   .post-content :global(pre) {
@@ -360,7 +313,6 @@ const formatDate = (date: Date) => {
 
   .post-content :global(pre code) {
     background: transparent;
-    border: none;
     padding: 0;
     border-radius: 0;
     color: inherit;
@@ -378,148 +330,95 @@ const formatDate = (date: Date) => {
     max-width: 70ch;
   }
 
-  .author-bio-card {
+  .author {
     display: flex;
     grid-area: author;
+    gap: 1rem;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1.25rem;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: 16px;
     margin-top: 4rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
   }
 
-  .bio-avatar {
-    width: 72px;
-    height: 72px;
+  .author img {
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
-    border: 1px solid var(--border);
     object-fit: cover;
   }
 
-  .bio-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-
-  .bio-name {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--fg);
-  }
-
-  .bio-name a {
-    color: inherit;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: color 0.2s;
-  }
-
-  .bio-name a:hover {
-    color: var(--accent);
-  }
-
-  .bio-subtitle {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+  .author p {
+    flex: 1;
     color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
   }
 
-  .bio-buttons {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 0.65rem;
+  .author strong {
+    display: block;
+    color: var(--fg);
+    font-size: 1.0625rem;
+    font-weight: 500;
   }
 
-  .bio-btn {
+  .author a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    gap: 0.4rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.75rem;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
-    font-weight: 500;
-  }
-
-  .bio-btn:hover {
     color: var(--fg);
-    border-color: var(--border-hover);
-    background-color: color-mix(in srgb, var(--fg) 2%, transparent);
+    text-underline-offset: 0.25em;
   }
 
-  .bio-btn svg {
-    color: var(--muted);
-    transition: color 0.2s;
-  }
-
-  .bio-btn:hover svg {
-    color: var(--fg);
-  }
-
-  .related-articles {
-    grid-area: related;
-    margin-top: 4rem;
-  }
-
-  .related-articles > span {
-    color: var(--coral);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .related-articles h2 {
-    margin: 0.75rem 0 1.5rem;
-    color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 1.65rem;
-    font-weight: 400;
-  }
-
-  .related-articles ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--border);
-  }
-
-  .related-articles li {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .related-articles a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 64px;
-    color: var(--fg);
-    text-decoration: none;
-  }
-
-  .related-articles a:hover strong,
-  .related-articles a:focus-visible strong {
+  .author a:hover {
     color: var(--accent);
   }
 
-  .related-articles strong {
-    font-weight: 500;
+  .closest {
+    grid-area: more;
+    margin-top: 1rem;
+  }
+
+  .closest a {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .closest a + a {
+    border-top: 1px solid var(--rule);
+  }
+
+  .closest span {
+    flex: 0 0 4rem;
+    color: var(--accent);
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.01em;
+  }
+
+  .closest strong {
+    flex: 1;
+    font-weight: 400;
     transition: color 0.2s;
   }
 
-  .related-articles time {
-    flex: 0 0 auto;
+  .closest time {
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+  }
+
+  .closest a:is(:hover, :focus-visible) strong {
+    color: var(--accent);
   }
 
   @media (max-width: 900px) {
@@ -529,9 +428,18 @@ const formatDate = (date: Date) => {
         "nav"
         "article"
         "author"
-        "related";
-      grid-template-columns: minmax(0, 46rem);
-      justify-content: center;
+        "more";
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .post-header {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.75rem;
+    }
+
+    .post-header p {
+      margin-bottom: 0.75rem;
+      font-size: 1.0625rem;
     }
 
     .article-nav {
@@ -548,48 +456,52 @@ const formatDate = (date: Date) => {
 
   @media (max-width: 768px) {
     .post-container {
-      padding: 3rem 1.25rem 4rem;
+      padding: 2.75rem 1rem 4rem;
     }
 
     .article-nav {
       display: none;
     }
 
-    .post-title {
-      margin-bottom: 2.75rem;
-      font-size: clamp(2.4rem, 13vw, 3rem);
-      letter-spacing: -0.04em;
+    .post-content {
+      font-size: 1.0625rem;
     }
 
     .post-content :global(h2) {
-      margin-top: 3.75rem;
-      font-size: clamp(2.4rem, 10vw, 3rem);
-      letter-spacing: -0.03em;
+      margin-top: 2.75rem;
+      font-size: 1.9rem;
     }
 
     .post-content :global(code) {
       overflow-wrap: anywhere;
     }
-  }
 
-  @media (max-width: 600px) {
-    .author-bio-card {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1.25rem;
+    /* The links go below the name and line up with it. */
+    .author {
+      flex-wrap: wrap;
+      row-gap: 0.25rem;
+      padding: 1.125rem 1.125rem 0.75rem;
     }
 
-    .bio-avatar {
-      width: 56px;
-      height: 56px;
+    .author p {
+      flex-basis: calc(100% - 4.5rem);
     }
 
-    .related-articles a {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.35rem;
-      padding: 0.85rem 0;
+    .author p + a {
+      margin-left: 4.5rem;
+    }
+
+    .closest a {
+      gap: 0.75rem;
+      font-size: 1.1875rem;
+    }
+
+    .closest span {
+      flex-basis: 3.5rem;
+    }
+
+    .closest time {
+      display: none;
     }
   }
 </style>

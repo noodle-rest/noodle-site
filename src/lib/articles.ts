@@ -11,3 +11,9 @@ export async function getArticles(tag?: string) {
     ? posts.filter((post) => post.data.tags.includes(tag))
     : posts.filter((post) => !post.data.tags.includes("release"))
 }
+
+// "Noodle 1.1.3: Settings Fixes" becomes 1.1.3 and "Settings Fixes". Other titles have no version.
+export function splitTitle(title: string) {
+  const [, version, name = title] = title.match(/^Noodle (\d+(?:\.\d+)+): (.+)$/) ?? []
+  return { version, name }
+}

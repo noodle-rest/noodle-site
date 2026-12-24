@@ -1,9 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content"
+import { splitTitle } from "../lib/articles"
+import VersionNumber from "./VersionNumber.astro"
 
 interface Props {
-  kicker: string
-  title: string
   description: string
   posts: CollectionEntry<"blog">[]
   emptyMessage?: string
@@ -15,8 +15,6 @@ interface Props {
 }
 
 const {
-  kicker,
-  title,
   description,
   posts,
   emptyMessage = "No articles found. Check back soon!",
@@ -27,55 +25,83 @@ const pageHref = (page: number) => page === 1
   ? `${pagination?.basePath}/`
   : `${pagination?.basePath}/page/${page}/`
 
-const formatDate = (date: Date) => date.toLocaleDateString("en-US", {
+const formatDate = (date: Date, month: "long" | "short" = "short") => date.toLocaleDateString("en-US", {
   year: "numeric",
-  month: "short",
+  month,
   day: "numeric",
   timeZone: "UTC",
 })
+
+const articles = posts.map(({ id, data }) => ({
+  ...data,
+  ...splitTitle(data.title),
+  // Word joiners keep a flag such as --stream on one line.
+  description: data.description.replace(/--(?=\w)/g, "-\u2060-\u2060"),
+  href: `/blog/${id}/`,
+}))
+const [lead, ...rest] = articles
 ---
 
 <main class="article-index">
   <header class="index-header">
-    <span class="index-kicker">{kicker}</span>
-    <h1><slot name="title">{title}</slot></h1>
+    <h1><slot name="title" /></h1>
     <p>{description}</p>
   </header>
 
-  {posts.length === 0 ? (
+  {!lead ? (
     <div class="empty-state">
       <p>{emptyMessage}</p>
     </div>
   ) : (
     <>
-      <div class="article-list">
-        {posts.map((post) => (
-          <article class="article-row">
-            <a href={`/blog/${post.id}/`}>
-              <div class="article-copy">
-                <h2>{post.data.title}</h2>
-                <p>{post.data.description}</p>
+      {lead.version ? (
+        <>
+          <article class="lead">
+            <a href={lead.href}>
+              <div class="lead-copy">
+                <p>Latest, <time datetime={lead.date.toISOString()}>{formatDate(lead.date, "long")}</time></p>
+                <h2><span class="version-prefix">{lead.version} </span>{lead.name}</h2>
+                <p>{lead.description}</p>
               </div>
-              <div class="article-meta">
-                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-                {post.data.tags.slice(0, 2).map((tag) => (
-                  <span>#{tag}</span>
-                ))}
-                <span class="article-arrow" aria-hidden="true">→</span>
-              </div>
+              <VersionNumber version={lead.version} />
             </a>
           </article>
-        ))}
-      </div>
+          {rest.length > 0 && (
+            <div class="release-grid">
+              {rest.map(({ href, version, name, description, date }) => (
+                <article>
+                  <a href={href}>
+                    <p class="release-line"><strong>{version}</strong><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+                    <h2>{name}</h2>
+                    <p class="release-description">{description}</p>
+                  </a>
+                </article>
+              ))}
+            </div>
+          )}
+        </>
+      ) : (
+        <div class="post-grid">
+          {articles.map(({ href, name, description, date }) => (
+            <article>
+              <a href={href}>
+                <time datetime={date.toISOString()}>{formatDate(date, "long")}</time>
+                <h2>{name}</h2>
+                <p>{description}</p>
+              </a>
+            </article>
+          ))}
+        </div>
+      )}
 
       {pagination && pagination.lastPage > 1 && (
         <nav class="pagination" aria-label="Article pages">
           {pagination.currentPage > 1 ? (
-            <a href={pageHref(pagination.currentPage - 1)}>← Previous</a>
+            <a href={pageHref(pagination.currentPage - 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>Previous</a>
           ) : <span></span>}
           <span>Page {pagination.currentPage} of {pagination.lastPage}</span>
           {pagination.currentPage < pagination.lastPage ? (
-            <a href={pageHref(pagination.currentPage + 1)}>Next →</a>
+            <a href={pageHref(pagination.currentPage + 1)}>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
           ) : <span></span>}
         </nav>
       )}
@@ -90,153 +116,197 @@ const formatDate = (date: Date) => date.toLocaleDateString("en-US", {
 
   .article-index {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 4vw, 2.5rem) 5rem;
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem 5rem;
+    color: var(--muted);
   }
 
   .index-header {
-    max-width: 760px;
-    margin-bottom: clamp(3rem, 7vw, 5rem);
-  }
-
-  .index-kicker {
-    display: block;
-    margin-bottom: 1.25rem;
-    color: var(--coral);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    margin-bottom: clamp(3rem, 6vw, 4.75rem);
   }
 
   .index-header h1 {
-    max-width: 10ch;
-    margin: 0 0 1.25rem;
     color: var(--fg);
     font-family: var(--font-display);
-    font-size: clamp(4rem, 8vw, 7.5rem);
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
     font-weight: 400;
-    letter-spacing: -0.05em;
-    line-height: 0.94;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
   }
 
-  .index-header h1::after {
+  .index-header h1 :global(em) {
+    display: inline-block;
+    color: var(--accent);
+  }
+
+  .index-header h1 :global(em)::after {
     display: block;
-    width: min(4.5em, 100%);
-    height: 8px;
-    margin-top: 1.25rem;
+    height: 0.08em;
+    margin-top: 0.18em;
     background: var(--noodle);
     content: "";
-    transform: rotate(-1deg);
+    transform: rotate(-1.5deg);
   }
 
   .index-header p {
-    max-width: 58ch;
-    margin: 0;
-    color: var(--muted);
+    max-width: 42rem;
+    margin-top: 2rem;
     font-size: 1.05rem;
     line-height: 1.6;
   }
 
-  .empty-state {
-    padding: 6rem 2rem;
-    color: var(--muted);
-    text-align: center;
+  .empty-state,
+  .lead,
+  .release-grid,
+  .post-grid article {
+    overflow: hidden;
     background: var(--bg-elevated);
-    border: 1px solid var(--border);
+    border: 1px solid var(--rule);
     border-radius: 16px;
   }
 
-  .article-list {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+  .empty-state {
+    padding: 6rem 2rem;
+    text-align: center;
   }
 
-  .article-row {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .article-row:first-child {
-    border-top: 1px solid var(--border);
-  }
-
-  .article-row a {
-    display: flex;
-    align-items: center;
-    min-height: 112px;
-    gap: 2rem;
-    padding: 1.5rem 0;
+  .article-index article a {
+    display: block;
+    height: 100%;
     color: inherit;
     text-decoration: none;
   }
 
-  .article-row a:hover,
-  .article-row a:focus-visible {
-    outline: 2px solid transparent;
+  .article-index article a:focus-visible {
+    border-radius: 16px;
+    outline-offset: -4px;
   }
 
-  .article-copy {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .article-row h2 {
-    margin: 0;
+  h2 {
     color: var(--fg);
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 400;
+    letter-spacing: -0.02em;
     line-height: 1.1;
+    text-wrap: balance;
     transition: color 0.2s;
   }
 
-  .article-copy p {
-    max-width: 62ch;
-    margin-top: 0.65rem;
-    color: var(--muted);
-    font-size: 0.9rem;
+  .article-index article a:is(:hover, :focus-visible) h2 {
+    color: var(--accent);
+  }
+
+  .lead {
+    container-type: inline-size;
+  }
+
+  .article-index .lead a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.5rem;
+    align-items: center;
+    min-height: 340px;
+    padding: 3rem 3.25rem 3rem 3rem;
+  }
+
+  .lead h2 {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+    line-height: 1.02;
+  }
+
+  .lead p {
+    font-size: 1.0625rem;
     line-height: 1.55;
   }
 
-  .article-row a:hover h2,
-  .article-row a:focus-visible h2 {
-    color: var(--accent);
+  .lead h2 + p {
+    max-width: 27rem;
+    margin-top: 1.125rem;
+    text-wrap: pretty;
   }
 
-  .article-meta {
+  /* The large number is decorative, so the heading keeps the version for screen readers. */
+  .version-prefix {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .release-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 1rem;
+  }
+
+  /* Each cell draws its top and left rule; the card clips the outer ones. */
+  .release-grid article {
+    margin: -1px 0 0 -1px;
+    border: solid var(--rule);
+    border-width: 1px 0 0 1px;
+  }
+
+  .release-grid a {
+    padding: 1.75rem 1.75rem 2rem;
+  }
+
+  .release-line {
     display: flex;
-    align-items: center;
+    align-items: baseline;
+    justify-content: space-between;
     gap: 1rem;
-    margin-left: auto;
+    margin-bottom: 1rem;
   }
 
-  .article-meta span:not(.article-arrow) {
-    color: var(--coral);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-
-  .article-meta time {
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-
-  .article-arrow {
+  .release-line strong {
     color: var(--accent);
-    font-size: 1.5rem;
-    font-weight: 700;
-    transition: transform 0.2s, color 0.2s;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-variant-numeric: lining-nums;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1;
   }
 
-  .article-row a:hover .article-arrow,
-  .article-row a:focus-visible .article-arrow {
-    color: var(--accent);
-    transform: translateX(4px);
+  .release-line time {
+    font-size: 0.9375rem;
+  }
+
+  .release-description {
+    margin-top: 0.625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .article-index .post-grid a {
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    padding: 2.25rem 2.5rem 2.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .post-grid h2 {
+    margin-top: 1rem;
+    font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+    line-height: 1.04;
+  }
+
+  .post-grid p {
+    margin-top: auto;
+    padding-top: 1.75rem;
+    text-wrap: pretty;
   }
 
   .pagination {
@@ -244,80 +314,105 @@ const formatDate = (date: Date) => date.toLocaleDateString("en-US", {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 1rem;
-    min-height: 76px;
     margin-top: 1.5rem;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
   }
 
   .pagination a {
     display: inline-flex;
+    gap: 0.5rem;
     align-items: center;
+    justify-self: start;
     min-height: 44px;
-    color: var(--accent);
+    color: var(--fg);
+    font-size: 1rem;
+    font-weight: 500;
     text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .pagination a:hover {
+    color: var(--accent);
   }
 
   .pagination a:last-child {
     justify-self: end;
   }
 
-  .pagination > span:nth-child(2) {
-    text-align: center;
+  .pagination svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  @media (max-width: 650px) {
-    .index-header {
-      margin-bottom: 2.75rem;
+  @media (max-width: 900px) {
+    .release-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .index-header h1 {
-      font-size: clamp(3rem, 16vw, 4.5rem);
-      letter-spacing: -0.04em;
-    }
-
-    .index-header h1::after {
-      height: 6px;
-      margin-top: 1rem;
-    }
-
-    .article-row a {
-      flex-direction: column;
-      align-items: flex-start;
-      min-height: 0;
-      gap: 1.25rem;
-      padding: 1.35rem 0;
-    }
-
-    .article-row h2 {
-      font-size: 1.65rem;
-    }
-
-    .article-copy p {
-      font-size: 1rem;
-    }
-
-    .article-meta {
-      width: 100%;
-      margin-left: 0;
-      flex-wrap: wrap;
-      gap: 0.6rem 1rem;
-    }
-
-    .article-arrow {
-      margin-left: auto;
+    .release-grid article:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
   }
 
   @media (max-width: 768px) {
     .article-index {
-      padding: 3rem 1.25rem 4rem;
+      padding: 3rem 1rem 4rem;
     }
 
-    .pagination {
-      gap: 0.5rem;
-      font-size: 0.7rem;
+    /* The number moves between the date and the title. */
+    .article-index .lead a {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      align-items: flex-start;
+      min-height: 0;
+      padding: 1.5rem 1.25rem 1.625rem;
+    }
+
+    .lead-copy {
+      display: contents;
+    }
+
+    .lead-copy > p:first-child {
+      order: -2;
+    }
+
+    .lead :global(.version-number) {
+      order: -1;
+      margin: 2rem 0 0.75rem;
+    }
+
+    .lead h2,
+    .post-grid h2 {
+      font-size: 2rem;
+    }
+
+    .post-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .article-index .post-grid a {
+      min-height: 0;
+      padding: 1.5rem 1.25rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .release-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .release-grid a {
+      padding: 1.25rem;
+    }
+
+    .release-description {
+      display: none;
     }
   }
 </style>

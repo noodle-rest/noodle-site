@@ -6,21 +6,20 @@ import BaseLayout from "../../../layouts/BaseLayout.astro"
 import { ARTICLES_PER_PAGE, getArticles } from "../../../lib/articles"
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const releases = await getArticles("release")
-  return paginate(releases, { pageSize: ARTICLES_PER_PAGE }).slice(1)
+  // Every page opens with the latest release, so only the older ones are paged.
+  const [latest, ...older] = await getArticles("release")
+  return paginate(older, { pageSize: ARTICLES_PER_PAGE - 1, props: { latest } }).slice(1)
 }) satisfies GetStaticPaths
 
-const { page } = Astro.props as { page: Page<CollectionEntry<"blog">> }
+const { page, latest } = Astro.props as { page: Page<CollectionEntry<"blog">>; latest: CollectionEntry<"blog"> }
 ---
 
 <BaseLayout title={`Releases · Page ${page.currentPage} · Noodle`} description="Noodle release notes, updates, and the thinking behind what shipped." image="/social/release.png">
   <ArticleIndex
-    kicker="Noodle releases"
-    title="Release Notes"
     description="What changed in each Noodle release, why it matters, and how it fits into the terminal workflow."
-    posts={page.data}
+    posts={[latest, ...page.data]}
     pagination={{ currentPage: page.currentPage, lastPage: page.lastPage, basePath: "/releases" }}
   >
-    <Fragment slot="title">Release <span style="color: var(--accent)">Notes</span></Fragment>
+    <Fragment slot="title">Release <em>notes.</em></Fragment>
   </ArticleIndex>
 </BaseLayout>

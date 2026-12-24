@@ -1,0 +1,31 @@
+---
+interface Props {
+  version: string
+}
+
+const { version } = Astro.props
+// Rough width in em, so a long version such as 0.10.4 shrinks to fit its half of the card.
+const width = [...version].reduce((sum, character) => sum + (character === "." ? 0.27 : character === "1" ? 0.46 : 0.58), 0)
+---
+
+<span class="version-number" style={`--width: ${width.toFixed(2)}`} aria-hidden="true">{version}</span>
+
+<style>
+  /* Sized from the nearest container, which is the card around it. */
+  .version-number {
+    display: block;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: min(16.5rem, calc(46cqi / var(--width)));
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.02em;
+    line-height: 0.72;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .version-number {
+      font-size: min(8.25rem, calc(88cqi / var(--width)));
+    }
+  }
+</style>

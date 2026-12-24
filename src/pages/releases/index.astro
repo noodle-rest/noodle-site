@@ -4,18 +4,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro"
 import { ARTICLES_PER_PAGE, getArticles } from "../../lib/articles"
 
 const releases = await getArticles("release")
-const lastPage = Math.ceil(releases.length / ARTICLES_PER_PAGE)
+// Every page opens with the latest release, so only the older ones are paged.
+const lastPage = Math.ceil((releases.length - 1) / (ARTICLES_PER_PAGE - 1))
 ---
 
 <BaseLayout title="Releases · Noodle" description="Noodle release notes, updates, and the thinking behind what shipped." image="/social/release.png">
   <ArticleIndex
-    kicker="Noodle releases"
-    title="Release Notes"
     description="What changed in each Noodle release, why it matters, and how it fits into the terminal workflow."
     posts={releases.slice(0, ARTICLES_PER_PAGE)}
     emptyMessage="No release notes have been published yet."
     pagination={{ currentPage: 1, lastPage, basePath: "/releases" }}
   >
-    <Fragment slot="title">Release <span style="color: var(--accent)">Notes</span></Fragment>
+    <Fragment slot="title">Release <em>notes.</em></Fragment>
   </ArticleIndex>
 </BaseLayout>
