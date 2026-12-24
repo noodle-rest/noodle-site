@@ -757,7 +757,7 @@ const footerHints: Record<string, string[][]> = {
 <style>
   .noodle-demo {
     --demo-stripe: color-mix(in srgb, var(--demo-background-panel), var(--demo-background-element));
-    margin-top: 4rem;
+    margin-top: clamp(5rem, 7vw, 6.5rem);
     --demo-line: 22px;
     font: 400 0.8125rem/var(--demo-line) var(--font-mono);
     color: var(--demo-text);

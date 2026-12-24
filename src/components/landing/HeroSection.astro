@@ -23,18 +23,18 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
     <div class="hero-intro">
       {latestRelease && (
         <a class="latest-release" href={`/blog/${latestRelease.id}/`}>
-          <span>{latestVersion}</span>
-          <strong>{latestTitle}</strong>
-          <span aria-hidden="true">→</span>
+          <span class="release-badge">
+            <strong>{latestVersion}</strong>
+            <span class="release-title">{latestTitle}</span>
+            <span class="release-arrow" aria-hidden="true">→</span>
+          </span>
         </a>
       )}
       <p>
-        Your repo is the workspace.
-        Write, send, inspect, and automate HTTP requests from readable files alongside your code.
-        Keep requests, scripts, and tests versioned in Git, and use the same collection from the TUI, CLI, CI, or a coding agent.
+        The REST client that lives where you work.
+        Send requests from your terminal, commit them with your code, and hand them to CI or your coding agent.
       </p>
-      <div class="install-card">
-        <span>Install in one line</span>
+      <div class="hero-install">
         <InstallPill id="hero-install" command="curl -LsSf https://noodlerest.dev/install.sh | sh" />
       </div>
       <p class="supported-platforms">
@@ -63,36 +63,53 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
 
   .latest-release {
     display: inline-flex;
-    flex-wrap: wrap;
     align-items: center;
+    max-width: 100%;
     min-height: 44px;
-    gap: 0.75rem;
     margin-bottom: 0.75rem;
-    color: var(--fg);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
     text-decoration: none;
   }
 
-  .latest-release > span:first-child {
-    color: var(--noodle);
+  .release-badge {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    gap: 0.6rem;
+    padding: 0.25rem 0.9rem 0.25rem 0.25rem;
+    color: var(--fg);
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.3;
   }
 
-  .latest-release strong {
-    font-weight: 400;
+  .release-badge strong {
+    padding: 0.25rem 0.7rem;
+    color: var(--accent-text);
+    background: var(--accent);
+    border-radius: 999px;
+    font-weight: 600;
   }
 
-  .latest-release > span:last-child,
+  .release-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .release-arrow {
+    color: var(--accent);
+  }
+
+  .release-arrow,
   .quick-start-link span {
     transition: transform 0.2s;
   }
 
-  .latest-release > span:last-child {
-    color: var(--accent);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .latest-release:is(:hover, :focus-visible) > span:last-child,
+    .latest-release:is(:hover, :focus-visible) .release-arrow,
     .quick-start-link:is(:hover, :focus-visible) span {
       transform: translateX(4px);
     }
@@ -151,7 +168,7 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
     gap: 0.6rem;
     align-items: center;
     min-height: 44px;
-    margin-top: 0.25rem;
+    margin-top: 0.75rem;
     color: var(--fg);
     font-family: var(--font-mono);
     font-size: 0.875rem;
@@ -162,22 +179,8 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
     color: var(--accent);
   }
 
-  .install-card {
+  .hero-install {
     margin-top: 1.5rem;
-    padding: 1rem;
-    background: color-mix(in srgb, var(--panel) 86%, transparent);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-  }
-
-  .install-card > span {
-    display: block;
-    margin-bottom: 0.65rem;
-    color: var(--noodle);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   @media (max-width: 900px) {

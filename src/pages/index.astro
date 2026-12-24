@@ -283,8 +283,13 @@ const homeStructuredData = {
           <span class="section-kicker">Coding agents</span>
           <h2 id="agent-title">Ask <em>your agent.</em></h2>
           <p>Tell it what you need, and it writes the file in your repo.</p>
-          <code><b>noodle agent</b> install</code>
-          <p>Works with <a href="/docs/guides/ai-agent-skills/">Claude, Cursor, Codex, OpenCode, and more</a>.</p>
+          {/* data-install-block: InstallPill's script handles the copy */}
+          <div class="agent-command" data-install-block>
+            <code><b>noodle agent</b> install</code>
+            <button type="button" data-command="noodle agent install" aria-label="Copy agent install command" aria-describedby="agent-install-status">Copy</button>
+            <span class="copy-status" id="agent-install-status" aria-live="polite"></span>
+          </div>
+          <p><a href="/docs/guides/ai-agent-skills/" aria-label="Works with these coding agents">Works with</a> Claude, Cursor, Codex, OpenCode, and more.</p>
         </div>
         <svg class="price-tag bubble" viewBox="0 0 600 470" role="img" aria-label="A speech bubble that says: Add a GET request for user profiles. Below it: done, user-profiles.yml">
           <g transform="rotate(-6 300 220)">
@@ -358,6 +363,10 @@ const homeStructuredData = {
 
   .landing > section {
     padding-top: var(--chapter);
+  }
+
+  .landing > :is(.import-section, .import-section + section) {
+    padding-top: calc(var(--chapter) * 0.75);
   }
 
   .feature-grid {
@@ -717,7 +726,13 @@ const homeStructuredData = {
     color: var(--muted);
     font-size: 1.0625rem;
     line-height: 1.6;
-    text-wrap: balance;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 901px) {
+    .import-copy p {
+      margin-right: -1.5rem;
+    }
   }
 
   .import-copy span {
@@ -729,21 +744,58 @@ const homeStructuredData = {
     text-underline-offset: 0.25em;
   }
 
-  .import-copy code {
-    display: block;
+  .agent-command {
+    position: relative;
+    display: flex;
     margin-top: 1.75rem;
-    padding: 0.875rem 1.125rem;
-    color: var(--fg);
+    overflow: hidden;
     background: var(--bg);
     border: 1px solid var(--rule);
     border-radius: 10px;
+  }
+
+  .agent-command code {
+    flex: 1;
+    min-width: 0;
+    padding: 0.875rem 1.125rem;
+    color: var(--fg);
     font-family: var(--font-mono);
     font-size: 0.875rem;
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
 
-  .import-copy code b {
+  .agent-command button {
+    min-width: 72px;
+    padding-inline: 0.9rem;
+    color: var(--fg);
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .agent-command button:hover {
+    color: var(--accent-text);
+    background: var(--accent);
+  }
+
+  .agent-command button:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .copy-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .agent-command b {
     color: var(--accent);
     font-weight: 400;
   }
