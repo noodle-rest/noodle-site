@@ -795,7 +795,7 @@ const footerHints: Record<string, string[][]> = {
     box-shadow: 0 28px 70px color-mix(in srgb, var(--demo-background) 28%, transparent);
   }
   .noodle-demo ::selection { color: var(--demo-background-panel); background: var(--demo-primary); }
-  .noodle-demo :is(pre, .tab-panel, .url-bar code, .request-tree, .footer-context) { scrollbar-width: thin; scrollbar-color: var(--demo-border-active) var(--demo-background); }
+  .noodle-demo :is(pre, .tab-panel, .url-bar code, .request-tree) { scrollbar-width: thin; scrollbar-color: var(--demo-border-active) var(--demo-background); }
   .noodle-demo :is(button, summary, [tabindex]):focus-visible { outline: 2px solid var(--demo-primary); outline-offset: -2px; }
   .terminal-title, .terminal-title > div, .environment, .terminal-foot { display: flex; align-items: center; }
   .terminal-title { justify-content: space-between; flex-wrap: wrap; gap: 0 2ch; min-height: 44px; padding: 0 1ch; }
@@ -854,7 +854,7 @@ const footerHints: Record<string, string[][]> = {
   .detail-pane { padding: 0 1ch calc(var(--demo-line) / 2); }
   .tab-bar { display: flex; border-bottom: 1px solid var(--demo-border-subtle); }
   .tabs { position: relative; display: flex; flex: 1; min-width: 0; overflow-x: auto; }
-  .noodle-demo .tabs { scrollbar-width: none; }
+  .noodle-demo :is(.tabs, .footer-context) { scrollbar-width: none; }
   .tabs button { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0 2ch 0 1ch; color: var(--demo-text-muted); border-bottom: 1px solid transparent; white-space: nowrap; }
   .tabs button[aria-selected="true"] { color: var(--demo-primary); border-bottom-color: var(--demo-primary); }
   .tabs button:not(:disabled):hover { color: var(--demo-text); background: transparent; }

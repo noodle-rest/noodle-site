@@ -29,7 +29,14 @@ export function initAppExamples(demo: HTMLElement, navigate: (target: string) =>
       options.forEach((item) => item.setAttribute("aria-selected", String(item === option)))
       if (option) {
         input.setAttribute("aria-activedescendant", option.id)
-        option.scrollIntoView({ block: "nearest" })
+        // Scroll only the list: scrollIntoView also moves the page while the tour plays offscreen.
+        const list = option.closest<HTMLElement>(".picker-options")
+        if (list) {
+          const row = option.getBoundingClientRect()
+          const bounds = list.getBoundingClientRect()
+          if (row.top < bounds.top) list.scrollTop += row.top - bounds.top
+          else if (row.bottom > bounds.bottom) list.scrollTop += row.bottom - bounds.bottom
+        }
         if (option.dataset.demoTheme) applyTheme(option.dataset.demoTheme)
       } else {
         input.removeAttribute("aria-activedescendant")
