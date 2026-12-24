@@ -1,0 +1,46 @@
+---
+title: Noodle in 2026
+description: I built Noodle for myself this year, and then other people started using it. A look back at reaching 1.0, what I would do differently, and what comes next.
+date: 2026-12-24
+author:
+  name: Carlos Montecinos
+  title: Developer
+  url: https://github.com/wilfredinni
+  picture: https://github.com/wilfredinni.png
+tags:
+  - update
+---
+
+In June I was tired of opening a heavy API client to send one `GET` request, so I started writing my own. I wanted my requests to be plain files next to the code, and I wanted to send them without leaving the terminal. I was building it for one person.
+
+Six months later Noodle is at 1.1.3, and some of the people using it are strangers. Before I start on the next year, I want to write down what I think of this one.
+
+## Reaching 1.0
+
+[Noodle 1.0](/blog/noodle-1-0-0/) is what I am proudest of. In July I published [a list of what I wanted to build](/blog/what-changed-since-noodle-launched/#what-is-next-on-the-road-to-v1) before I could call it that, and I wrote that they were goals and not promises. Four months later nearly all of it worked. The last step was running a whole collection and seeing the results, and that was the part that turned Noodle from a way to send a request into something I could check an API with.
+
+![Noodle's collection Runner showing request and folder selection alongside run settings](../../assets/runner-workspace.png)
+
+The release itself had no new features. Everything in it had already shipped in 0.11.0, so on November 22 the main thing that changed was the number. That number meant I had finished what I set out to build.
+
+## When other people showed up
+
+In August I published 16 releases. Nobody opened an issue that month, and two people left an idea in the discussions. I had ended my July posts by saying I would love feedback, and then I went back to building.
+
+From September on more people wrote, and it changed what I worked on. The collapsible sidebar, OpenID Connect discovery, and authentication for a whole collection each started as somebody else's issue.
+
+It also kept me going. Somebody taking the time to explain how your program froze on their machine, and then sending the fix, is a very good reason to open the editor again.
+
+So the first thing I would do differently is ask sooner. I decided a lot on my own in those first months, and a few conversations would have shown me things that I found out much later.
+
+## The mistake I would take back
+
+For months, opening a collection could change your files. If a request had no timeout, Noodle added one and saved the file, and any YAML comments in it were gone. I did not fix that until 0.11.0, in November.
+
+I have made other mistakes this year, and I reversed some of them within days. This one bothers me more because the whole idea of Noodle is that the files are yours. I had said that since the first post on this blog, and the code did not respect it. When I add something now that writes to a collection, that is the first thing I need to check.
+
+## Next year
+
+The first releases of 2027 are about moving to Noodle from another tool. You will be able to import from a URL and look at a preview before anything is written, and Bruno collections come after that. Then I want to make it easier to work with several sessions, such as an admin and an anonymous user. GraphQL, WebSockets, and gRPC are further away, and I have no dates for them.
+
+This time I am asking first. If you use Noodle, or tried it and went back to something else, [tell me why](https://github.com/noodle-rest/noodle/issues). Thank you to everyone who sent code or reported a bug this year.
