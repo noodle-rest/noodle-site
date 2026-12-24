@@ -1,0 +1,68 @@
+---
+// Small static drawings: one real detail, the rest reduced to bars. Decorative, so hidden from assistive tech.
+interface Props {
+  kind: "files" | "review" | "secrets" | "tests" | "chain" | "ci"
+}
+
+const { kind } = Astro.props
+---
+<div class:list={["pic", kind]} aria-hidden="true">
+  {kind === "files" && <>
+    <p><s>▾</s> api</p>
+    <p class="in"><s>▾</s> users</p>
+    <p class="in2 hit">get.yml</p>
+    <p class="in2"><i style="width:34%"></i></p>
+    <p class="in"><s>▸</s> <i style="width:26%"></i></p>
+  </>}
+  {kind === "review" && <>
+    <p><i style="width:44%"></i></p>
+    <p class="del">- url: $base_url/v1/users</p>
+    <p class="add">+ url: $base_url/v2/users</p>
+    <p><i style="width:58%"></i></p>
+    <p><i style="width:36%"></i></p>
+  </>}
+  {kind === "secrets" && <>
+    <p>base_url <i style="width:46%"></i></p>
+    <p class="hit">API_TOKEN <b>••••••••••</b></p>
+    <p>timeout <i style="width:18%"></i></p>
+    <p class="foot"><s>stored in</s> system vault</p>
+  </>}
+  {kind === "tests" && <>
+    <p><u>✓</u> status <s>equals</s> 200</p>
+    <p><u>✓</u> body.id <s>is a</s> number</p>
+    <p><u>✓</u> time <s>under</s> 3000ms</p>
+    <p class="foot"><mark>3 passed</mark></p>
+  </>}
+  {kind === "chain" && <>
+    <p><b>POST</b> /users</p>
+    <p class="wire">id <mark>501</mark></p>
+    <p><b>GET</b> /users/<mark>501</mark></p>
+    <p class="wire last"><mark class="ok">200 OK</mark></p>
+  </>}
+  {kind === "ci" && <>
+    <p><u>$</u> noodle collection run</p>
+    <p><u>✓</u> <i style="width:52%"></i></p>
+    <p><u>✓</u> <i style="width:38%"></i></p>
+    <p><u>✓</u> <i style="width:46%"></i></p>
+    <p class="foot"><mark class="ok">exit 0</mark></p>
+  </>}
+</div>
+
+<style>
+  .pic { display: grid; align-content: start; gap: 0.25rem; font: 400 0.9375rem/1.5 var(--font-mono); color: var(--fg); font-variant-ligatures: none; }
+  .pic p { display: flex; align-items: center; gap: 1ch; min-height: 2.125rem; padding: 0 0.75rem; white-space: pre; }
+  .pic i { flex: none; height: 0.5rem; background: color-mix(in srgb, var(--fg) 20%, transparent); }
+  .pic s { color: color-mix(in srgb, var(--fg) 68%, var(--bg)); text-decoration: none; }
+  .pic u { color: var(--green); text-decoration: none; }
+  .pic b { color: var(--accent); font-weight: 600; }
+  .pic mark { padding: 0 0.6ch; color: var(--bg); background: var(--accent); font-weight: 600; }
+  .pic mark.ok, .tests mark { background: var(--green); }
+  .in { margin-left: 2ch; } .in2 { margin-left: 5ch; }
+  .hit b { color: inherit; }
+  .hit { background: color-mix(in srgb, var(--accent) 26%, var(--bg)); font-weight: 600; }
+  .del { background: color-mix(in srgb, var(--color-red) 26%, var(--bg)); }
+  .add { background: color-mix(in srgb, var(--green) 24%, var(--bg)); }
+  .wire { margin-left: 2ch; border-left: 2px solid var(--accent); }
+  .wire.last { border-color: var(--green); }
+  .chain p { gap: 0.75ch; } .chain p:nth-child(3) { gap: 0; } .chain p:nth-child(3) b { margin-right: 0.75ch; }
+</style>

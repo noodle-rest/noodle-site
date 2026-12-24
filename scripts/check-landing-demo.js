@@ -31,6 +31,8 @@ async function checkNoodleDemo(doc = document) {
   const before = fetches()
   const theme = view.getComputedStyle(demo)
   const color = (role) => {
+    // The landing page brightens muted text with color-mix(), so let the browser resolve it.
+    if (role === "text-muted") return view.getComputedStyle(demo.querySelector(".terminal-version")).color
     const hex = theme.getPropertyValue(`--demo-${role}`).trim().slice(1)
     return `rgb(${[0, 2, 4].map((start) => parseInt(hex.slice(start, start + 2), 16)).join(", ")})`
   }

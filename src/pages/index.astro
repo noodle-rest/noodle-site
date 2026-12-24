@@ -1,25 +1,34 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro"
-import HeroSection from "../components/landing/HeroSection.astro"
+import { Image } from "astro:assets"
+import krakenLogo from "../assets/noodle/logo-kraken-neutral.svg"
 import InstallPill from "../components/InstallPill.astro"
+import FeaturePicture from "../components/landing/FeaturePicture.astro"
+import NoodleDemo from "../components/landing/NoodleDemo.astro"
+import BaseLayout from "../layouts/BaseLayout.astro"
 import { getArticles } from "../lib/articles"
 import update from "../../public/update.json"
 
 const [latestRelease] = await getArticles("release")
+const latestVersion = latestRelease?.data.title.match(/\d+\.\d+\.\d+/)?.[0]
+const install = "curl -LsSf https://noodlerest.dev/install.sh | sh"
 
-const capabilities = [
-  ["Requests", "URL, params, headers, body, and auth", "/docs/guides/using-the-request-pane/"],
-  ["Responses", "Text, image previews, binary downloads, headers, cookies, and results", "/docs/guides/using-the-response-pane/"],
-  ["Collections", "Folders, inherited context, and Git-friendly files", "/docs/guides/collections/"],
-  ["Environments", "Switchable variables and secure values", "/docs/guides/using-environments/"],
-  ["Scripting", "Inline pre/post processing, seeded test data, and explicit persistence", "/docs/guides/pre-request-scripting/"],
-  ["Transport", "Proxy, TLS, mTLS, and authentication", "/docs/guides/proxies-and-tls/"],
-  ["Portability", "Import OpenAPI, Swagger, Postman, and Insomnia. Export OpenAPI and Postman.", "/docs/import/import/"],
-  ["Testing", "Response assertions, scripted tests, and JSON Schema validation", "/docs/guides/scripted-tests/"],
-  ["Collection Runner", "Ordered runs, tag filters, and CSV or JSON iteration data", "/docs/guides/collection-runner/"],
-  ["Chaining", "Capture response values and reuse them in later requests", "/docs/guides/captures/"],
-  ["Automation", "GitHub Actions setup, CLI exit codes, and JSON or JUnit reports", "/docs/guides/automation/"],
-  ["Visualization", "Search and explore JSON or XML responses as trees and tables", "/docs/guides/using-the-response-pane/#source-and-visual"],
+// `kind` selects the drawing in FeaturePicture.astro.
+const features = [
+  { kind: "files", name: "Files", title: "Requests are files", body: "Plain YAML, kept in your repo.", href: "/docs/reference/collection-format/" },
+  { kind: "review", name: "Git", title: "Review them like code", body: "Every change shows up in the pull request.", href: "/docs/guides/collections/" },
+  { kind: "secrets", name: "Secrets", title: "Keep secrets out of Git", body: "Values stay in your system's vault.", href: "/docs/guides/using-environments/" },
+  { kind: "tests", name: "Tests", title: "Check every response", body: "Status, headers, body, and time.", href: "/docs/guides/scripted-tests/" },
+  { kind: "chain", name: "Chaining", title: "Pass values along", body: "Use one response in the next request.", href: "/docs/guides/captures/" },
+  { kind: "ci", name: "CI", title: "Run it all in CI", body: "One command, same requests.", href: "/docs/guides/automation/" },
+] as const
+
+const questions = [
+  ["Is it free?", "Yes, and open source.", "Noodle uses the Apache 2.0 license."],
+  ["Can I bring my Postman files?", "Yes, import them.", "OpenAPI, Swagger, and Insomnia work too."],
+  ["Do I have to write YAML?", "No, use the app.", "Noodle saves the files for you."],
+  ["Where does it run?", "In your terminal.", "On macOS, Linux, and Windows."],
+  ["Can I use it in scripts?", "Yes, with the CLI.", "It returns exit codes, JSON, and JUnit reports."],
+  ["Can my coding agent use it?", "Yes, with the Noodle skill.", "Add it with noodle agent install."],
 ]
 
 const site = Astro.site ?? Astro.url
@@ -65,547 +74,113 @@ const homeStructuredData = {
   description={homeDescription}
   structuredData={homeStructuredData}
 >
-  <HeroSection latestRelease={latestRelease} />
-
   <main class="landing">
-    <section id="features" class="feature-list" aria-label="Noodle features">
-      <article class="feature-row">
-        <div class="feature-copy">
-          <h2><a href="/docs/reference/collection-format/">Requests that belong in the repository.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h2>
-          <p>Every request is a readable YAML file. Edit it in Noodle or your editor, review it in Git, and keep it beside the code it exercises.</p>
-        </div>
+    <header>
+      <div>
+        <h1>API workflows, <span>untangled.</span></h1>
+        <p class="lead">Noodle is an API client that runs in your terminal. Your requests live in your repo, next to your code.</p>
+        <InstallPill id="hero-install" command={install} />
+        <a class="link" href="/docs/getting-started/quick-start/">Read the quick start</a>
+      </div>
+      <Image src={krakenLogo} width={208} height={208} alt="" loading="eager" />
+    </header>
 
-        <div class="code-proof" aria-label="Example request file">
-          <div class="proof-bar">collections/users/get.yml</div>
-          <pre><code><span class="syntax-violet">name:</span> Get user
-<span class="syntax-violet">method:</span> <span class="syntax-orange">GET</span>
-<span class="syntax-violet">url:</span> <span class="syntax-cyan">"$base_url/users/:id"</span>
-<span class="syntax-violet">headers:</span>
-  Accept: <span class="syntax-cyan">application/json</span>
-<span class="syntax-violet">params:</span>
-  id: <span class="syntax-green">42</span></code></pre>
-        </div>
-      </article>
+    <NoodleDemo version={latestVersion && `v${latestVersion}`} />
 
-      <article class="feature-row">
-        <div class="feature-copy">
-          <h2><a href="/docs/guides/using-the-response-pane/">The whole exchange, without leaving the terminal.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h2>
-          <p>Compose a request, send it, then move through body, headers, cookies, and timing from the same keyboard-first workspace.</p>
-        </div>
-
-        <div class="exchange-proof" aria-label="Response inspector showing a successful PUT request">
-          <div class="response-toolbar">
-            <span class="request-method">PUT</span>
-            <code>/users/42</code>
-            <span class="response-status">200 OK</span>
-            <span class="response-time">87ms</span>
-          </div>
-          <div class="response-tabs" aria-label="Available response views">
-            <span class="is-active">Body</span>
-            <span>Headers <b>12</b></span>
-            <span>Cookies <b>2</b></span>
-            <span>Timeline</span>
-          </div>
-          <pre class="response-body"><code>&#123;
-  <span class="syntax-violet">"id"</span>: <span class="syntax-green">42</span>,
-  <span class="syntax-violet">"name"</span>: <span class="syntax-cyan">"Ada Lovelace"</span>,
-  <span class="syntax-violet">"role"</span>: <span class="syntax-cyan">"developer"</span>
-&#125;</code></pre>
-        </div>
-      </article>
-
-      <article class="feature-row">
-        <div class="feature-copy">
-          <h2><a href="/docs/guides/using-environments/">Environment-aware without leaking secrets.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h2>
-          <p>Switch between development, staging, and production variables. Secret declarations stay in the file while values live in the OS credential vault or process environment.</p>
-        </div>
-
-        <div class="environment-proof" aria-label="Environment and secret state">
-          <div><strong><i class="dot dot-green"></i>development</strong><span>active</span></div>
-          <div><strong><i class="dot dot-orange"></i>staging</strong><span>ready</span></div>
-          <div><strong><i class="dot dot-violet"></i>production</strong><span>ready</span></div>
-          <div class="secret-row"><code>API_TOKEN</code><span>OS credential vault</span></div>
-        </div>
-      </article>
-
-      <article class="feature-row">
-        <div class="feature-copy">
-          <h2><a href="/docs/guides/automation/">One collection, more than one way to work.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h2>
-          <p>Explore interactively in the TUI, chain captured response values across ordered runs, enforce response assertions, or give coding agents the supported Noodle skill.</p>
-        </div>
-
-        <div class="terminal-proof" aria-label="Noodle CLI and agent commands">
-          <div><span>$</span><code>noodle collection run ./api --env staging --json</code></div>
-          <div><span>$</span><code>noodle agent install</code></div>
-        </div>
-      </article>
-    </section>
-
-    <section class="capability-section" aria-labelledby="capability-title">
-      <header>
-        <div><span class="section-kicker">The complete workbench</span><h2 id="capability-title">The rest of the workflow</h2></div>
-        <p>Focused enough to stay fast, complete enough to handle real API work.</p>
-      </header>
-
-      <div class="capability-grid">
-        {capabilities.map(([title, body, href]) => (
+    <section id="features" aria-labelledby="features-title">
+      <h2 id="features-title">What you can do with it</h2>
+      <div class="panes">
+        {features.map((f) => (
           <article>
-            <h3><a href={href}>{title}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a></h3>
-            <p>{body}</p>
+            <span class="name">{f.name}</span>
+            <FeaturePicture kind={f.kind} />
+            <h3><a href={f.href}>{f.title}</a></h3>
+            <p>{f.body}</p>
           </article>
         ))}
       </div>
-
     </section>
 
-    <section class="closing" aria-labelledby="closing-title">
-      <h2 id="closing-title">Put your API workflow where it belongs.</h2>
-      <p>Install Noodle and open your first collection.</p>
-      <InstallPill id="closing-install" command="curl -LsSf https://noodlerest.dev/install.sh | sh" />
-      <a href="/docs/getting-started/quick-start/">Follow the quick start</a>
+    <section aria-labelledby="questions-title">
+      <h2 id="questions-title">Before you install</h2>
+      <dl>{questions.map(([q, a, more]) => <div><dt>{q}</dt><dd><strong>{a}</strong> {more}</dd></div>)}</dl>
+    </section>
+
+    <section class="end" aria-labelledby="end-title">
+      <h2 id="end-title">Install Noodle</h2>
+      <InstallPill id="closing-install" command={install} />
     </section>
   </main>
 </BaseLayout>
 
+<style is:global>
+  /* Global because these reach into the shared nav, install and demo components. */
+  body:has(.landing) {
+    --font-display: var(--font-mono);
+    --copy: color-mix(in srgb, var(--fg) 84%, var(--bg));
+  }
+  body:has(.landing) #site-nav { background: var(--bg); backdrop-filter: none; }
+  body:has(.landing) .brand-name { font-size: 1.25rem; font-weight: 600; }
+  body:has(.landing) .nav-links a { letter-spacing: 0; color: var(--copy); }
+  body:has(.landing) .nav-links .install-link { color: var(--accent-text); }
+  body:has(.landing) .nav-links :is(.install-link, .github-link) { border-radius: 0; }
+
+  .landing { width: min(100%, 1200px); margin-inline: auto; padding: 0 1.5rem; color: var(--copy); font-size: 1.125rem; line-height: 1.55; }
+  .landing :is(h1, h2, h3):not(:where(.noodle-demo *)) { color: var(--fg); font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+  .landing h2:not(:where(.noodle-demo *)) { font-size: clamp(1.625rem, 3vw, 2.25rem); }
+  .landing h3:not(:where(.noodle-demo *)) { font-size: 1.25rem; }
+  .landing h3 a { color: inherit; text-decoration: none; }
+  .landing h3 a::after { position: absolute; inset: 0; content: ""; }
+  .landing h3 a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .landing .link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 0.25em; }
+  .landing .link:hover { color: var(--fg); }
+
+  .landing .install-block { width: min(100%, 37rem); }
+  .landing .install-command { min-height: 52px; border-radius: 0; border-color: var(--accent); background: transparent; }
+  .landing .install-command code { font-size: 0.9375rem; text-align: left; }
+  .landing .install-command button { min-width: 84px; font-size: 0.875rem; font-weight: 600; color: var(--accent-text); background: var(--accent); }
+  .landing .install-command button:hover { color: var(--bg); background: var(--fg); }
+
+  .landing .noodle-demo { margin-top: 0; font-size: 0.875rem; --demo-line: 24px; --demo-text-muted: color-mix(in srgb, var(--demo-text) 72%, var(--demo-background-panel)) !important; }
+  .landing .noodle-demo .tour-title-trigger { color: var(--demo-text); }
+  .landing .noodle-demo .terminal { border-radius: 0; box-shadow: none; border-color: var(--border-hover); }
+  .landing .noodle-demo .tour-progress { inset: -1px 0 auto; height: 2px; padding: 0; border-radius: 0; mask: none; }
+
+  @media (max-width: 679px) {
+    .landing { padding-inline: 1rem; font-size: 1.0625rem; }
+    .landing .install-command { flex-direction: column; }
+    .landing .install-command code { display: block; white-space: normal; overflow-wrap: anywhere; }
+    .landing .install-command button { min-height: 44px; }
+  }
+</style>
+
 <style>
-  :global(body) {
-    background:
-      linear-gradient(color-mix(in srgb, var(--bg) 65%, transparent), color-mix(in srgb, var(--bg) 65%, transparent)),
-      var(--bg) var(--page-pattern) top center / max(100vw, 960px) 1500px repeat-y;
-  }
-
-  #features {
-    scroll-margin-top: 96px;
-  }
-
-  .landing {
-    width: min(100%, 1200px);
-    margin-inline: auto;
-    padding-inline: 1.5rem;
-  }
-
-  .feature-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-    padding: 2rem 1.5rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .feature-row:first-child {
-    border-top: 0;
-  }
-
-  .feature-row:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .feature-copy {
-    min-width: 0;
-    max-width: 30rem;
-  }
-
-  .section-kicker {
-    display: block;
-    margin-bottom: 1.25rem;
-    color: var(--coral);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .capability-section h2,
-  .closing h2 {
-    color: var(--fg);
-    font-family: var(--font-display);
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
-    font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 0.95;
-  }
-
-  .feature-copy h2 {
-    max-width: 24ch;
-    color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    text-wrap: balance;
-  }
-
-  :is(.feature-copy h2, .capability-grid h3) a {
-    display: block;
-    min-height: 44px;
-    padding-block: 0.5rem;
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  :is(.feature-copy h2, .capability-grid h3) a:is(:hover, :focus-visible) {
-    color: var(--accent);
-  }
-
-  :is(.feature-copy h2, .capability-grid h3) svg {
-    display: inline-block;
-    width: 1rem;
-    height: 1rem;
-    margin-left: 0.5rem;
-    color: var(--muted);
-    vertical-align: -0.1em;
-    transition: transform 0.2s, color 0.2s;
-  }
-
-  :is(.feature-copy h2, .capability-grid h3) a:is(:hover, :focus-visible) svg {
-    color: var(--accent);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :is(.feature-copy h2, .capability-grid h3) a:is(:hover, :focus-visible) svg {
-      transform: translateX(4px);
-    }
-  }
-
-  .feature-copy p,
-  .capability-section header p,
-  .closing > p {
-    margin-top: 1rem;
-    color: var(--muted);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-
-  .closing > a {
-    display: inline-block;
-    margin-top: 1.25rem;
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    text-underline-offset: 0.3em;
-  }
-
-  .feature-copy p {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-  }
-
-  .code-proof,
-  .exchange-proof,
-  .environment-proof,
-  .terminal-proof {
-    min-width: 0;
-    color: var(--muted);
-    overflow: hidden;
-    background: color-mix(in srgb, var(--panel) 45%, var(--bg));
-    border: 1px solid var(--rule);
-    border-radius: 16px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-  }
-
-  .proof-bar {
-    padding: 1rem 1.25rem 0.5rem;
-  }
-
-  .code-proof pre {
-    margin: 0;
-    overflow-x: auto;
-    padding: 0.5rem 1.25rem 1.25rem;
-    background: transparent;
-  }
-
-  .code-proof code {
-    color: var(--fg);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    line-height: 1.65;
-  }
-
-  .syntax-violet { color: var(--violet); }
-  .syntax-orange { color: var(--orange); }
-  .syntax-cyan { color: var(--cyan); }
-  .syntax-green { color: var(--green); }
-
-  .response-toolbar {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    gap: 0.75rem;
-    align-items: center;
-    min-height: 48px;
-    padding-inline: 1.25rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .response-toolbar code {
-    min-width: 0;
-    overflow-x: auto;
-    color: var(--fg);
-    font-size: inherit;
-    white-space: nowrap;
-  }
-
-  .request-method {
-    padding: 0.25rem 0.5rem;
-    color: var(--ivory-ink);
-    background: var(--orange);
-    border-radius: 4px;
-  }
-
-  .response-status {
-    color: var(--green);
-  }
-
-  .response-time {
-    color: var(--muted);
-  }
-
-  .response-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    padding: 0.75rem 1.25rem 0;
-  }
-
-  .response-tabs span {
-    padding-bottom: 0.375rem;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .response-tabs .is-active {
-    color: var(--accent);
-    box-shadow: inset 0 -2px var(--accent);
-  }
-
-  .response-tabs b {
-    color: var(--fg);
-    font-weight: 400;
-  }
-
-  .response-body {
-    margin: 0;
-    overflow-x: auto;
-    padding: 0.75rem 1.25rem 1.25rem;
-  }
-
-  .response-body code {
-    color: var(--fg);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.65;
-  }
-
-  .environment-proof {
-    padding: 0.75rem 0;
-  }
-
-  .environment-proof > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem;
-    min-height: 32px;
-    padding: 0.375rem 1.25rem;
-  }
-
-  .environment-proof strong {
-    display: flex;
-    align-items: center;
-    color: var(--fg);
-    font-weight: 400;
-  }
-
-  .environment-proof > div > span:last-child {
-    color: var(--green);
-  }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    margin-right: 0.55rem;
-    border-radius: 50%;
-  }
-
-  .dot-green { background: var(--green); }
-  .dot-orange { background: var(--orange); }
-  .dot-violet { background: var(--violet); }
-
-  .environment-proof .secret-row {
-    margin-top: 0.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .secret-row code {
-    color: var(--violet);
-  }
-
-  .secret-row span:last-child {
-    color: var(--fg) !important;
-  }
-
-  .terminal-proof {
-    padding: 1.25rem;
-  }
-
-  .terminal-proof > div {
-    display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    align-items: baseline;
-    padding-block: 0.5rem;
-  }
-
-  .terminal-proof > div > span {
-    color: var(--green);
-  }
-
-  .terminal-proof code {
-    min-width: 0;
-    color: var(--fg);
-    font-size: inherit;
-    line-height: 1.65;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .capability-section {
-    padding-block: var(--section-space);
-  }
-
-  .capability-section header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.7fr);
-    gap: 3rem;
-    align-items: end;
-    margin-bottom: 2.5rem;
-  }
-
-  .capability-section header h2 {
-    max-width: 18ch;
-  }
-
-  .capability-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: hidden;
-    background: color-mix(in srgb, var(--panel) 86%, transparent);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-  }
-
-  .capability-grid article {
-    position: relative;
-    min-width: 0;
-    padding: 1.5rem;
-    border-right: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .capability-grid h3 a::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-  }
-
-  .capability-grid h3 a:focus-visible {
-    outline: none;
-  }
-
-  .capability-grid h3 a:focus-visible::after {
-    outline: 2px solid var(--color-blue);
-    outline-offset: -3px;
-  }
-
-  .capability-grid article:nth-child(3n) {
-    border-right: 0;
-  }
-
-  .capability-grid article:nth-last-child(-n + 3) {
-    border-bottom: 0;
-  }
-
-  .capability-grid h3 {
-    color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 400;
-  }
-
-  .capability-grid p {
-    margin-top: 0.55rem;
-    color: var(--muted);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.55;
-  }
-
-  .closing {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    padding: var(--section-space) 0;
-    text-align: center;
-  }
-
-  .closing h2 {
-    max-width: 22ch;
-  }
-
-  .closing h2 {
-    font-size: clamp(3rem, 7vw, 6rem);
-  }
-
-  .closing :global(.install-block) {
-    width: min(100%, 34rem);
-    margin-top: 1.5rem;
-  }
-
-  @media (max-width: 900px) {
-    .feature-row {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
-    }
-
-    .feature-copy {
-      max-width: 42rem;
-    }
-
-    .capability-section header {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
-      align-items: start;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .landing {
-      padding-inline: 1rem;
-    }
-
-    .feature-row {
-      gap: 1rem;
-      padding: 1.5rem 0;
-    }
-
-    .capability-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .capability-grid article,
-    .capability-grid article:nth-child(3n),
-    .capability-grid article:nth-last-child(-n + 3) {
-      border-right: 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .capability-grid article:last-child {
-      border-bottom: 0;
-    }
-
-  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem); }
+  header > div { min-width: 0; }
+  header img { flex: none; }
+  h1 { font-size: clamp(2.125rem, 4.6vw, 3.5rem); line-height: 1.12; }
+  h1 span { color: var(--accent); }
+  .lead { max-width: 52ch; margin: 1.25rem 0 1.75rem; font-size: 1.25rem; }
+  header .link { margin-top: 0.5rem; }
+  section { margin-top: clamp(4.5rem, 8vw, 6.5rem); scroll-margin-top: 96px; }
+
+  /* The app's pane: square border, title set into the top right corner. */
+  .panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 1.5rem; margin-top: 2.5rem; }
+  .panes article { position: relative; display: flex; flex-direction: column; padding: 1.75rem 1.25rem 1.5rem; border: 1px solid var(--border-hover); }
+  .panes article:is(:hover, :focus-within) { border-color: var(--accent); }
+  .panes article:is(:hover, :focus-within) .name { color: var(--accent); }
+  .name { position: absolute; top: -0.85em; right: 1rem; padding: 0 0.5rem; background: var(--bg); font: 400 0.9375rem/1.7 var(--font-mono); }
+  .panes :global(.pic) { min-height: 12.5rem; }
+  h3 { margin-top: 1rem; }
+  .panes article > p { margin-top: 0.375rem; }
+
+  dl { margin-top: 1.5rem; }
+  dl div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 2rem; padding: 0.875rem 0; border-top: 1px solid var(--rule); }
+  dt { color: var(--accent); font-family: var(--font-mono); font-size: 1.0625rem; }
+  dd strong { color: var(--fg); font-weight: 600; }
+  .end { padding-bottom: 2rem; }
+  .end h2 { margin-bottom: 1.25rem; }
+
+  @media (max-width: 980px) { .panes { grid-template-columns: repeat(2, minmax(0, 1fr)); } header img { display: none; } }
+  @media (max-width: 679px) { .panes, dl div { grid-template-columns: minmax(0, 1fr); } }
 </style>
