@@ -246,6 +246,38 @@ const homeStructuredData = {
       </div>
     </section>
 
+    <section class="import-section" aria-labelledby="import-title">
+      <div class="import-panel">
+        <div class="import-copy">
+          <span class="section-kicker">Import and export</span>
+          <h2 id="import-title">Bring your <em>collection.</em></h2>
+          <p><a href="/docs/import/import/">Import</a> from Postman, Insomnia, OpenAPI, or Swagger, and get plain YAML files you can edit.</p>
+          <code><span><b>noodle import</b> ./collection.json</span> <span>--output ./collections</span></code>
+          <p><a href="/docs/import/export/">Export</a> back to OpenAPI or Postman anytime.</p>
+        </div>
+        <svg class="ramen" viewBox="0 0 600 402" role="img" aria-label="A bowl of ramen with four sheets of nori labeled Postman, Insomnia, OpenAPI, and Swagger">
+          <clipPath id="soup"><ellipse cx="300" cy="206" rx="220" ry="45" /></clipPath>
+          <ellipse class="rim" cx="300" cy="206" rx="240" ry="58" /><ellipse class="soup" cx="300" cy="206" rx="220" ry="45" />
+          {[["Postman", 112, 72, -20, 150], ["Swagger", 488, 72, 20, 150], ["Insomnia", 238, 28, -6, 190], ["OpenAPI", 362, 28, 6, 190]].map(([name, x, y, angle, height]) => (
+            <g class="nori" transform={`translate(${x} ${y}) rotate(${angle})`}>
+              <rect class:list={{ tall: height === 190 }} x="-57" width="114" height={height} rx="8" /><path d="M-42 52H42" /><text y="35">{name}</text>
+            </g>
+          ))}
+          <g clip-path="url(#soup)">
+            {[[170, 222, 118, 34, 6], [322, 232, 120, 34, 6], [450, 220, 100, 32, 5]].map(([cx, cy, rx, ry, rings]) => (
+              <g class="noodles">
+                {Array.from({ length: Number(rings) }, (_, index) => <ellipse cx={cx} cy={cy} rx={Number(rx) * (1 - index / Number(rings))} ry={Number(ry) * (1 - index / Number(rings))} />)}
+              </g>
+            ))}
+            <g transform="translate(408 222) rotate(-6) scale(0.95)"><ellipse class="rim" rx="42" ry="28" /><ellipse class="yolk" cx="4" cy="1" rx="20" ry="14" /></g>
+            <path class="scallion" d="M225 226a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M251 238a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M207 240a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+          </g>
+          <path class="bowl" d="M60 206A240 58 0 0 0 540 206C536 327.5 454 402 388 402H212C146 402 64 327.5 60 206Z" />
+          <path class="stripe" d="M67 244A235 62 0 0 0 533 244" />
+        </svg>
+      </div>
+    </section>
+
     <section class="capability-section" aria-labelledby="capability-title">
       <header>
         <div><span class="section-kicker">The complete workbench</span><h2 id="capability-title">The rest of the workflow</h2></div>
@@ -336,6 +368,7 @@ const homeStructuredData = {
   }
 
   .features h2,
+  .import-section h2,
   .capability-section h2,
   .closing h2 {
     color: var(--fg);
@@ -623,6 +656,128 @@ const homeStructuredData = {
     fill: var(--fg);
   }
 
+  .import-section {
+    padding-block: clamp(5rem, 9vw, 8rem) 2rem;
+  }
+
+  .import-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    overflow: hidden;
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+  }
+
+  .import-copy {
+    order: 1;
+    align-self: center;
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+  }
+
+  .import-copy p {
+    margin-top: 1.125rem;
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .import-copy a {
+    color: var(--fg);
+    text-underline-offset: 0.25em;
+  }
+
+  .import-copy code {
+    display: block;
+    margin-top: 1.75rem;
+    padding: 0.875rem 1.125rem;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .import-copy code span {
+    display: inline-block;
+  }
+
+  .import-copy code b {
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .ramen {
+    --mid: color-mix(in srgb, var(--accent) 60%, var(--bg-elevated));
+    display: block;
+    align-self: end;
+    width: 100%;
+    padding: 1.5rem 1.5rem 0;
+    fill: none;
+    font-family: var(--font-mono);
+    text-anchor: middle;
+  }
+
+  .ramen .rim {
+    fill: color-mix(in srgb, var(--accent) 55%, var(--fg));
+  }
+
+  .ramen :is(.soup, .noodles ellipse:first-child) {
+    fill: color-mix(in srgb, var(--accent) 24%, var(--bg-elevated));
+  }
+
+  .ramen .noodles ellipse {
+    stroke: var(--accent);
+    stroke-width: 7;
+  }
+
+  .ramen .noodles ellipse:nth-child(even) {
+    stroke: var(--mid);
+  }
+
+  .ramen .yolk {
+    fill: var(--mid);
+  }
+
+  .ramen .scallion {
+    stroke: color-mix(in srgb, var(--accent) 55%, var(--fg));
+    stroke-width: 4.5;
+  }
+
+  .ramen .bowl {
+    fill: var(--accent);
+  }
+
+  .ramen .stripe {
+    stroke: var(--mid);
+    stroke-width: 7;
+  }
+
+  .nori rect {
+    fill: color-mix(in srgb, var(--accent) 32%, var(--bg-elevated));
+    stroke: var(--bg-elevated);
+    stroke-width: 5;
+  }
+
+  .nori .tall {
+    fill: color-mix(in srgb, var(--accent) 42%, var(--bg-elevated));
+  }
+
+  .nori path {
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-dasharray: 3 6;
+  }
+
+  .nori text {
+    fill: var(--fg);
+    font-size: 20px;
+  }
+
   .capability-section {
     padding-block: var(--section-space);
   }
@@ -647,7 +802,7 @@ const homeStructuredData = {
     margin-bottom: 2rem;
   }
 
-  .landing :is(.features, .capability-section) h2 {
+  .landing :is(.features, .import-section, .capability-section) h2 {
     max-width: none;
     font-size: clamp(2.4rem, 4.4vw, 3.5rem);
     letter-spacing: -0.025em;
@@ -740,6 +895,19 @@ const homeStructuredData = {
   }
 
   @media (max-width: 900px) {
+    .import-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .import-copy {
+      order: 0;
+    }
+
+    .ramen {
+      max-width: 36rem;
+      margin-inline: auto;
+    }
+
     .feature-grid article:nth-child(n) {
       grid-column: 1 / -1;
     }
