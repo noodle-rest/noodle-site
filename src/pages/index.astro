@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import HeroSection from "../components/landing/HeroSection.astro"
+import FestiveGift from "../components/festive/FestiveGift.astro"
 import FestiveHat from "../components/festive/FestiveHat.astro"
 import InstallPill from "../components/InstallPill.astro"
 import { getArticles } from "../lib/articles"
@@ -333,11 +334,16 @@ const homeStructuredData = {
       <div class="import-panel copy-first free-panel">
         <div class="import-copy">
           <span class="section-kicker">Yours to keep</span>
-          <h2 id="free-title">Free and <em>open source.</em></h2>
+          <h2 id="free-title">
+            <span class="everyday-only">Free and <em>open source.</em></span>
+            <span class="christmas-only">A gift, <em>no strings.</em></span>
+            <span class="new-year-only">New year, <em>same price.</em></span>
+          </h2>
           <p>Noodle costs nothing, at home or at work. The code is on GitHub under <span>Apache-2.0</span>, and you never need an account.</p>
           <p><a href="https://github.com/noodle-rest/noodle">Read the source on GitHub</a></p>
         </div>
-        <svg class="price-tag" viewBox="0 0 600 470" role="img" aria-label="A price tag that says $0, no account needed">
+        <FestiveGift />
+        <svg class="price-tag everyday-only" viewBox="0 0 600 470" role="img" aria-label="A price tag that says $0, no account needed">
           <path class="string" d="M147 288C160 200 176 90 140 36" />
           <g transform="rotate(-9 320 260)">
             <path class="tag" d="M196 92H512Q548 92 548 128V396Q548 432 512 432H196Q180 432 169 420L70 288Q54 262 70 236L169 104Q180 92 196 92Z" />
@@ -755,7 +761,7 @@ const homeStructuredData = {
     }
   }
 
-  .import-copy span {
+  .import-copy p span {
     white-space: nowrap;
   }
 

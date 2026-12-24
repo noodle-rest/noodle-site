@@ -1,0 +1,81 @@
+<svg class="gift christmas-only" viewBox="0 0 600 470" role="img" aria-label="A gift box tied with a noodle, tagged $0">
+  <g transform="rotate(-3 300 470)">
+    <rect class="box" x="122" y="246" width="356" height="260" rx="16" /><rect class="ribbon" x="272" y="246" width="56" height="260" />
+    <rect class="shade" x="122" y="246" width="356" height="22" />
+    <path class="bow" d="M300 176C260 60 128 44 132 112C135 160 230 178 300 176C340 60 472 44 468 112C465 160 370 178 300 176Z" />
+    <rect class="box" x="98" y="176" width="404" height="76" rx="16" /><rect class="ribbon" x="272" y="176" width="56" height="76" />
+    <rect class="ribbon" x="266" y="146" width="68" height="50" rx="20" />
+    <g transform="translate(330 206) rotate(14)">
+      <path class="string" d="M0 0L52 34" />
+      <path class="paper" d="M62 18H196Q212 18 212 34V122Q212 138 196 138H62L30 96V60Z" /><circle class="box" cx="56" cy="78" r="9" />
+      <text class="serif" x="138" y="108" font-size="88">$0</text>
+    </g>
+  </g>
+</svg>
+<svg class="gift new-year-only" viewBox="0 14 600 494" role="img" aria-label="A calendar page for January 1, 2027, still $0">
+  <g transform="rotate(5 300 260)">
+    <rect class="box" x="126" y="70" width="348" height="376" rx="34" /><path class="ribbon" d="M126 160V104Q126 70 160 70H440Q474 70 474 104V160Z" />
+    <circle class="hole" cx="214" cy="98" r="13" /><circle class="hole" cx="386" cy="98" r="13" />
+    <path class="string ring" d="M214 98V46M386 98V46" />
+    <text x="300" y="144">January 2027</text><text class="serif" x="294" y="366" font-size="236">1</text><text x="300" y="418">still $0</text>
+  </g>
+</svg>
+
+<style>
+  .gift {
+    display: block;
+    align-self: end;
+    width: 100%;
+    max-height: var(--panel);
+    padding: 1.5rem 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 25px;
+    text-anchor: middle;
+  }
+
+  .box {
+    fill: var(--accent);
+  }
+
+  .shade {
+    fill: color-mix(in srgb, var(--accent) 60%, var(--bg-elevated));
+  }
+
+  .ribbon {
+    fill: var(--noodle);
+  }
+
+  .bow {
+    fill: none;
+    stroke: var(--noodle);
+    stroke-width: 24;
+    stroke-linejoin: round;
+  }
+
+  .paper {
+    fill: var(--ivory);
+  }
+
+  .string {
+    stroke: var(--ivory);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .ring {
+    stroke-width: 12;
+  }
+
+  .hole {
+    fill: var(--bg-elevated);
+  }
+
+  text {
+    fill: var(--bg);
+  }
+
+  .serif {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+</style>
