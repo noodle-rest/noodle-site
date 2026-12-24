@@ -297,6 +297,25 @@ const homeStructuredData = {
       </div>
     </section>
 
+    <section class="import-section" aria-labelledby="agent-title">
+      <div class="import-panel">
+        <div class="import-copy">
+          <span class="section-kicker">Coding agents</span>
+          <h2 id="agent-title">Ask <em>your agent.</em></h2>
+          <p>Tell it what you need, and it writes the file in your repo.</p>
+          <code><b>noodle agent</b> install</code>
+          <p>Works with <a href="/docs/guides/ai-agent-skills/">Claude, Cursor, Codex, OpenCode, and more</a>.</p>
+        </div>
+        <svg class="price-tag bubble" viewBox="0 0 600 470" role="img" aria-label="A speech bubble that says: Add a GET request for user profiles. Below it: done, user-profiles.yml">
+          <g transform="rotate(-6 300 220)">
+            <path class="tag" d="M80 40H520Q560 40 560 80V322Q560 362 520 362H252L150 446L160 362H80Q40 362 40 322V80Q40 40 80 40Z" />
+            <text class="price"><tspan x="80" y="126">Add a GET</tspan><tspan x="80" y="198">request for</tspan><tspan x="80" y="270">user profiles.</tspan></text>
+            <path class="dash" d="M82 302H518" /><text x="82" y="338">done: user-profiles.yml</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
     <section class="capability-section" aria-labelledby="capability-title">
       <header>
         <div><span class="section-kicker">The complete workbench</span><h2 id="capability-title">The rest of the workflow</h2></div>
@@ -832,6 +851,15 @@ const homeStructuredData = {
     font-family: var(--font-display);
     font-size: 214px;
     letter-spacing: -0.03em;
+  }
+
+  .bubble {
+    font-size: 22px;
+    text-anchor: start;
+  }
+
+  .bubble .price {
+    font-size: 76px;
   }
 
   .price-tag .dash {
