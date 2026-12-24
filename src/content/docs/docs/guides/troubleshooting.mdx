@@ -186,8 +186,8 @@ Locks are never reclaimed just because they are old.
 ## A binary response cannot be previewed or saved
 
 Preview depends on the terminal's image protocol and the supported image format.
-Images above 5 MiB require explicit activation. Use **Save file** for a live
-binary response when preview is unavailable. Binary history and Runner details
+Images above 5 MiB require explicit activation. When preview is unavailable,
+press **Ctrl+Alt+S** in the Body tab to save a live binary response. Binary history and Runner details
 retain metadata only, so resend the request to download its body.
 
 CLI `--output` requires a new destination and fails before HTTP if it already

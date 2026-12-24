@@ -1,0 +1,47 @@
+---
+title: "Noodle 1.1.3: Settings Fixes"
+description: Settings text fields now share the same keys, switching collections no longer misplaces an open edit, and binary response actions are in the footer.
+date: 2026-12-24
+author:
+  name: Carlos Montecinos
+  title: Developer
+  url: https://github.com/wilfredinni
+  picture: https://github.com/wilfredinni.png
+tags:
+  - release
+---
+
+Noodle 1.1.3 fixes how you edit text in Settings, including a bug that could save an edit to the wrong collection. It also removes the buttons under binary responses, since the footer already had them.
+
+## Editing text in Settings
+
+Until now, the keys in **Settings** depended on the section. In **General**, **Esc** saved your edit on the way out. Most proxy and certificate fields were saved on every keystroke, so there was no edit to cancel.
+
+Now every text field works the same way. **Enter**, **Space**, or a click starts an edit. **Enter** or **Tab** saves it, and **Esc** cancels it. The one exception is **Description**, which can hold several lines: there, **Enter** adds a line and **Tab** saves.
+
+When nothing is being edited, **Esc** closes Settings from either pane. **Enter** toggles checkboxes too, and the footer shows the keys for what you are doing. [Edit settings](/docs/guides/settings/#edit-settings) lists them all.
+
+If you were used to pressing **Esc** to save and leave, press **Enter** first.
+
+## Edits saved to the wrong collection
+
+Switching collections while a passphrase or credential was being edited could overwrite the settings of the collection you switched to. Noodle now saves the open edit to its own scope and collection before it switches, and does the same before it removes another client certificate.
+
+Turning proxy authentication off now keeps it off, even when a credential is still being edited or saved. Other proxy changes you make in the meantime are kept.
+
+An invalid client certificate port used to be ignored without a message. It now shows an error, and a rejected value stays on its row until you correct or cancel it.
+
+## Binary actions in the footer
+
+A binary response had a row of buttons under the body that repeated the footer. The row is gone. Save, open, copy as base64, and copy metadata are in the footer, which you can click while the response pane is focused, and in the command palette. The shortcuts are the same, and the path of a saved file still appears under the body.
+
+All four actions now fit in the footer at 100 columns. [Images and binary responses](/docs/guides/using-the-response-pane/#images-and-binary-responses) explains each one.
+
+## Other fixes
+
+- **Ctrl+W** on the **Register collection** field no longer crashes Noodle, and the last collection in the list can be unregistered.
+- **Certificates** scrolls to the focused field, and clicking a Settings row selects it.
+- The error for **Timeline entries** appears below the value instead of hiding it.
+- **Enter** in the command palette no longer opens a proxy dropdown behind it.
+- The notice in the **Proxy** settings names the right flag, `--noproxy`, and also appears for collection proxies.
+- A footer action whose shortcut is cleared keeps its label on narrow terminals.

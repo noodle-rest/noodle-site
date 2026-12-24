@@ -220,7 +220,7 @@ When a code editor has focus (JSON/XML bodies, YAML, or inline JavaScript):
 | `Ctrl+Home` / `Ctrl+End` | Start / end of the buffer (`Shift` selects) |
 
 Response bodies are read-only, but their JSON fold controls remain available.
-Bulk fold and unfold actions are configurable in Settings under **Shortcuts**
+Bulk fold and unfold actions are configurable in Settings under **Keyboard**
 and are unbound by default.
 
 ## Script actions
@@ -355,7 +355,10 @@ help_toggle: f1
 theme_picker: ctrl+t
 layout_toggle: ctrl+l
 pane_expand: f2
+runner_open: f5
 response_copy_body: ctrl+alt+b
+response_save_file: ctrl+alt+s
+response_open_file: ctrl+alt+o
 response_copy_metadata: ctrl+alt+d
 response_value_copy: ctrl+alt+y
 response_value_save: ctrl+alt+v
@@ -363,6 +366,13 @@ response_query: /
 response_body_view: m
 request_find: ctrl+f
 jump_mode: g
+
+# Code editor and scripts
+# editor_fold_all and editor_unfold_all are unbound by default; assign keys to enable them
+script_complete: ctrl+space
+script_open_external: ctrl+alt+x
+script_execution_order: ctrl+alt+r
+editor_format: ctrl+alt+f
 
 # Browse
 browse_delete: ctrl+d

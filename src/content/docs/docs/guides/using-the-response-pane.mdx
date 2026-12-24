@@ -14,7 +14,7 @@ response time, headers, and body (auto-formatted if JSON).
 Send a request with **Ctrl+Return**, then focus the response pane. Read its
 status and timing, select **Body** or **Headers**, and use **Network** when the
 connection or authentication needs investigation. **Results** explains failed
-checks; **Console** shows script and test logs when available. For a live binary response, use **Save file** as described below.
+checks; **Console** shows script and test logs when available. For a live binary response, save the file as described below.
 
 <Image src={noodleOpencode} alt="Response pane" loading="eager" fetchpriority="high" />
 
@@ -123,18 +123,20 @@ WebP, and the first GIF frame using the terminal's supported image protocol.
 Images above 5 MiB require explicit preview activation. Other formats or
 decoder failures show file metadata and a preview-unavailable message.
 
-Choose **Save file**, or press **Ctrl+Alt+S** with the binary Body tab focused,
-to open Save As. Noodle suggests a path in Downloads, creates missing
+With the binary Body tab focused, press **Ctrl+Alt+S** or click **save** in the
+footer to open Save As. Noodle suggests a path in Downloads, creates missing
 directories, and adds `(1)`, `(2)`, and later suffixes before the extension
-when a filename is occupied. Saves never overwrite files. After saving,
-**Open in default app** or **Ctrl+Alt+O** opens that response's saved file.
+when a filename is occupied. Saves never overwrite files. After saving, the
+file's path appears under the body, and **Ctrl+Alt+O** or **open** in the footer
+opens it in the default app.
 Configure these shortcuts in **F4 → Global → Keyboard** or with
 `response_save_file` and `response_open_file` in `keybinds.yml`.
 
 Press **Ctrl+Alt+B** on a binary Body tab to copy the body as base64, up to
 1 MiB; truncated or cancelled bodies are refused. **Ctrl+Alt+D** copies the
-status, content type, size, and filename. Both actions are also in the command
-palette and next to **Save file**.
+status, content type, size, and filename. In the footer, these actions are
+**base64** and **info**. All four actions are also in the command palette. Below
+100 columns, the footer shows only the keys.
 
 Downloads contain original server data without diagnostic redaction. Binary
 timeline history and Runner details keep redacted metadata only, with no
@@ -194,14 +196,14 @@ closed event stream.
 
 Event streams and responses without `Content-Length` stop retaining data after
 64 MiB or 100,000 events, and a notice appears. Noodle keeps reading the stream.
-Save file refuses a truncated or cancelled body. Cancelling a send keeps the
+Save As refuses a truncated or cancelled body. Cancelling a send keeps the
 bytes received so far.
 
 ## Folding JSON Responses in Source
 
 Use **Ctrl+G** to toggle the JSON block at the cursor, or click a fold marker in
 the line-number gutter. Bulk fold and unfold actions are configurable in
-Settings under **Shortcuts** and are unbound by default. Folded rows keep their
+Settings under **Keyboard** and are unbound by default. Folded rows keep their
 original source line numbers, and copying the response still uses the complete
 body.
 
