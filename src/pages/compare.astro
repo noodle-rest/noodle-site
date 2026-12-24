@@ -11,14 +11,14 @@ const sections = [
     title: "Choose by workflow, not feature count.",
     description: "Each tool is strong for a different reason. Noodle's distinction is architectural: the repository is the workspace.",
     rows: [
-      ["Best at", "Repo-native terminal API workflow + automation/agents", "Focused interactive terminal HTTP workflow", "Modern local desktop client with broad protocols", "Full API testing and automation platform"],
+      ["Best at", "Repo-native terminal API workflow, automation, and agents", "Focused interactive terminal HTTP workflow", "Modern local desktop client with broad protocols", "Full API testing and automation platform"],
       ["Requests are true files", "✅ Yes, core architecture", "✅ Yes", "◐ Optional synchronized representation", "✅ Yes"],
       ["Terminal-first", "✅ Yes", "✅ Yes", "❌ No", "❌ No"],
-      ["Protocol breadth", "◐ HTTP today", "◐ HTTP today", "✅ Very high", "✅ Very high"],
-      ["Auth and networking", "✅ Very high", "◐ Basic", "✅ Very high", "✅ Very high"],
-      ["Scripting and testing today", "✅ Async scripts + assertions + scripted tests", "◐ Good scripting, tests planned", "◐ Chaining/templates, no arbitrary scripting", "✅ Most complete"],
-      ["Headless and CI automation", "✅ CLI + GitHub Action", "❔ No documented runner", "✅ Yes", "✅ Very mature"],
-      ["AI-agent workflow", "✅ Skill + files + CLI", "◐ Files; no dedicated integration", "✅ Skill + CLI + MCP", "◐ In-app BYOK AI + general CLI"],
+      ["Protocol breadth", "◐ HTTP today", "◐ HTTP today, more in v3 beta", "✅ Very high", "✅ Very high"],
+      ["Auth and networking", "✅ Very high", "◐ Basic, Digest, and Bearer; OAuth 2.0 in v3 beta", "✅ Very high", "✅ Very high"],
+      ["Scripting and testing today", "✅ Async scripts + assertions + scripted tests", "◐ Python scripts in v2, not yet in v3 beta", "◐ Chaining and templates, no arbitrary scripting", "✅ Most complete"],
+      ["Headless and CI automation", "✅ CLI + GitHub Action", "🧪 posting run in v3 beta", "✅ CLI for HTTP requests", "✅ Very mature"],
+      ["AI-agent workflow", "✅ Skill + files + CLI", "🧪 Skill + CLI in v3 beta", "✅ Skill + CLI + MCP", "✅ MCP server + files + CLI"],
       ["Main differentiator", "The repository is the workspace", "HTTP client inside the terminal", "Local-first GUI without Postman weight", "Git-native testing powerhouse"],
     ],
   },
@@ -28,38 +28,39 @@ const sections = [
     title: "Where does the work actually live?",
     description: "All four products work offline. Their storage and interaction models are very different.",
     rows: [
-      ["Primary experience", "Terminal TUI + non-interactive CLI", "Terminal TUI", "Desktop GUI + CLI", "Desktop GUI + CLI"],
+      ["Primary experience", "Terminal TUI + non-interactive CLI", "Terminal TUI; CLI in v3 beta", "Desktop GUI + CLI", "Desktop GUI + CLI"],
       ["Core philosophy", "Repository-first; requests live beside code", "Terminal-first HTTP client", "Local-first desktop API client", "Git-friendly offline API development and testing"],
-      ["Canonical request storage", "✅ One readable .yml file per request", "✅ .posting.yaml files", "◐ Local app database; optional YAML sync", "✅ File-native .bru or OpenCollection .yml"],
+      ["Canonical request storage", "✅ One readable .yml file per request", "✅ .posting.yaml files", "◐ Local app database; optional YAML sync", "✅ OpenCollection .yml files; .bru deprecated"],
       ["Git-friendly", "✅ Native consequence of file model", "✅ Native consequence of file model", "✅ YAML sync + built-in Git actions", "✅ File-native + built-in Git UI"],
-      ["Git workflow", "Use your existing Git tooling", "Use your existing Git tooling", "Built-in Git UI: branch, commit, diff, and more", "Built-in Git UI; advanced operations may be paid"],
+      ["Git workflow", "Use your existing Git tooling", "Use your existing Git tooling", "Built-in Git UI: branch, commit, diff, and more", "Built-in Git UI; pull is free, commit and push are paid"],
       ["Works offline", "✅", "✅", "✅", "✅ Offline-only"],
       ["Usable without a cloud account", "✅", "✅", "✅ For normal use", "✅"],
-      ["License and pricing", "Apache-2.0 · free OSS", "Apache-2.0 · free OSS", "MIT source; commercial prebuilt license for work", "MIT core + paid Pro/Ultimate tiers"],
+      ["License and pricing", "Apache-2.0 · free OSS", "Apache-2.0 · free OSS", "MIT source; commercial prebuilt license for work", "MIT core + paid Pro, Ultimate, and Enterprise tiers"],
     ],
   },
   {
     id: "api",
     kicker: "02 · API capabilities",
     title: "Focused HTTP client or broad protocol platform?",
-    description: "Noodle and Posting deliberately focus on HTTP today. Yaak and Bruno cover more protocol types.",
+    description: "Noodle focuses on HTTP today. Posting is adding GraphQL, gRPC, and WebSocket in its version 3 beta. Yaak and Bruno already cover more protocol types.",
     rows: [
       ["HTTP / REST", "✅", "✅", "✅", "✅"],
-      ["GraphQL, first-class", "🧭 Planned", "❌", "✅", "✅"],
-      ["gRPC", "🧭 Planned", "❌", "✅ reflection/proto", "✅"],
-      ["WebSocket", "🧭 Planned", "🧭 Planned", "✅", "✅"],
-      ["Server-Sent Events", "✅ Live event view + CLI streaming", "🧭 Planned", "✅", "✅ Supported, not a separate top-level type"],
+      ["GraphQL, first-class", "🧭 Planned", "🧪 v3 beta", "✅", "✅"],
+      ["gRPC", "🧭 Planned", "🧪 v3 beta, with streaming", "✅ reflection/proto", "✅"],
+      ["WebSocket", "🧭 Planned", "🧪 v3 beta", "✅", "✅"],
+      ["Server-Sent Events", "✅ Live event view + CLI streaming", "🧪 Live event log in v3 beta", "✅", "✅ Live in the app"],
+      ["NDJSON streaming", "✅ Live rows as lines arrive", "❔ Not documented", "◐ Live updates, no row view", "❌ Shown once the stream ends"],
       ["Variables and environments", "✅", "✅", "✅", "✅"],
-      ["Folder inheritance", "✅ Headers + auth + scripts + tests", "❌ No folder inheritance", "✅ Workspace/folder/request", "✅"],
-      ["Generated body data and timestamps", "✅ $random / $time templates + completion", "◐ Via Python scripts", "✅ Template functions + Faker", "✅ Dynamic variables"],
+      ["Folder inheritance", "✅ Headers + auth + scripts + tests", "❌ No folder inheritance", "✅ Workspace, folder, and request", "✅"],
+      ["Generated body data and timestamps", "✅ $random / $time templates + completion", "◐ Python scripts; built-in generators in v3 beta", "✅ Template functions + Faker", "✅ Dynamic variables"],
       ["JSON body editor", "✅ Tree-sitter, validation, folding, completion", "✅ Syntax highlighting", "✅", "✅"],
-      ["Multipart and file upload", "✅", "🧭 Richer uploads planned", "✅", "✅"],
-      ["Client code generation", "✅ Multiple languages and libraries", "◐ cURL export", "✅ Code snippets", "✅"],
-      ["Response filtering", "✅ JSONPath", "◐ Via external pager", "✅ JSONPath and rich tools", "✅ Query/filtering"],
-      ["Persistent response history", "✅ Per-request timeline + cancelled sends", "❔ Not documented", "✅", "✅"],
-      ["Network and redirect debugging", "✅ Detailed trace + timing waterfall", "◐ Basic trace/status", "✅ Timeline/debugging", "✅ DevTools network tools"],
-      ["Response visualization", "✅ Searchable JSON/XML trees and tables", "◐ Via external JSON pagers", "✅ Formatted views + search/filtering", "✅ Editor + Preview views"],
-      ["Custom response renderers", "🧭 Planned", "❌", "❌ No arbitrary renderer", "✅ bru.visualize() / Handlebars"],
+      ["Multipart and file upload", "✅", "🧪 v3 beta", "✅", "✅"],
+      ["Client code generation", "✅ Multiple languages and libraries", "◐ cURL export", "✅ Code snippets, 21 languages", "✅"],
+      ["Response filtering", "✅ JSONPath + text search", "◐ Via external pager; JSONPath in v3 beta", "✅ JSONPath and XPath", "✅ Query/filtering"],
+      ["Persistent response history", "✅ Per-request timeline + cancelled sends", "✅ Per collection", "✅", "✅"],
+      ["Network and redirect debugging", "✅ Detailed trace + timing waterfall", "◐ Basic trace; stage timings in v3 beta", "✅ Timeline and debugging", "✅ DevTools network tools"],
+      ["Response visualization", "✅ Searchable JSON/XML trees and tables", "◐ Via external JSON pagers; JSON tree in v3 beta", "✅ Formatted views + search/filtering", "✅ Editor + Preview views"],
+      ["Custom response renderers", "🧭 Planned", "❌", "🧭 Viewer plugins in backlog", "✅ bru.visualize() / Handlebars"],
     ],
   },
   {
@@ -68,39 +69,39 @@ const sections = [
     title: "Serious networking without a cloud account.",
     description: "Noodle supports authentication, secrets, TLS, proxy, and cookie handling.",
     rows: [
-      ["Basic", "✅", "◐ Programmatic, not a rich Auth UI", "✅", "✅"],
+      ["Basic", "✅", "✅ Also Digest", "✅", "✅ Also Digest"],
       ["Bearer", "✅", "✅", "✅", "✅"],
       ["API key auth", "✅ Header/query", "◐ Manual header or Python", "✅", "✅"],
       ["OAuth 1.0", "✅", "❌", "✅", "✅"],
-      ["OAuth 2.0", "✅", "🧭 Planned", "✅", "✅"],
+      ["OAuth 2.0", "✅", "🧪 v3 beta", "✅", "✅"],
       ["AWS SigV4", "✅", "❌ No native support", "✅", "✅"],
       ["NTLM", "✅ NTLMv2", "❌ No native support", "✅", "✅"],
-      ["JWT auth generation", "🧭 Planned", "❌", "✅", "◐ Scripting/auth workflows"],
-      ["Persistent cookie jar", "✅ Per collection", "◐ Response cookies; editor planned", "✅ Automatic jar + editor", "✅"],
-      ["Custom CA", "✅", "✅", "✅", "✅"],
+      ["JWT auth generation", "🧭 Planned", "❌", "✅", "◐ Via scripts"],
+      ["Persistent cookie jar", "✅ Per collection", "◐ Kept until you quit; editor planned", "✅ Automatic jar + editor", "✅"],
+      ["Custom CA", "✅", "✅", "◐ Via the OS trust store", "✅"],
       ["mTLS and client certificates", "✅", "✅ Cert path", "✅", "✅"],
-      ["Proxy", "✅ System/direct/custom + bypass", "❔ Dedicated configuration not documented", "✅ System/custom/none + SOCKS5", "✅ System/manual/PAC"],
-      ["Secure secret storage", "✅ OS credential vault", "❔ No secure vault documented", "✅ Encrypted secrets + keychain/1Password", "✅ Secret manager + external vaults"],
+      ["Proxy", "✅ System, direct, or custom + bypass", "✅ Per-request proxy URL", "✅ System, custom, or none + SOCKS5 and bypass", "✅ System, manual, or PAC"],
+      ["Secure secret storage", "✅ OS credential vault", "◐ OAuth tokens only, in v3 beta", "✅ Encrypted secrets, keychain, and 1Password", "✅ Encrypted locally; external vaults are paid"],
     ],
   },
   {
     id: "automation",
     kicker: "04 · Testing and automation",
     title: "Testing and automation in the collection.",
-    description: "Noodle includes TUI script editors with completion, diagnostics, formatting, and Console logs for inline or external JavaScript, inherited scripts and tests, async request chaining, and CSV/JSON runs in the CLI and TUI Runner. CLI collection runs support graceful cancellation and retain partial results; the TUI Runner shows live results with Stop, retains the latest run per collection for the app session, and opens result sources. Saved setup and teardown requests surround nonempty main selections and data rows; cancellation skips teardown. Bruno offers a broader testing platform; parallel execution remains on Noodle's roadmap.",
+    description: "Noodle runs scripts, tests, and data-driven collections in the terminal and in CI. Bruno offers a broader testing platform, and parallel runs are still on Noodle's roadmap.",
     rows: [
-      ["Pre-request scripts", "✅ Bounded async JS; inline or .js files", "✅ Python", "🧭 Arbitrary scripts under consideration", "✅ JavaScript"],
-      ["Post-response scripts", "✅ Bounded async JS; inline or .js files", "✅ Python", "🧭 Arbitrary scripts under consideration", "✅ JavaScript"],
-      ["Extract response into variables", "✅ Captures + post-script writes", "✅ Via Python", "✅ Request chaining", "✅"],
-      ["Request chaining", "✅ Captures + async saved/direct requests", "◐ Python/session variables", "✅ Declarative response()", "✅ Extensive"],
-      ["Assertions and tests", "✅ Declarative + async JS + JSON Schema", "🧭 Test framework planned", "❌ No current framework", "✅ Chai/JS assertions"],
-      ["Run one request headlessly", "✅", "❔ No documented runner", "✅", "✅"],
-      ["Run folder/collection headlessly", "✅ Selective folders/full runs; CLI cancellation", "❔ No documented runner", "✅ Workspace/folder", "✅"],
-      ["Parallel and batch execution", "◐ Batch + Runner; parallel planned", "❌", "✅ CLI --parallel", "✅ Runner"],
+      ["Pre-request scripts", "✅ Bounded async JS; inline or .js files", "✅ Python in v2; not yet in v3 beta", "🧭 Arbitrary scripts under consideration", "✅ JavaScript"],
+      ["Post-response scripts", "✅ Bounded async JS; inline or .js files", "✅ Python in v2; not yet in v3 beta", "🧭 Arbitrary scripts under consideration", "✅ JavaScript"],
+      ["Extract response into variables", "✅ Captures + post-script writes", "✅ Via Python; captures in v3 beta", "✅ Request chaining", "✅"],
+      ["Request chaining", "✅ Captures + async saved/direct requests", "◐ Python and session variables", "✅ Declarative response()", "✅ Extensive"],
+      ["Assertions and tests", "✅ Declarative + async JS + JSON Schema", "🧭 Test framework planned", "🧭 Early prototype, not released", "✅ Chai/JS assertions"],
+      ["Run one request headlessly", "✅", "🧪 v3 beta", "✅", "✅"],
+      ["Run folders and collections headlessly", "✅ Selective folders/full runs; CLI cancellation", "🧪 v3 beta", "✅ Workspace or folder, HTTP only", "✅"],
+      ["Parallel and batch execution", "◐ Batch + Runner; parallel planned", "◐ Sequential batch in v3 beta", "✅ CLI --parallel", "✅ Runner and CLI; parallel is paid in the desktop app"],
       ["Dedicated runner/results UI", "✅ Live results, Stop, session retention, source navigation", "❌", "❌ No runner UI; bulk runs via CLI", "✅"],
-      ["Data-driven CSV/JSON runs", "✅ CLI + TUI Runner", "❌", "🧭 Under consideration", "◐ CSV/JSON; free CLI, paid desktop"],
-      ["CI-friendly structured output", "✅ JSON and JUnit XML, including partial runs", "❔ No documented CI runner", "✅ CLI", "✅ CLI + JUnit/reports"],
-      ["Docker runner", "❌ No official image", "❌", "❔ No official image found", "✅ Official CLI images"],
+      ["Data-driven CSV/JSON runs", "✅ CLI + TUI Runner", "❌", "🧭 Under consideration", "◐ CSV/JSON; paid in the desktop app"],
+      ["CI-friendly structured output", "✅ JSON and JUnit XML, including partial runs", "🧪 JSON in v3 beta", "◐ JSON per response; text run summary", "✅ CLI + JUnit/reports"],
+      ["Docker runner", "❌ No official image", "❌", "❔ Web app image only; no CLI image found", "✅ Official CLI images"],
       ["GitHub Action", "✅ setup-noodle installs a checksum-verified CLI release", "❌", "❔ No dedicated action found", "✅ Official action"],
     ],
   },
@@ -112,12 +113,12 @@ const sections = [
     rows: [
       ["cURL import", "✅", "◐ Experimental", "✅", "✅"],
       ["OpenAPI 3 import", "✅", "◐ Experimental", "✅ 3.0/3.1", "✅"],
-      ["Swagger 2 import", "✅", "❔ Not documented", "✅", "✅"],
+      ["Swagger 2 import", "✅", "❌ OpenAPI 3 only", "✅", "✅"],
       ["Postman import", "✅", "◐ Experimental", "✅", "✅"],
       ["Insomnia import", "✅", "❌", "✅", "✅"],
       ["OpenAPI export", "✅", "❌", "🧭 Backlog", "✅"],
       ["Postman export", "✅", "❌", "❌", "✅"],
-      ["Portable native format", "✅ Plain YAML", "✅ Plain YAML", "✅ Yaak JSON; optional sync YAML", "✅ .bru + OpenCollection YAML"],
+      ["Portable native format", "✅ Plain YAML", "✅ Plain YAML", "✅ Yaak JSON; optional sync YAML", "✅ OpenCollection YAML; .bru deprecated"],
       ["Native format definition", "YAML schema and documentation", "Posting YAML format", "Yaak-specific sync format", "OpenCollection specification"],
     ],
   },
@@ -128,28 +129,28 @@ const sections = [
     description: "Noodle's file model, CLI, and managed skill make agent workflows a first-class part of the product rather than an export path.",
     rows: [
       ["Requests naturally editable by agents", "✅ Plain YAML source of truth", "✅ Plain YAML", "◐ CLI/database or sync YAML", "✅ Files"],
-      ["Dedicated agent CLI workflow", "✅", "❌", "✅", "◐ General CLI"],
-      ["Agent Skill", "✅ noodle-use", "❌", "✅", "❔ No equivalent found"],
-      ["Claude/Codex/Cursor/OpenCode", "✅", "❌ No dedicated integration", "✅", "◐ General tooling"],
-      ["MCP server", "❌", "❌", "✅ Plugin", "❔ No official equivalent found"],
-      ["Built-in AI assistant", "External-agent workflow by design", "No built-in assistant", "No built-in assistant", "BYOK AI"],
-      ["Plugin system", "❌", "❌ Python scripting instead", "✅ Substantial plugin system", "◐ Apps + scripting"],
+      ["Dedicated agent CLI workflow", "✅", "🧪 posting remote and run in v3 beta", "✅", "◐ General CLI"],
+      ["Agent Skill", "✅ noodle-use", "🧪 using-posting in v3 beta", "✅ use-yaak", "◐ Starter prompts, no packaged skill"],
+      ["Claude, Codex, Cursor, OpenCode", "✅", "🧪 Skill for coding agents in v3 beta", "✅", "✅ MCP setup for Claude, Codex, and Cursor"],
+      ["MCP server", "❌", "❌", "✅ Plugin; built into the CLI in beta", "✅ Official @usebruno/mcp"],
+      ["Built-in AI assistant", "External-agent workflow by design", "No built-in assistant", "No built-in assistant", "🧪 Bring your own key, in beta"],
+      ["Plugin system", "❌", "❌ Python scripting instead", "✅ TypeScript plugins and directory", "◐ Apps + scripting"],
     ],
   },
 ]
 
 const bestFits = [
   ["Noodle", "Repository + automation", "Choose it when API requests belong beside your code, with readable YAML shared across the terminal UI, CLI, CI, and coding agents."],
-  ["Posting", "Terminal + Python", "Choose it when you want a terminal HTTP client that works with your Python libraries, preferred editor, external pagers, and custom themes."],
+  ["Posting", "Terminal + Python", "Choose it when you want a terminal HTTP client with Python scripting, your preferred editor, external pagers, and custom themes. Its version 3 beta adds more protocols and headless runs, but not scripts yet."],
   ["Yaak", "Desktop + protocols", "Choose it when you prefer a local desktop interface, need multiple protocols, and want dynamic requests through template functions and declarative chaining."],
   ["Bruno", "Testing + CI", "Choose it when your workflow centers on API test suites, JavaScript scripting, assertions, and repeatable collection runs across desktop and CI."],
 ]
 
 const comparisonSources = [
   ["Noodle", [["Documentation", "/docs/"], ["Scripting", "/docs/guides/pre-request-scripting/"], ["Tests", "/docs/guides/scripted-tests/"], ["Runner", "/docs/guides/collection-runner/"], ["CI reports", "/docs/guides/automation/#save-a-collection-report"], ["Setup action", "https://github.com/noodle-rest/setup-noodle"], ["Cancellation", "/docs/guides/automation/#interrupt-a-collection-run"], ["Body templates", "/docs/guides/using-the-request-pane/#random-and-time-body-values"], ["Response visualization", "/docs/guides/using-the-response-pane/#source-and-visual"], ["GitHub", "https://github.com/noodle-rest/noodle"]]],
-  ["Posting", [["Website", "https://posting.sh/"], ["Guide", "https://posting.sh/guide/"], ["Importing", "https://posting.sh/guide/importing/"], ["Scripting", "https://posting.sh/guide/scripting/"], ["External pagers", "https://posting.sh/guide/external_tools/"], ["Roadmap", "https://posting.sh/roadmap/"], ["GitHub", "https://github.com/darrenburns/posting"]]],
-  ["Yaak", [["Documentation", "https://yaak.app/docs"], ["Scripting and templates", "https://yaak.app/docs/templating/pre-post-request-scripting"], ["Runner", "https://yaak.app/docs/advanced/running-multiple-requests"], ["Response views", "https://yaak.app/docs/request-types/http-requests"], ["GitHub", "https://github.com/mountain-loop/yaak"]]],
-  ["Bruno", [["Documentation", "https://docs.usebruno.com/"], ["CLI data runs", "https://docs.usebruno.com/bru-cli/runCollection"], ["CLI licensing", "https://www.usebruno.com/product/cli"], ["Dynamic variables", "https://docs.usebruno.com/testing/script/dynamic-variables"], ["Response views", "https://docs.usebruno.com/send-requests/res-data-cookies/res-data"], ["Pricing", "https://www.usebruno.com/pricing"], ["GitHub", "https://github.com/usebruno/bruno"]]],
+  ["Posting", [["Website", "https://posting.sh/"], ["Guide", "https://posting.sh/guide/"], ["Importing", "https://posting.sh/guide/importing/"], ["Scripting", "https://posting.sh/guide/scripting/"], ["External pagers", "https://posting.sh/guide/external_tools/"], ["Version 3 beta", "https://github.com/darrenburns/posting/releases/tag/v3.0.0-beta.1"], ["Roadmap", "https://posting.sh/roadmap/"], ["GitHub", "https://github.com/darrenburns/posting"]]],
+  ["Yaak", [["Documentation", "https://yaak.app/docs"], ["Scripting and templates", "https://yaak.app/docs/templating/pre-post-request-scripting"], ["Runner", "https://yaak.app/docs/advanced/running-multiple-requests"], ["Response views", "https://yaak.app/docs/request-types/http-requests"], ["CLI", "https://yaak.app/docs/getting-started/cli-usage"], ["MCP server", "https://yaak.app/docs/getting-started/mcp-server"], ["Pricing", "https://yaak.app/pricing"], ["GitHub", "https://github.com/mountain-loop/yaak"]]],
+  ["Bruno", [["Documentation", "https://docs.usebruno.com/"], ["CLI data runs", "https://docs.usebruno.com/bru-cli/run/options"], ["CLI licensing", "https://www.usebruno.com/product/cli"], ["Dynamic variables", "https://docs.usebruno.com/testing/script/dynamic-variables"], ["Response views", "https://docs.usebruno.com/send-requests/res-data-cookies/res-data"], ["MCP server", "https://docs.usebruno.com/ai/mcp/overview"], ["Git features", "https://docs.usebruno.com/git-integration/using-gui/intro"], ["Pricing", "https://www.usebruno.com/pricing"], ["GitHub", "https://github.com/usebruno/bruno"]]],
 ] as const
 
 const comparisonUrl = new URL("/compare/", Astro.site ?? Astro.url)
@@ -182,6 +183,7 @@ const comparisonStructuredData = {
       <strong>Legend</strong>
       <span>✅ Available now</span>
       <span>◐ Partial or qualified support</span>
+      <span>🧪 In beta</span>
       <span>🧭 Planned or considered</span>
       <span>❌ No native support</span>
       <span>❔ Not verified in the sources</span>
@@ -236,7 +238,7 @@ const comparisonStructuredData = {
     <section id="sources" class="comparison-section source-section" aria-labelledby="sources-title">
       <header>
         <div><span class="section-kicker">Verification</span><h2 id="sources-title">Official sources.</h2></div>
-        <p>See each product's official documentation for feature and pricing details.</p>
+        <p>See each product's official documentation for feature and pricing details. Last checked in December 2026.</p>
       </header>
       <ul class="source-list">
         {comparisonSources.map(([product, links]) => (
@@ -642,6 +644,34 @@ const comparisonStructuredData = {
     .comparison-section,
     .fit-panel {
       scroll-margin-top: 136px;
+    }
+
+    /* Noodle and one other product fit beside the capability names. */
+    table {
+      min-width: 640px;
+      table-layout: fixed;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      overflow-wrap: break-word;
+    }
+
+    th,
+    td {
+      padding: 0.75rem 0.625rem;
+    }
+
+    th:first-child,
+    tbody th {
+      width: 18%;
+    }
+
+    thead th {
+      font-size: 1.2rem;
+    }
+
+    thead th:first-child {
+      font-size: 0.65rem;
+      letter-spacing: 0.02em;
     }
 
     .fit-panel {
