@@ -146,10 +146,41 @@ const homeStructuredData = {
       </div>
     </section>
 
+    <section class="import-section" aria-labelledby="import-title">
+      <div class="import-panel copy-first">
+        <div class="import-copy">
+          <span class="section-kicker">Import and export</span>
+          <h2 id="import-title">Bring your <em>collection.</em></h2>
+          <p><a href="/docs/import/import/">Import</a> from Postman, Insomnia, OpenAPI, or Swagger, and get plain YAML files you can edit.</p>
+          <p><a href="/docs/import/export/">Export</a> back to OpenAPI or Postman anytime.</p>
+        </div>
+        <svg class="ramen" viewBox="0 0 600 402" role="img" aria-label="A bowl of ramen with four sheets of nori labeled Postman, Insomnia, OpenAPI, and Swagger">
+          <clipPath id="soup"><ellipse cx="300" cy="206" rx="220" ry="45" /></clipPath>
+          <ellipse class="rim" cx="300" cy="206" rx="240" ry="58" /><ellipse class="soup" cx="300" cy="206" rx="220" ry="45" />
+          {[["Postman", 112, 72, -20, 150], ["Swagger", 488, 72, 20, 150], ["Insomnia", 238, 28, -6, 190], ["OpenAPI", 362, 28, 6, 190]].map(([name, x, y, angle, height]) => (
+            <g class="nori" transform={`translate(${x} ${y}) rotate(${angle})`}>
+              <rect class:list={{ tall: height === 190 }} x="-57" width="114" height={height} rx="8" /><path d="M-42 52H42" /><text y="35">{name}</text>
+            </g>
+          ))}
+          <g clip-path="url(#soup)">
+            {[[170, 222, 118, 34, 6], [322, 232, 120, 34, 6], [450, 220, 100, 32, 5]].map(([cx, cy, rx, ry, rings]) => (
+              <g class="noodles">
+                {Array.from({ length: Number(rings) }, (_, index) => <ellipse cx={cx} cy={cy} rx={Number(rx) * (1 - index / Number(rings))} ry={Number(ry) * (1 - index / Number(rings))} />)}
+              </g>
+            ))}
+            <g transform="translate(408 222) rotate(-6) scale(0.95)"><ellipse class="rim" rx="42" ry="28" /><ellipse class="yolk" cx="4" cy="1" rx="20" ry="14" /></g>
+            <path class="scallion" d="M225 226a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M251 238a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M207 240a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+          </g>
+          <path class="bowl" d="M60 206A240 58 0 0 0 540 206C536 327.5 454 402 388 402H212C146 402 64 327.5 60 206Z" />
+          <path class="stripe" d="M67 244A235 62 0 0 0 533 244" />
+        </svg>
+      </div>
+    </section>
+
     <section class="features" aria-labelledby="scripting-title">
       <header>
         <div><span class="section-kicker">Scripts and tests</span><h2 id="scripting-title">JavaScript <em>before and after.</em></h2></div>
-        <p style="text-wrap: balance">Change a request before it goes out, use what comes back, then test it.</p>
+        <p>Change a request before it goes out, use what comes back, then test it.</p>
       </header>
 
       <div class="feature-grid mirrored">
@@ -246,57 +277,6 @@ const homeStructuredData = {
       </div>
     </section>
 
-    <section class="import-section" aria-labelledby="import-title">
-      <div class="import-panel">
-        <div class="import-copy">
-          <span class="section-kicker">Import and export</span>
-          <h2 id="import-title">Bring your <em>collection.</em></h2>
-          <p><a href="/docs/import/import/">Import</a> from Postman, Insomnia, OpenAPI, or Swagger, and get plain YAML files you can edit.</p>
-          <p><a href="/docs/import/export/">Export</a> back to OpenAPI or Postman anytime.</p>
-        </div>
-        <svg class="ramen" viewBox="0 0 600 402" role="img" aria-label="A bowl of ramen with four sheets of nori labeled Postman, Insomnia, OpenAPI, and Swagger">
-          <clipPath id="soup"><ellipse cx="300" cy="206" rx="220" ry="45" /></clipPath>
-          <ellipse class="rim" cx="300" cy="206" rx="240" ry="58" /><ellipse class="soup" cx="300" cy="206" rx="220" ry="45" />
-          {[["Postman", 112, 72, -20, 150], ["Swagger", 488, 72, 20, 150], ["Insomnia", 238, 28, -6, 190], ["OpenAPI", 362, 28, 6, 190]].map(([name, x, y, angle, height]) => (
-            <g class="nori" transform={`translate(${x} ${y}) rotate(${angle})`}>
-              <rect class:list={{ tall: height === 190 }} x="-57" width="114" height={height} rx="8" /><path d="M-42 52H42" /><text y="35">{name}</text>
-            </g>
-          ))}
-          <g clip-path="url(#soup)">
-            {[[170, 222, 118, 34, 6], [322, 232, 120, 34, 6], [450, 220, 100, 32, 5]].map(([cx, cy, rx, ry, rings]) => (
-              <g class="noodles">
-                {Array.from({ length: Number(rings) }, (_, index) => <ellipse cx={cx} cy={cy} rx={Number(rx) * (1 - index / Number(rings))} ry={Number(ry) * (1 - index / Number(rings))} />)}
-              </g>
-            ))}
-            <g transform="translate(408 222) rotate(-6) scale(0.95)"><ellipse class="rim" rx="42" ry="28" /><ellipse class="yolk" cx="4" cy="1" rx="20" ry="14" /></g>
-            <path class="scallion" d="M225 226a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M251 238a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M207 240a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
-          </g>
-          <path class="bowl" d="M60 206A240 58 0 0 0 540 206C536 327.5 454 402 388 402H212C146 402 64 327.5 60 206Z" />
-          <path class="stripe" d="M67 244A235 62 0 0 0 533 244" />
-        </svg>
-      </div>
-    </section>
-
-    <section class="import-section" aria-labelledby="free-title">
-      <div class="import-panel free-panel">
-        <div class="import-copy">
-          <span class="section-kicker">Yours to keep</span>
-          <h2 id="free-title">Free and <em>open source.</em></h2>
-          <p>Noodle costs nothing, at home or at work. The code is on GitHub under Apache-2.0, and you never need an account.</p>
-          <p><a href="https://github.com/noodle-rest/noodle">Read the source on GitHub</a></p>
-        </div>
-        <svg class="price-tag" viewBox="0 0 600 470" role="img" aria-label="A price tag that says $0, no account needed">
-          <path class="string" d="M147 288C160 200 176 90 140 36" />
-          <g transform="rotate(-9 320 260)">
-            <path class="tag" d="M196 92H512Q548 92 548 128V396Q548 432 512 432H196Q180 432 169 420L70 288Q54 262 70 236L169 104Q180 92 196 92Z" />
-            <circle class="ring" cx="136" cy="262" r="30" /><circle class="hole" cx="136" cy="262" r="18" />
-            <text class="price" x="356" y="310">$0</text><path class="dash" d="M216 346H506" /><text x="361" y="392">no account needed</text>
-          </g>
-          <path class="string" d="M140 36C112 -4 50 34 74 106C92 160 138 210 147 288" />
-        </svg>
-      </div>
-    </section>
-
     <section class="import-section" aria-labelledby="agent-title">
       <div class="import-panel">
         <div class="import-copy">
@@ -318,7 +298,7 @@ const homeStructuredData = {
 
     <section class="capability-section" aria-labelledby="capability-title">
       <header>
-        <div><span class="section-kicker">The complete workbench</span><h2 id="capability-title">The rest of the workflow</h2></div>
+        <div><span class="section-kicker">The complete workbench</span><h2 id="capability-title">The rest of <em>the workflow.</em></h2></div>
         <p>Focused enough to stay fast, complete enough to handle real API work.</p>
       </header>
 
@@ -331,6 +311,26 @@ const homeStructuredData = {
         ))}
       </div>
 
+    </section>
+
+    <section class="import-section" aria-labelledby="free-title">
+      <div class="import-panel copy-first free-panel">
+        <div class="import-copy">
+          <span class="section-kicker">Yours to keep</span>
+          <h2 id="free-title">Free and <em>open source.</em></h2>
+          <p>Noodle costs nothing, at home or at work. The code is on GitHub under <span>Apache-2.0</span>, and you never need an account.</p>
+          <p><a href="https://github.com/noodle-rest/noodle">Read the source on GitHub</a></p>
+        </div>
+        <svg class="price-tag" viewBox="0 0 600 470" role="img" aria-label="A price tag that says $0, no account needed">
+          <path class="string" d="M147 288C160 200 176 90 140 36" />
+          <g transform="rotate(-9 320 260)">
+            <path class="tag" d="M196 92H512Q548 92 548 128V396Q548 432 512 432H196Q180 432 169 420L70 288Q54 262 70 236L169 104Q180 92 196 92Z" />
+            <circle class="ring" cx="136" cy="262" r="30" /><circle class="hole" cx="136" cy="262" r="18" />
+            <text class="price" x="356" y="310">$0</text><path class="dash" d="M216 346H506" /><text x="361" y="392">no account needed</text>
+          </g>
+          <path class="string" d="M140 36C112 -4 50 34 74 106C92 160 138 210 147 288" />
+        </svg>
+      </div>
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
@@ -353,10 +353,11 @@ const homeStructuredData = {
     width: min(100%, 1200px);
     margin-inline: auto;
     padding-inline: 1.5rem;
+    --chapter: clamp(5rem, 9vw, 8rem);
   }
 
-  .features {
-    padding-block: clamp(5rem, 9vw, 8rem) 2rem;
+  .landing > section {
+    padding-top: var(--chapter);
   }
 
   .feature-grid {
@@ -694,12 +695,10 @@ const homeStructuredData = {
     fill: var(--fg);
   }
 
-  .import-section {
-    padding-block: clamp(5rem, 9vw, 8rem) 2rem;
-  }
-
   .import-panel {
+    --panel: clamp(23.5rem, 34vw, 27.5rem);
     display: grid;
+    min-height: var(--panel);
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     overflow: hidden;
     background: var(--bg-elevated);
@@ -718,7 +717,11 @@ const homeStructuredData = {
     color: var(--muted);
     font-size: 1.0625rem;
     line-height: 1.6;
-    text-wrap: pretty;
+    text-wrap: balance;
+  }
+
+  .import-copy span {
+    white-space: nowrap;
   }
 
   .import-copy a {
@@ -812,11 +815,15 @@ const homeStructuredData = {
     font-size: 20px;
   }
 
-  .free-panel {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  .copy-first {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   }
 
-  .free-panel .import-copy {
+  .free-panel {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .copy-first .import-copy {
     order: 0;
   }
 
@@ -824,6 +831,7 @@ const homeStructuredData = {
     display: block;
     align-self: center;
     width: 100%;
+    max-height: var(--panel);
     padding: 1.5rem;
     fill: none;
     font-family: var(--font-mono);
@@ -874,23 +882,8 @@ const homeStructuredData = {
     stroke-linecap: round;
   }
 
-  .capability-section {
-    padding-block: var(--section-space);
-  }
-
   .landing header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.7fr);
-    gap: 3rem;
-    align-items: end;
-    margin-bottom: 2.5rem;
-  }
-
-  .landing header h2 {
-    max-width: 18ch;
-  }
-
-  .landing .features header {
     /* First 7 of the 12 grid columns, so the text lines up with the second panel. */
     grid-template-columns: calc((100% - 11rem) * 7 / 12 + 6rem) minmax(0, 1fr);
     gap: 1rem;
@@ -899,27 +892,26 @@ const homeStructuredData = {
   }
 
   .landing :is(.features, .import-section, .capability-section) h2 {
-    max-width: none;
     font-size: clamp(2.4rem, 4.4vw, 3.5rem);
     letter-spacing: -0.025em;
     line-height: 1.05;
     text-wrap: balance;
   }
 
-  .landing .features header p {
+  .landing > section header p {
     max-width: 34rem;
     margin-top: 0;
     font-size: 1.0625rem;
     line-height: 1.6;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   .capability-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     overflow: hidden;
-    background: color-mix(in srgb, var(--panel) 86%, transparent);
-    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
     border-radius: 16px;
   }
 
@@ -967,13 +959,14 @@ const homeStructuredData = {
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.55;
+    text-wrap: balance;
   }
 
   .closing {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    padding: var(--section-space) 0;
+    padding-bottom: var(--chapter);
     text-align: center;
   }
 
@@ -985,14 +978,19 @@ const homeStructuredData = {
     font-size: clamp(3rem, 7vw, 6rem);
   }
 
+  .closing > p {
+    margin-top: 1.75rem;
+  }
+
   .closing :global(.install-block) {
     width: min(100%, 34rem);
-    margin-top: 1.5rem;
+    margin-top: 2rem;
   }
 
   @media (max-width: 900px) {
     .import-panel {
       grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
     }
 
     .import-copy {
@@ -1009,8 +1007,7 @@ const homeStructuredData = {
       grid-column: 1 / -1;
     }
 
-    .landing header,
-    .landing .features header {
+    .landing header {
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
       align-items: start;
@@ -1028,6 +1025,10 @@ const homeStructuredData = {
 
     .feature-copy {
       padding-block: 1rem 1.5rem;
+    }
+
+    .import-copy {
+      padding: 1.5rem 1.25rem;
     }
 
     .feature-proof {
