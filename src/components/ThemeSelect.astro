@@ -1,12 +1,21 @@
 ---
 import SelectMenu from "./SelectMenu.astro"
 import { defaultSiteTheme, siteThemes } from "../lib/themes"
+
+interface Props {
+  compact?: boolean
+}
+const { compact = false } = Astro.props
 const defaultLabel = siteThemes.find(({ theme }) => theme.name === defaultSiteTheme)!.label
 ---
 
 <SelectMenu class="theme-picker" label="Site theme">
-  <button slot="trigger" class="select-trigger" data-select-trigger data-theme-picker type="button" aria-label={`Change theme, ${defaultLabel} selected`} aria-haspopup="menu" aria-expanded="false" disabled>
-    <svg class="theme-swatch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="currentColor" /></svg>
+  <button slot="trigger" class:list={["select-trigger", { compact }]} data-select-trigger data-theme-picker type="button" aria-label={`Change theme, ${defaultLabel} selected`} aria-haspopup="menu" aria-expanded="false" disabled>
+    {compact ? (
+      <svg class="theme-dots" viewBox="0 0 36 18" aria-hidden="true"><circle cx="9" cy="9" r="8" /><circle cx="18" cy="9" r="8" /><circle cx="27" cy="9" r="8" /></svg>
+    ) : (
+      <svg class="theme-swatch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="currentColor" /></svg>
+    )}
     <span class="select-name theme-name">{defaultLabel}</span>
     <svg class="select-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
   </button>
@@ -52,5 +61,12 @@ const defaultLabel = siteThemes.find(({ theme }) => theme.name === defaultSiteTh
 <style>
   .theme-picker { font: 400 0.875rem/1.5 var(--font-mono); }
   .theme-swatch { width: 16px; height: 16px; flex: none; color: var(--accent); }
+  .theme-dots { width: 36px; height: 18px; flex: none; stroke: var(--bg-elevated); stroke-width: 2; }
+  .theme-dots circle:nth-child(1) { fill: var(--accent); }
+  .theme-dots circle:nth-child(2) { fill: var(--noodle); }
+  .theme-dots circle:nth-child(3) { fill: var(--coral); }
+  @media (min-width: 1101px) {
+    .compact .theme-name, .compact .select-chevron { display: none; }
+  }
   .theme-palette { grid-column: 3; width: 44px; height: 16px; }
 </style>

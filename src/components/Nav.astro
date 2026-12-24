@@ -21,20 +21,24 @@ import krakenLogo from "../assets/noodle/logo-kraken-neutral.svg"
     </a>
 
     <div class="nav-links" id="primary-navigation">
-      <a href="/docs/">Docs</a>
-      <a href="/#features">Features</a>
-      <a href="/compare/">Compare</a>
-      <a href="/blog/">Blog</a>
-      <a href="/releases/">Releases</a>
-      <ThemeSelect />
-      <a class="install-link" href="/docs/getting-started/installation/">Install Noodle</a>
-      <a class="github-link" href="https://github.com/noodle-rest/noodle" target="_blank" rel="noopener noreferrer" aria-label="Noodle on GitHub">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.72 5.39-5.3 5.68.42.36.79 1.07.79 2.17v3.22c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z" />
-        </svg>
-        <span class="github-label">GitHub</span>
-      </a>
+      <div class="nav-pages">
+        <a href="/docs/">Docs</a>
+        <a href="/#features">Features</a>
+        <a href="/compare/">Compare</a>
+        <a href="/blog/">Blog</a>
+        <a href="/releases/">Releases</a>
+      </div>
+      <div class="nav-tools">
+        <ThemeSelect compact />
+        <a class="github-link" href="https://github.com/noodle-rest/noodle" target="_blank" rel="noopener noreferrer" aria-label="Noodle on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.72 5.39-5.3 5.68.42.36.79 1.07.79 2.17v3.22c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z" />
+          </svg>
+        </a>
+      </div>
     </div>
+
+    <a class="install-link" href="/docs/getting-started/installation/">Install<span>&nbsp;Noodle</span></a>
 
     <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
       <span></span><span></span>
@@ -44,104 +48,125 @@ import krakenLogo from "../assets/noodle/logo-kraken-neutral.svg"
 
 <style>
   #site-nav {
+    --bar: 68px;
+    --inset: 16px;
     position: sticky;
     top: 0;
     z-index: 20;
     width: 100%;
-    min-height: 72px;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    border-bottom: 1px solid var(--rule);
-    backdrop-filter: blur(12px);
+    /* Fixed, so the open phone menu covers the page instead of pushing it. */
+    height: calc(var(--bar) + var(--inset));
+    padding-top: var(--inset);
+    background: linear-gradient(var(--bg) 50%, transparent);
+    pointer-events: none;
   }
 
   .nav-inner {
+    position: relative;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    width: min(100%, 1200px);
-    min-height: 72px;
+    width: min(100% - 3rem, 1152px);
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: 1.125rem 0.75rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    pointer-events: auto;
   }
 
   .wordmark {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
+    height: calc(var(--bar) - 2px);
     color: var(--fg);
     text-decoration: none;
   }
 
   .brand-mark {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     flex: none;
     object-fit: contain;
   }
 
   .brand-name {
     font-family: var(--font-display);
-    font-size: 1.65rem;
+    font-size: 1.55rem;
     line-height: 1;
   }
 
   .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 1.35rem;
+    display: contents;
   }
 
-  .nav-links a {
-    color: color-mix(in srgb, var(--fg) 72%, transparent);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    letter-spacing: 0.04em;
+  .nav-pages {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    gap: 1.75rem;
+    transform: translateX(-50%);
+  }
+
+  .nav-pages a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: color-mix(in srgb, var(--fg) 80%, transparent);
+    font-size: 0.9375rem;
+    font-weight: 500;
     text-decoration: none;
     transition: color 180ms ease;
   }
 
-  .nav-links a:hover {
+  .nav-pages a:hover {
     color: var(--fg);
   }
 
-  .nav-links .github-link {
-    display: inline-grid;
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+  }
+
+  .github-link {
+    display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--border);
+    color: var(--fg);
     border-radius: 8px;
+    transition: color 180ms ease;
   }
 
   .github-link:hover {
-    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .github-link svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 
-  .github-label {
-    display: none;
-  }
-
-  .nav-links .install-link {
+  .install-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding-inline: 1rem;
+    margin-left: 0.625rem;
+    padding-inline: 1.125rem;
     color: var(--accent-text);
     background: var(--accent);
-    border: 1px solid var(--accent);
     border-radius: 8px;
+    font-size: 0.9375rem;
     font-weight: 600;
+    text-decoration: none;
+    transition: background-color 180ms ease;
   }
 
-  .nav-links .install-link:hover {
-    color: var(--accent-text);
+  .install-link:hover {
     background: var(--accent-dim);
-    border-color: var(--accent-dim);
   }
 
   .menu-toggle {
@@ -164,56 +189,69 @@ import krakenLogo from "../assets/noodle/logo-kraken-neutral.svg"
   }
 
   @media (max-width: 1100px) {
+    #site-nav {
+      --bar: 64px;
+      --inset: 10px;
+    }
+
     .nav-inner {
-      min-height: 64px;
-      padding-inline: 1rem;
+      width: calc(100% - 1.25rem);
+      max-height: calc(100dvh - 1.25rem);
+      padding-inline: 0.75rem 0.5rem;
+      overflow-y: auto;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
     }
 
     .nav-links {
-      position: absolute;
-      inset: 64px 0 auto;
-      max-height: calc(100dvh - 64px);
-      overflow-y: auto;
       display: none;
-      align-items: stretch;
-      padding: 0.8rem 1rem 1rem;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+      order: 1;
+      width: 100%;
+      padding: 0 0.25rem 0.5rem;
+      border-top: 1px solid var(--rule);
     }
 
     #site-nav.menu-open .nav-links {
-      display: grid;
+      display: block;
     }
 
-    .nav-links a {
-      display: flex;
-      align-items: center;
-      min-height: 44px;
+    .nav-pages {
+      position: static;
+      display: block;
+      transform: none;
+    }
+
+    .nav-pages a {
+      min-height: 56px;
+      color: var(--fg);
       border-bottom: 1px solid var(--rule);
+      font-size: 1.25rem;
     }
 
-    .nav-links .install-link {
-      justify-content: center;
-      margin-top: 0.5rem;
-      color: var(--accent-text);
-      border: 1px solid var(--accent);
+    .nav-tools {
+      justify-content: space-between;
+      min-height: 60px;
     }
 
-    .nav-links .github-link {
-      display: flex;
-      width: 100%;
-      border: 0;
-      border-bottom: 1px solid var(--rule);
-      border-radius: 0;
+    .install-link {
+      margin-left: auto;
+      padding-inline: 0.875rem;
     }
 
-    .github-label {
-      display: inline;
-      margin-left: 0.75rem;
+    .install-link span {
+      display: none;
     }
 
     .menu-toggle {
       display: block;
+      margin-left: 0.25rem;
     }
 
     #site-nav.menu-open .menu-toggle span:first-child {
