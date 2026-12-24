@@ -17,7 +17,6 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
 <header class="hero">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span aria-hidden="true"></span> The repository is the workspace</p>
       <h1>API workflows,<br /><em>untangled.</em></h1>
     </div>
 
@@ -103,24 +102,6 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
     .quick-start-link:is(:hover, :focus-visible) span {
       transform: translateX(4px);
     }
-  }
-
-  .eyebrow {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .eyebrow span {
-    width: 2.5rem;
-    height: 2px;
-    background: var(--noodle);
   }
 
   h1 {
