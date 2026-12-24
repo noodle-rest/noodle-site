@@ -278,6 +278,26 @@ const homeStructuredData = {
       </div>
     </section>
 
+    <section class="import-section" aria-labelledby="free-title">
+      <div class="import-panel free-panel">
+        <div class="import-copy">
+          <span class="section-kicker">Yours to keep</span>
+          <h2 id="free-title">Free and <em>open source.</em></h2>
+          <p>Noodle costs nothing, at home or at work. The code is on GitHub under Apache-2.0, and you never need an account.</p>
+          <p><a href="https://github.com/noodle-rest/noodle">Read the source on GitHub</a></p>
+        </div>
+        <svg class="price-tag" viewBox="0 0 600 470" role="img" aria-label="A price tag that says $0, no account needed">
+          <path class="string" d="M147 288C160 200 176 90 140 36" />
+          <g transform="rotate(-9 320 260)">
+            <path class="tag" d="M196 92H512Q548 92 548 128V396Q548 432 512 432H196Q180 432 169 420L70 288Q54 262 70 236L169 104Q180 92 196 92Z" />
+            <circle class="ring" cx="136" cy="262" r="30" /><circle class="hole" cx="136" cy="262" r="18" />
+            <text class="price" x="356" y="310">$0</text><path class="dash" d="M216 346H506" /><text x="361" y="392">no account needed</text>
+          </g>
+          <path class="string" d="M140 36C112 -4 50 34 74 106C92 160 138 210 147 288" />
+        </svg>
+      </div>
+    </section>
+
     <section class="capability-section" aria-labelledby="capability-title">
       <header>
         <div><span class="section-kicker">The complete workbench</span><h2 id="capability-title">The rest of the workflow</h2></div>
@@ -778,6 +798,59 @@ const homeStructuredData = {
     font-size: 20px;
   }
 
+  .free-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .free-panel .import-copy {
+    order: 0;
+  }
+
+  .price-tag {
+    display: block;
+    align-self: center;
+    width: 100%;
+    padding: 1.5rem;
+    fill: none;
+    font-family: var(--font-mono);
+    font-size: 25px;
+    text-anchor: middle;
+  }
+
+  .price-tag .tag {
+    fill: var(--accent);
+  }
+
+  .price-tag .ring {
+    fill: color-mix(in srgb, var(--accent) 60%, var(--bg-elevated));
+  }
+
+  .price-tag .hole {
+    fill: var(--bg-elevated);
+  }
+
+  .price-tag text {
+    fill: var(--bg);
+  }
+
+  .price-tag .price {
+    font-family: var(--font-display);
+    font-size: 214px;
+    letter-spacing: -0.03em;
+  }
+
+  .price-tag .dash {
+    stroke: color-mix(in srgb, var(--accent) 60%, var(--bg-elevated));
+    stroke-width: 4;
+    stroke-dasharray: 9 8;
+  }
+
+  .price-tag .string {
+    stroke: color-mix(in srgb, var(--accent) 55%, var(--fg));
+    stroke-width: 8;
+    stroke-linecap: round;
+  }
+
   .capability-section {
     padding-block: var(--section-space);
   }
@@ -903,7 +976,8 @@ const homeStructuredData = {
       order: 0;
     }
 
-    .ramen {
+    .ramen,
+    .price-tag {
       max-width: 36rem;
       margin-inline: auto;
     }
