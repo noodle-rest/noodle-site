@@ -189,7 +189,6 @@ const comparisonStructuredData = {
     <section aria-labelledby="detail-title">
       <header>
         <h2 id="detail-title">Every <em>detail.</em></h2>
-        <p>Open the part you care about. Checked against <a href="#sources">official sources</a> in December 2026.</p>
       </header>
       <div class="folds">
         {sections.map(({ id, title, description, rows }, sectionIndex) => (
@@ -348,11 +347,6 @@ const comparisonStructuredData = {
     color: var(--muted);
     font-size: 1rem;
     line-height: 1.65;
-  }
-
-  section > header a {
-    color: var(--fg);
-    text-underline-offset: 0.25em;
   }
 
   .folds {
