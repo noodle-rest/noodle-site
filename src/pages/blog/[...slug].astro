@@ -20,7 +20,7 @@ const siblings = await getArticles(isRelease ? "release" : undefined)
 const position = siblings.findIndex(({ id }) => id === post.id)
 // Rough title width in em, a little generous, so long titles shrink to fill one line.
 const titleWidth = [...(version ? `${version} ${name}` : name)]
-  .reduce((sum, character) => sum + (/[ .,ijlt1-]/.test(character) ? 0.285 : /[A-Zmw]/.test(character) ? 0.675 : 0.53), 0)
+  .reduce((sum, character) => sum + (/[ .,ijlt1-]/.test(character) ? 0.3 : /[A-Zmw]/.test(character) ? 0.72 : 0.57), 0)
 // One newer and two older articles, or the closest three at either end of the list.
 const start = Math.max(0, Math.min(position - 1, siblings.length - 4))
 const closest = siblings.slice(start, start + 4).filter(({ id }) => id !== post.id).slice(0, 3)
@@ -130,9 +130,6 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
 </BaseLayout>
 
 <style>
-  :global(body) {
-    background: var(--bg) var(--page-pattern) top center / max(100vw, 960px) 1500px repeat-y;
-  }
 
   .post-container {
     display: grid;
@@ -144,9 +141,9 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
     grid-template-columns: minmax(0, 1fr) 15rem;
     column-gap: clamp(2.5rem, 7.5vw, 6rem);
     width: 100%;
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: clamp(4rem, 8.2vw, 6.5rem) 1.5rem 5rem;
+    padding: clamp(4rem, 8.2vw, 6.5rem) 2rem 5rem;
   }
 
   .post-header {
@@ -159,11 +156,10 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
 
   .post-header h1 {
     color: var(--fg);
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, calc(100cqi / var(--width)), 5.5rem);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    font-size: clamp(2.1rem, calc(100cqi / var(--width)), 3.5rem);
+    font-weight: 550;
+    letter-spacing: -0.032em;
+    line-height: 1.1;
   }
 
   .post-header h1 span {
@@ -238,11 +234,10 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
   .post-content :global(h2) {
     margin: 4rem 0 1rem;
     color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 2.5rem;
-    font-weight: 400;
+    font-size: 1.75rem;
+    font-weight: 550;
     letter-spacing: -0.025em;
-    line-height: 1.08;
+    line-height: 1.2;
     text-wrap: balance;
     scroll-margin-top: 7rem;
   }
@@ -250,9 +245,8 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
   .post-content :global(h3) {
     margin: 2.5rem 0 1rem;
     color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 500;
+    font-size: 1.25rem;
+    font-weight: 550;
     letter-spacing: -0.025em;
     scroll-margin-top: 7rem;
   }
@@ -280,7 +274,7 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
   }
 
   .post-content :global(a:hover) {
-    color: var(--accent-dim);
+    color: var(--fg);
   }
 
   .post-content :global(img) {
@@ -324,7 +318,7 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
     margin: 2rem 0;
     color: var(--muted);
     font-style: italic;
-    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: 16px;
     max-width: 70ch;
@@ -386,8 +380,7 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
     align-items: baseline;
     padding: 1rem 0;
     color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     letter-spacing: -0.01em;
     line-height: 1.3;
     text-decoration: none;
@@ -456,7 +449,7 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
 
   @media (max-width: 768px) {
     .post-container {
-      padding: 2.75rem 1rem 4rem;
+      padding: 2.75rem 1.125rem 4rem;
     }
 
     .article-nav {
@@ -469,7 +462,7 @@ const formatDate = (date: Date, month: "long" | "short" = "long") => {
 
     .post-content :global(h2) {
       margin-top: 2.75rem;
-      font-size: 1.9rem;
+      font-size: 1.5rem;
     }
 
     .post-content :global(code) {

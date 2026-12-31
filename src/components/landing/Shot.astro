@@ -1,0 +1,33 @@
+---
+import type { ImageMetadata } from "astro"
+import { getImage } from "astro:assets"
+
+interface Props {
+  image: ImageMetadata
+  /** The same app in a narrow window, so its text can be read on a phone. */
+  phone?: ImageMetadata
+  alt: string
+  widths: number[]
+  sizes: string
+  class?: string
+}
+
+const { image, phone, alt, widths, sizes, class: className } = Astro.props
+const wide = await getImage({ src: image, widths, sizes, quality: 90 })
+const narrow = phone && await getImage({ src: phone, widths: [390, 780, 1170, 1560], quality: 90 })
+---
+
+{/* Lazy, so only the image of the current mode and tab loads. */}
+<picture class={className}>
+  {narrow && <source media="(max-width: 700px)" srcset={narrow.srcSet.attribute} sizes="calc(100vw - 36px)" width={phone!.width} height={phone!.height} />}
+  <img src={wide.src} srcset={wide.srcSet.attribute} {...wide.attributes} alt={alt} loading="lazy" decoding="async" />
+</picture>
+
+<style>
+  picture,
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

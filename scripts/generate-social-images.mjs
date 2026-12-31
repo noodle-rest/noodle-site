@@ -54,48 +54,6 @@ const cards = [
     svg: frame(400, 400, logo(34, 48, 332, 296)),
   },
   {
-    name: "og-default",
-    width: 1200,
-    height: 630,
-    svg: frame(1200, 630, `
-      <text x="72" y="231" class="display" fill="${colors.navy}" font-size="76">API workflows,</text>
-      <text x="72" y="318" class="display" fill="${colors.navy}" font-size="86" font-style="italic">untangled.</text>
-      <text x="76" y="386" class="sans" fill="${colors.navy}" font-size="20">Readable files. Live requests. Any terminal.</text>
-      <line x1="76" y1="494" x2="560" y2="494" stroke="${colors.navy}" opacity="0.35"/>
-      <text x="76" y="538" class="mono" fill="${colors.navy}" font-size="14">noodlerest.dev</text>
-      ${logo(730, 68, 430, 384)}
-    `),
-  },
-  {
-    name: "release",
-    width: 1200,
-    height: 630,
-    svg: frame(1200, 630, `
-      <rect x="0" y="612" width="1200" height="18" fill="${colors.coral}"/>
-      <text x="72" y="108" class="mono" fill="${colors.navy}" font-size="18">NOODLE RELEASES</text>
-      <text x="72" y="236" class="display" fill="${colors.navy}" font-size="76">What shipped,</text>
-      <text x="72" y="322" class="display" fill="${colors.navy}" font-size="86" font-style="italic">and why.</text>
-      <text x="76" y="393" class="sans" fill="${colors.navy}" font-size="18">Release notes from the terminal REST client.</text>
-      <line x1="76" y1="494" x2="560" y2="494" stroke="${colors.navy}" opacity="0.35"/>
-      <text x="76" y="538" class="mono" fill="${colors.navy}" font-size="14">noodlerest.dev/releases</text>
-      ${logo(730, 68, 430, 384)}
-    `),
-  },
-  {
-    name: "blog",
-    width: 1200,
-    height: 630,
-    svg: frame(1200, 630, `
-      <rect x="0" y="612" width="1200" height="18" fill="${colors.teal}"/>
-      <text x="72" y="231" class="display" fill="${colors.navy}" font-size="76">Stories from</text>
-      <text x="72" y="318" class="display" fill="${colors.navy}" font-size="86" font-style="italic">the terminal.</text>
-      <text x="76" y="386" class="sans" fill="${colors.navy}" font-size="20">Updates, architecture, and feature deep-dives.</text>
-      <line x1="76" y1="494" x2="560" y2="494" stroke="${colors.navy}" opacity="0.35"/>
-      <text x="76" y="538" class="mono" fill="${colors.navy}" font-size="14">noodlerest.dev/blog</text>
-      ${logo(730, 68, 430, 384)}
-    `),
-  },
-  {
     name: "github-social-preview",
     width: 1280,
     height: 640,
@@ -170,4 +128,27 @@ for (const card of cards) {
     png.subarray(-12),
   ]))
   console.log(`${card.name}: ${card.width}x${card.height}`)
+}
+
+// The three images of the site's own pages, in the look of the site.
+const silk = join(root, "src/assets/landing/silk-dark.avif")
+const icon = (await readFile(join(root, "src/assets/noodle/icon.svg"))).toString("base64")
+for (const [name, lines, text, url] of [
+  ["og-default", ["The repository", "is the workspace."], "One collection for the desktop, TUI, CLI, CI, and agents.", "noodlerest.dev"],
+  ["release", ["What shipped,", "and why."], "Release notes from Noodle.", "noodlerest.dev/releases"],
+  ["blog", ["Inside Noodle."], "Updates, architecture, and feature deep-dives.", "noodlerest.dev/blog"],
+]) {
+  const top = 330 - lines.length * 42
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+    <defs><linearGradient id="shade"><stop offset="0.3" stop-color="#0b0c0e"/><stop offset="0.85" stop-color="#0b0c0e" stop-opacity="0.1"/></linearGradient></defs>
+    <rect width="1200" height="630" fill="url(#shade)"/>
+    <g fill="#f4f5f7" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+      ${lines.map((line, index) => `<text x="72" y="${top + index * 84}" font-size="76" font-weight="500" letter-spacing="-2.4">${line}</text>`).join("")}
+      <text x="75" y="${top + lines.length * 84 - 22}" font-size="25" fill="#b4b9c3">${text}</text>
+      <text x="75" y="556" font-size="22" fill="#b4b9c3">${url}</text>
+    </g>
+    <image href="data:image/svg+xml;base64,${icon}" x="808" y="155" width="320" height="320"/>
+  </svg>`
+  await sharp(silk).resize(1200, 630).composite([{ input: Buffer.from(svg) }]).png({ compressionLevel: 9 }).toFile(join(pngDir, `${name}.png`))
+  console.log(`${name}: 1200x630`)
 }

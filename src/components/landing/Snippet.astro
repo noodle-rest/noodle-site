@@ -1,0 +1,28 @@
+---
+import { Code } from "astro:components"
+import type { ComponentProps } from "astro/types"
+import { syntaxThemes } from "../../lib/themes"
+
+interface Props {
+  code: string
+  lang: ComponentProps<typeof Code>["lang"]
+}
+
+const [dark, light] = syntaxThemes
+---
+
+<Code {...Astro.props} themes={{ dark: dark!, light: light! }} defaultColor={false} />
+
+<style is:global>
+  .astro-code span {
+    color: var(--shiki-dark);
+  }
+
+  [data-theme="light"] .astro-code span {
+    color: var(--shiki-light);
+  }
+
+  [data-theme="light"] .terminal .astro-code span {
+    color: var(--shiki-dark);
+  }
+</style>

@@ -5,7 +5,7 @@ interface Props {
 
 const { version } = Astro.props
 // Rough width in em, so a long version such as 0.10.4 shrinks to fit its half of the card.
-const width = [...version].reduce((sum, character) => sum + (character === "." ? 0.27 : character === "1" ? 0.46 : 0.58), 0)
+const width = [...version].reduce((sum, character) => sum + (character === "." ? 0.3 : character === "1" ? 0.48 : 0.66), 0)
 ---
 
 <span class="version-number" style={`--width: ${width.toFixed(2)}`} aria-hidden="true">{version}</span>
@@ -15,10 +15,10 @@ const width = [...version].reduce((sum, character) => sum + (character === "." ?
   .version-number {
     display: block;
     color: var(--accent);
-    font-family: var(--font-display);
-    font-size: min(16.5rem, calc(46cqi / var(--width)));
+    font-weight: 550;
+    font-size: min(12rem, calc(46cqi / var(--width)));
     font-variant-numeric: lining-nums;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     line-height: 0.72;
     white-space: nowrap;
   }

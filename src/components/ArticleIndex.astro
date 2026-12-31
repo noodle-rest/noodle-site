@@ -110,15 +110,12 @@ const [lead, ...rest] = articles
 </main>
 
 <style>
-  :global(body:has(.article-index)) {
-    background: var(--bg) var(--page-pattern) top center / max(100vw, 960px) 1500px repeat-y;
-  }
 
   .article-index {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: clamp(4rem, 8vw, 7rem) 1.5rem 5rem;
+    padding: clamp(4rem, 8vw, 7rem) 2rem 5rem;
     color: var(--muted);
   }
 
@@ -128,25 +125,10 @@ const [lead, ...rest] = articles
 
   .index-header h1 {
     color: var(--fg);
-    font-family: var(--font-display);
-    font-size: clamp(3.5rem, 8vw, 7.5rem);
-    font-weight: 400;
-    letter-spacing: -0.045em;
-    line-height: 0.96;
-  }
-
-  .index-header h1 :global(em) {
-    display: inline-block;
-    color: var(--accent);
-  }
-
-  .index-header h1 :global(em)::after {
-    display: block;
-    height: 0.08em;
-    margin-top: 0.18em;
-    background: var(--noodle);
-    content: "";
-    transform: rotate(-1.5deg);
+    font-size: clamp(2.35rem, 4.6vw, 3.9rem);
+    font-weight: 550;
+    letter-spacing: -0.032em;
+    line-height: 1.06;
   }
 
   .index-header p {
@@ -185,11 +167,10 @@ const [lead, ...rest] = articles
 
   h2 {
     color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 400;
+    font-size: 1.25rem;
+    font-weight: 550;
     letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1.3;
     text-wrap: balance;
     transition: color 0.2s;
   }
@@ -213,8 +194,8 @@ const [lead, ...rest] = articles
 
   .lead h2 {
     margin-top: 1rem;
-    font-size: clamp(2.5rem, 4.4vw, 3.5rem);
-    line-height: 1.02;
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    line-height: 1.1;
   }
 
   .lead p {
@@ -264,10 +245,9 @@ const [lead, ...rest] = articles
 
   .release-line strong {
     color: var(--accent);
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    font-variant-numeric: lining-nums;
-    font-weight: 400;
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 550;
     letter-spacing: 0.01em;
     line-height: 1;
   }
@@ -291,7 +271,7 @@ const [lead, ...rest] = articles
   .article-index .post-grid a {
     display: flex;
     flex-direction: column;
-    min-height: 340px;
+    min-height: 260px;
     padding: 2.25rem 2.5rem 2.5rem;
     font-size: 1.0625rem;
     line-height: 1.55;
@@ -299,8 +279,8 @@ const [lead, ...rest] = articles
 
   .post-grid h2 {
     margin-top: 1rem;
-    font-size: clamp(2.25rem, 4.2vw, 3.25rem);
-    line-height: 1.04;
+    font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+    line-height: 1.15;
   }
 
   .post-grid p {
@@ -361,7 +341,7 @@ const [lead, ...rest] = articles
 
   @media (max-width: 768px) {
     .article-index {
-      padding: 3rem 1rem 4rem;
+      padding: 3rem 1.125rem 4rem;
     }
 
     /* The number moves between the date and the title. */
@@ -389,7 +369,7 @@ const [lead, ...rest] = articles
 
     .lead h2,
     .post-grid h2 {
-      font-size: 2rem;
+      font-size: 1.6rem;
     }
 
     .post-grid {

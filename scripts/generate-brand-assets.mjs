@@ -6,45 +6,17 @@ import sharp from "sharp"
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const assets = join(root, "src/assets/noodle")
 const publicDir = join(root, "public")
-const masterPath = join(assets, "logo-kraken-master.svg")
-const navy = "#08172D"
-const paper = "#F3EFE7"
-const saffron = "#F2C65A"
-const surface = "#181613"
+// The app icon without its outer margin. Phones round the corners themselves, so theirs is a full square.
+const icon = (await readFile(join(assets, "icon.svg"), "utf8")).replace('viewBox="0 0 1024 1024"', 'viewBox="100 100 824 824"')
+const square = icon.replace('<g clip-path="url(#c)">', "<g>")
 
-const master = await readFile(masterPath, "utf8")
-const mark = master.match(/<svg[^>]*>([\s\S]*)<\/svg>/)?.[1]
-if (!mark) throw new Error("Could not read the master logo")
-const favicon = await readFile(join(assets, "favicon.svg"), "utf8")
-
-const transparent = (fill) => master.replaceAll(navy, fill)
-const tile = (scale = 0.78) => {
-  const offset = (512 - 512 * scale) / 2
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="92" fill="${surface}"/>
-  <g transform="translate(${offset} ${offset}) scale(${scale})">${mark.replaceAll(navy, saffron)}</g>
-</svg>`
-}
-
+const render = (svg, size, name) => sharp(Buffer.from(svg), { density: 300 }).resize(size, size).png({ compressionLevel: 9 }).toFile(join(publicDir, name))
 await Promise.all([
-  writeFile(join(assets, "logo-kraken-dark.svg"), transparent(navy)),
-  writeFile(join(assets, "logo-kraken-light.svg"), transparent(saffron)),
-  writeFile(join(assets, "logo-kraken-neutral.svg"), transparent(paper)),
-  writeFile(join(assets, "logo-kraken-nav.svg"), transparent(saffron)),
-  writeFile(join(assets, "logo-kraken-badge.svg"), tile()),
-])
-
-const render = (svg, size, output) => sharp(Buffer.from(svg), { density: 300 }).resize(size, size).png({ compressionLevel: 9 }).toFile(output)
-await Promise.all([
-  render(transparent(navy), 1024, join(assets, "logo-kraken-master.png")),
-  render(transparent(saffron), 1024, join(assets, "logo-kraken-source.png")),
-  render(transparent(saffron), 512, join(assets, "logo-kraken-nav.png")),
-  render(transparent(saffron), 512, join(assets, "logo-kraken-nav-wide.png")),
-  render(favicon, 16, join(publicDir, "favicon-16x16.png")),
-  render(favicon, 32, join(publicDir, "favicon-32x32.png")),
-  render(tile(0.72), 180, join(publicDir, "apple-touch-icon.png")),
-  render(tile(0.72), 192, join(publicDir, "android-chrome-192x192.png")),
-  render(tile(0.72), 512, join(publicDir, "android-chrome-512x512.png")),
+  render(icon, 16, "favicon-16x16.png"),
+  render(icon, 32, "favicon-32x32.png"),
+  render(square, 180, "apple-touch-icon.png"),
+  render(square, 192, "android-chrome-192x192.png"),
+  render(square, 512, "android-chrome-512x512.png"),
 ])
 
 const png = await readFile(join(publicDir, "favicon-32x32.png"))
@@ -59,4 +31,4 @@ ico.writeUInt32LE(png.length, 14)
 ico.writeUInt32LE(22, 18)
 await writeFile(join(publicDir, "favicon.ico"), Buffer.concat([ico, png]))
 
-console.log("Generated logo variants, favicons, and device icons")
+console.log("Generated favicons and device icons")

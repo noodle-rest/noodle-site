@@ -1,0 +1,374 @@
+---
+import icon from "../assets/noodle/icon.svg"
+import CopyCommand from "../components/CopyCommand.astro"
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { checksums, files, systems, version } from "../lib/downloads"
+
+const more = [
+  ["GitHub Actions", "Installs an exact version and checks its SHA-256.", "uses: noodle-rest/setup-noodle@v1", "/docs/getting-started/installation/#github-actions"],
+  ["Agent skill", "For Claude, Cursor, Codex, and OpenCode.", "noodle agent install", "/docs/guides/ai-agent-skills/"],
+  ["From source", "Needs Bun. The binary lands at ./noodle.", "bun run build:bin", "/docs/getting-started/installation/#from-source"],
+  ["Checksums", "The SHA-256 of each terminal binary.", "SHA256SUMS", checksums],
+]
+---
+
+<BaseLayout
+  title="Download Noodle"
+  description="Download Noodle for macOS, Windows, and Linux: the desktop app, the terminal version, and every installer and package."
+>
+  <main class="download">
+    <section class="pick">
+      <img src={icon.src} width="112" height="112" alt="" />
+      {systems.map(({ id, name, needs, button, href, others, note }) => (
+        <div class="system" data-system={id}>
+          <h1>Noodle for {name}</h1>
+          <p>{version}, desktop beta. {needs}.</p>
+          <a class="button" href={href}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+            {button}
+          </a>
+          <div class="others">{others.map(([label, link]) => <a href={link}>{label}</a>)}</div>
+          <p class="note">{note}</p>
+        </div>
+      ))}
+      <div class="switch" role="group" aria-label="Operating system">
+        {systems.map(({ id, name }) => <button type="button" data-pick={id} aria-pressed={id === "macos" ? "true" : "false"}>{name}</button>)}
+      </div>
+    </section>
+
+    <section aria-labelledby="all-title">
+      <header>
+        <h2 id="all-title">All downloads</h2>
+        {systems.map(({ id, command }) => <div class="system command" data-system={id}><CopyCommand command={command} /></div>)}
+      </header>
+        <table aria-labelledby="all-title">
+          <thead><tr><th scope="col">System</th><th scope="col">Processor</th><th scope="col">Desktop app</th><th scope="col">Terminal only</th></tr></thead>
+          <tbody>
+            {files.map(({ system, processor, desktop, terminal: [name, link] }) => (
+              <tr>
+                <th scope="row">{system}</th>
+                <td>{processor}</td>
+                <td>{desktop.map(([type, href]) => <a href={href} aria-label={`Desktop app for ${system} ${processor}, ${type}`}>{type}</a>)}</td>
+                <td><a href={link}>{name}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+    </section>
+
+    <section class="more" aria-label="Other ways to install">
+      {more.map(([title, body, code, href]) => (
+        <article>
+          <h2><a href={href}>{title}</a></h2>
+          <p>{body}</p>
+          <code>{code}</code>
+        </article>
+      ))}
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const root = document.documentElement
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-pick]")]
+  const show = (system: string) => {
+    root.dataset.os = system
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pick === system)))
+  }
+  show(root.dataset.os ?? "macos")
+  buttons.forEach((button) => button.addEventListener("click", () => show(button.dataset.pick!)))
+</script>
+
+<style>
+  .download {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 2rem;
+  }
+
+  .pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(4.5rem, 8vw, 6.75rem);
+    text-align: center;
+  }
+
+  .system {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  :global(:root:not([data-os])) [data-system="macos"],
+  :global([data-os="windows"]) [data-system="windows"],
+  :global([data-os="macos"]) [data-system="macos"],
+  :global([data-os="linux"]) [data-system="linux"] {
+    display: flex;
+  }
+
+  h1 {
+    padding: 2rem 0 0.75rem;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  .pick p {
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 54px;
+    margin: 1.75rem 0 0.375rem;
+    padding-inline: 1.9rem;
+    color: var(--bg);
+    background: var(--fg);
+    border-radius: 99px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: color-mix(in srgb, var(--fg) 86%, var(--bg));
+  }
+
+  .button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.4rem;
+  }
+
+  .others a,
+  td a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  :is(.others, td, .more h2) a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .pick .note {
+    max-width: 30em;
+    min-height: 3em;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .switch {
+    display: inline-flex;
+    margin-top: 2.25rem;
+    padding: 4px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+  }
+
+  .switch button {
+    min-height: 40px;
+    padding-inline: 1.25rem;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 99px;
+    font: 500 0.9375rem/1 var(--font-sans);
+    cursor: pointer;
+  }
+
+  .switch button:hover {
+    color: var(--fg);
+  }
+
+  .switch [aria-pressed="true"] {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--fg) 14%, var(--bg-elevated));
+  }
+
+  :global([data-theme="light"]) .switch [aria-pressed="true"] {
+    background: var(--bg-card);
+    box-shadow: 0 1px 3px rgb(20 14 50 / 0.2);
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
+    padding-bottom: 1.4rem;
+  }
+
+  header h2 {
+    font-size: 1.75rem;
+  }
+
+  .command {
+    width: min(28rem, 100%);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th,
+  td {
+    height: 60px;
+    padding: 0.35rem 0.75rem 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  thead th {
+    height: 44px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  th:first-child {
+    width: 18%;
+  }
+
+  th:nth-child(2) {
+    width: 20%;
+  }
+
+  th:nth-child(3) {
+    width: 32%;
+  }
+
+  td:nth-child(2) {
+    color: var(--muted);
+  }
+
+  td a + a {
+    margin-left: 1.25rem;
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 5rem 0 5.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .more article {
+    padding: 1.6rem 1.5rem 0 0;
+  }
+
+  .more article + article {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .more h2 {
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .more h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .more p {
+    padding-bottom: 0.75rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .more code {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 900px) {
+    .download {
+      padding-inline: 1.125rem;
+    }
+
+    .more {
+      grid-template-columns: minmax(0, 1fr);
+      margin-block: 4rem;
+      border-top: 0;
+    }
+
+    .more article,
+    .more article + article {
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--border);
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 700px) {
+    /* Each system becomes a block, so no file is out of view. */
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 0.6rem;
+      padding-block: 1rem 0.6rem;
+      border-top: 1px solid var(--border);
+    }
+
+    th,
+    td {
+      width: auto !important;
+      height: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    td:nth-child(n + 3) {
+      display: flex;
+      grid-column: 1 / -1;
+      align-items: center;
+    }
+
+    td:nth-child(n + 3)::before {
+      width: 5.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      content: "Desktop";
+    }
+
+    td:nth-child(4)::before {
+      content: "Terminal";
+    }
+  }
+</style>

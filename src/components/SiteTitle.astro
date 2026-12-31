@@ -1,40 +1,19 @@
 ---
-import { logos } from "virtual:starlight/user-images"
-import config from "virtual:starlight/user-config"
+import icon from "../assets/noodle/icon.svg"
 const { siteTitleHref } = Astro.locals.starlightRoute
 ---
 
 <div class="site-title-group">
   <a href={siteTitleHref} class="site-title sl-flex">
-    {
-      config.logo && logos.dark && (
-        <>
-          <img
-            class:list={{ "light:sl-hidden print:hidden": !("src" in config.logo) }}
-            alt={config.logo.alt}
-            src={logos.dark.src}
-            width={logos.dark.width}
-            height={logos.dark.height}
-          />
-          {!("src" in config.logo) && (
-            <img
-              class="dark:sl-hidden print:block"
-              alt={config.logo.alt}
-              src={logos.light?.src}
-              width={logos.light?.width}
-              height={logos.light?.height}
-            />
-          )}
-        </>
-      )
-    }
-    <span class:list={{ "sr-only": config.logo?.replacesTitle }} translate="no">noodle</span>
+    <img src={icon.src} width="30" height="30" alt="" />
+    <span translate="no">Noodle</span>
 </a>
 
 <div class="site-nav-links">
   <a href="/docs/">Docs</a>
   <a href="/compare/">Compare</a>
   <a href="/blog/">Blog</a>
+  <a href="/download/">Download</a>
 </div>
 </div>
 
@@ -55,15 +34,10 @@ const { siteTitleHref } = Astro.locals.starlightRoute
     }
     .site-title span {
       overflow: hidden;
-      font-family: "Bodoni Moda", Georgia, serif;
-      font-size: 1.65rem;
-      font-weight: 400;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       line-height: 1;
-    }
-    .site-title img {
-      width: 38px;
-      height: 32px;
-      object-fit: contain;
     }
     .site-nav-links {
       display: inline-flex;
@@ -73,10 +47,7 @@ const { siteTitleHref } = Astro.locals.starlightRoute
     .site-nav-links a {
       color: var(--sl-color-gray-2);
       text-decoration: none;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
+      font-size: 0.9rem;
       white-space: nowrap;
     }
     .site-nav-links a:hover {

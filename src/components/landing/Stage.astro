@@ -1,0 +1,178 @@
+---
+import desktopDark from "../../assets/landing/desktop-dark.png"
+import desktopLight from "../../assets/landing/desktop-light.png"
+import desktopPhoneDark from "../../assets/landing/desktop-phone-dark.png"
+import desktopPhoneLight from "../../assets/landing/desktop-phone-light.png"
+import tui from "../../assets/landing/tui.png"
+import tuiPhone from "../../assets/landing/tui-phone.png"
+import { version } from "../../lib/downloads"
+import { agentChange, collectionRun, junitReport, requestFile, requestRun } from "./examples"
+import Shot from "./Shot.astro"
+import Window from "./Window.astro"
+
+const tabs = ["Desktop", "TUI", "CLI", "CI", "Agent"]
+const widths = [720, 1080, 1440, 1920, 2432, 3000]
+const sizes = "(min-width: 1280px) 1216px, calc(100vw - 36px)"
+
+const desktopAlt = "The Noodle desktop app with the request Get user open and its 200 OK response"
+
+const workflow = `- uses: noodle-rest/setup-noodle@v1
+  with:
+    version: ${version}
+- run: noodle collection run ./api --env ci
+    --reporter junit
+    --output results.xml`
+---
+
+<div class="stage">
+  <div class="tabs" role="tablist" aria-label="The same collection in each tool">
+    {tabs.map((name, index) => (
+      <button type="button" role="tab" id={`tab-${name}`} aria-controls={`panel-${name}`} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1}>{name}</button>
+    ))}
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-Desktop" aria-labelledby="tab-Desktop">
+    <Shot class="dark-only" image={desktopDark} phone={desktopPhoneDark} alt={desktopAlt} widths={widths} sizes={sizes} />
+    <Shot class="light-only" image={desktopLight} phone={desktopPhoneLight} alt={desktopAlt} widths={widths} sizes={sizes} />
+  </div>
+  <div class="panel" role="tabpanel" id="panel-TUI" aria-labelledby="tab-TUI" hidden>
+    <Shot image={tui} phone={tuiPhone} alt="Noodle in the terminal with the same collection, the same request, and the same response" widths={widths} sizes={sizes} />
+  </div>
+  <div class="panel split" role="tabpanel" id="panel-CLI" aria-labelledby="tab-CLI" hidden>
+    <Window terminal title="api/users/get-user.yml" code={requestFile} />
+    <div>
+      <Window terminal title="One request"><pre set:html={requestRun} /></Window>
+      <Window terminal title="The whole collection"><pre set:html={collectionRun("dev")} /></Window>
+    </div>
+  </div>
+  <div class="panel split" role="tabpanel" id="panel-CI" aria-labelledby="tab-CI" hidden>
+    <Window terminal title=".github/workflows/api.yml" code={workflow} />
+    <div>
+      <Window terminal title="Run"><pre set:html={collectionRun("ci")} /></Window>
+      <Window terminal title="results.xml" code={junitReport} lang="xml" />
+    </div>
+  </div>
+  <div class="panel split" role="tabpanel" id="panel-Agent" aria-labelledby="tab-Agent" hidden>
+    <Window terminal title="api/users/get-user.yml" code={requestFile} />
+    <div>
+      <Window terminal title="Agent"><pre set:html={agentChange} /></Window>
+      <Window terminal title="Terminal"><pre set:html={collectionRun("dev")} /></Window>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".stage [role=tab]")]
+  const select = (tab: HTMLButtonElement) => tabs.forEach((other) => {
+    const selected = other === tab
+    other.setAttribute("aria-selected", String(selected))
+    other.tabIndex = selected ? 0 : -1
+    document.getElementById(other.getAttribute("aria-controls")!)!.hidden = !selected
+  })
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(tab))
+    tab.addEventListener("keydown", (event) => {
+      const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: -1 }[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      const target = tabs.at(next % tabs.length)!
+      select(target)
+      target.focus()
+    })
+  })
+</script>
+
+<style>
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .tabs {
+    display: inline-flex;
+    padding: 4px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+  }
+
+  .tabs button {
+    min-height: 40px;
+    padding-inline: 1.25rem;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 99px;
+    font: 500 0.9375rem/1 var(--font-sans);
+    cursor: pointer;
+  }
+
+  .tabs button:hover {
+    color: var(--fg);
+  }
+
+  .tabs [aria-selected="true"] {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--fg) 14%, var(--bg-elevated));
+  }
+
+  :global([data-theme="light"]) .tabs [aria-selected="true"] {
+    background: var(--bg-card);
+    box-shadow: 0 1px 3px rgb(20 14 50 / 0.2);
+  }
+
+  .panel {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--border), 0 40px 80px -30px rgb(20 14 50 / 0.35);
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    background: #3a4c67;
+    gap: 1px;
+  }
+
+  .split > div:not(.window) {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .split :global(.window) {
+    border-radius: 0;
+  }
+
+  .split :global(pre) {
+    font-size: clamp(0.75rem, 1.12vw, 1rem);
+  }
+
+  @media (min-width: 901px) {
+    /* The size of the two captures, so the page stays still between tabs. */
+    .split {
+      aspect-ratio: 1500 / 860;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .tabs button {
+      padding-inline: clamp(0.5rem, 3vw, 1rem);
+    }
+
+    .panel {
+      border-radius: 8px;
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -22,7 +22,7 @@ Build: `bun run build`
 ## Tech Stack
 
 - **Framework:** [Astro](https://astro.build) with [Starlight](https://starlight.astro.build)
-- **Theme:** Catppuccin Mocha (dark) / Latte (light)
+- **Theme:** one dark and one light palette, in `src/lib/themes.ts`
 - **Hosting:** Netlify
 
 ## 🚀 Project Structure
