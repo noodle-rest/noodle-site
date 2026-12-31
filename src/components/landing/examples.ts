@@ -63,13 +63,20 @@ export const totalDiff = `<i>api/orders/create-order.yml</i>
 export const collectionTree = `api/
 ├─ .environments/
 │  └─ dev.env
+├─ auth/
+│  ├─ log-in.yml
+│  └─ refresh-token.yml
 ├─ orders/
 │  ├─ <b>create-order.yml</b>
 │  ├─ list-orders.yml
 │  └─ refund-order.yml
 ├─ users/
+│  ├─ create-user.yml
+│  ├─ delete-user.yml
 │  ├─ get-user.yml
-│  └─ list-users.yml
+│  ├─ list-users.yml
+│  └─ update-user.yml
+├─ health.yml
 └─ settings.yml`
 
 export const environmentFile = `base_url=https://api.example.com
@@ -89,9 +96,10 @@ ${ok} Imported Shop API
   3 requests, 2 folders, 1 environment`
 
 export const newRequestRun = `${command("noodle request run orders/cancel-order --collection ./api")}
-${ok} POST orders/cancel-order  <b>200 OK</b>  41ms
-  Assertions: 1 passed, 0 failed
-    ${ok} status equals`
+${ok} POST orders/cancel-order  <b>200 OK</b>  52ms
+  Assertions: 2 passed, 0 failed
+    ${ok} status equals
+    ${ok} body.status equals`
 
 export const newRequest = `name: Cancel order
 method: POST
@@ -99,7 +107,13 @@ url: $base_url/orders/:id/cancel
 path_params:
   - name: id
     value: "1013"
+auth:
+  type: bearer
+  token: $api_token
 assert:
   - expression: status
     operator: equals
-    value: 200`
+    value: 200
+  - expression: body.status
+    operator: equals
+    value: cancelled`

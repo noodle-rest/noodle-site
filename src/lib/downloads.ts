@@ -13,7 +13,8 @@ export const systems = [
     id: "windows", name: "Windows", needs: "Windows x64",
     button: "Download for Windows", href: desktop("windows-x86_64-setup.exe"),
     others: [["Terminal version, .exe", terminal("windows-x86_64.exe")]],
-    note: "Windows support is in beta and the files are not signed yet, so Windows may ask you to confirm.",
+    note: "Windows support is in beta and the files are not signed yet, so Windows may ask you to confirm. Defender has flagged version 0.10.1.",
+    noteLink: ["See what we know", "/docs/getting-started/installation/#windows-x64-beta"],
     command: "irm https://noodlerest.dev/install.ps1 | iex",
   },
   {

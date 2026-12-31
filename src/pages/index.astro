@@ -1,8 +1,12 @@
 ---
 import assertDark from "../assets/landing/assert-dark.png"
 import assertLight from "../assets/landing/assert-light.png"
+import assertPhoneDark from "../assets/landing/assert-phone-dark.png"
+import assertPhoneLight from "../assets/landing/assert-phone-light.png"
 import networkDark from "../assets/landing/network-dark.png"
 import networkLight from "../assets/landing/network-light.png"
+import networkPhoneDark from "../assets/landing/network-phone-dark.png"
+import networkPhoneLight from "../assets/landing/network-phone-light.png"
 import icon from "../assets/noodle/icon.svg"
 import CopyCommand from "../components/CopyCommand.astro"
 import { collectionRun, collectionTree, environmentFile, importCommand, importRun, requestFile, secretSet, statusDiff, totalDiff } from "../components/landing/examples"
@@ -99,10 +103,23 @@ const homeStructuredData = {
         <a class="button" href="/download/">Download {systems.map(({ id, name }) => <span data-for-os={id}>for {name}</span>)}<span data-for-os="">Noodle</span></a>
         <a class="button quiet" href="/docs/getting-started/quick-start/">Quick start</a>
       </div>
-      <small>No account needed.</small>
+      <small>No account needed. <a href="#import">Imports your Postman collections.</a></small>
     </header>
 
     <Stage />
+
+    <section id="import" class="cards">
+      <article class="wide import" aria-labelledby="import-title">
+        <div>
+          <h2 id="import-title">Bring your collection.</h2>
+          <p>In the app, choose <b>Import a collection</b> and pick your Postman, Insomnia, OpenAPI, or Swagger file. You get plain YAML files you can edit, and you can <a href="/docs/import/export/">export</a> back to OpenAPI or Postman anytime.</p>
+          <p>Requests, folders, auth, and variables come across. Scripts that use <code>pm.*</code> need rewriting, and Noodle <a href="/docs/import/import/#script-compatibility">tells you which</a>.</p>
+          <CopyCommand command={importCommand} />
+          <p class="needs">For the terminal, <a href="/docs/getting-started/installation/">install the <code>noodle</code> command</a>.</p>
+        </div>
+        <Window terminal title="Terminal"><pre set:html={importRun} /></Window>
+      </article>
+    </section>
 
     <section aria-labelledby="change-title">
       <header>
@@ -114,8 +131,8 @@ const homeStructuredData = {
           <h3>Add it in the app.</h3>
           <p>A new order should start as pending.</p>
           <div class="proof shot">
-            <Shot class="dark-only" image={assertDark} alt={assertAlt} {...panel} />
-            <Shot class="light-only" image={assertLight} alt={assertAlt} {...panel} />
+            <Shot class="dark-only" image={assertDark} phone={assertPhoneDark} alt={assertAlt} {...panel} />
+            <Shot class="light-only" image={assertLight} phone={assertPhoneLight} alt={assertAlt} {...panel} />
           </div>
         </li>
         <li>
@@ -136,9 +153,9 @@ const homeStructuredData = {
       </ol>
     </section>
 
-    <section id="features" aria-labelledby="features-title">
+    <section aria-labelledby="files-title">
       <header>
-        <h2 id="features-title">Your API lives in the repo.</h2>
+        <h2 id="files-title">Your API lives in the repo.</h2>
         <p>Requests, environments, and tests are files beside your code. Branch them, review them, and merge them with the change they belong to.</p>
       </header>
       <div class="cards">
@@ -162,41 +179,32 @@ const homeStructuredData = {
           <h3><a href="/docs/guides/using-the-response-pane/">See the whole exchange.</a></h3>
           <p>Body, headers, cookies, and where the time went.</p>
           <div class="proof shot">
-            <Shot class="dark-only" image={networkDark} alt={networkAlt} {...panel} />
-            <Shot class="light-only" image={networkLight} alt={networkAlt} {...panel} />
+            <Shot class="dark-only" image={networkDark} phone={networkPhoneDark} alt={networkAlt} {...panel} />
+            <Shot class="light-only" image={networkLight} phone={networkPhoneLight} alt={networkAlt} {...panel} />
           </div>
         </article>
-        <article class="wide import" aria-labelledby="import-title">
+        <article class="wide agent">
           <div>
-            <h3 id="import-title">Bring your collection.</h3>
-            <p><a href="/docs/import/import/">Import</a> from Postman, Insomnia, OpenAPI, or Swagger, and get plain YAML files you can edit. <a href="/docs/import/export/">Export</a> back to OpenAPI or Postman anytime.</p>
-            <CopyCommand command={importCommand} />
-            <p>Still choosing? <a href="/compare/">Compare Noodle</a> with Postman, Bruno, Yaak, and Posting.</p>
+            <div>
+              <h3><a href="/docs/guides/ai-agent-skills/">Ask your agent.</a></h3>
+              <p>Noodle teaches Claude, Cursor, Codex, OpenCode, and more to write, organize, and run your collection.</p>
+            </div>
+            <div>
+              <CopyCommand command="noodle agent install" />
+              <p class="needs">Or choose <b>Install the Noodle skill for agents</b> in the app.</p>
+            </div>
           </div>
-          <Window terminal title="Terminal"><pre set:html={importRun} /></Window>
+          <ul class="silk" aria-label="Things to ask">
+            {asks.map((ask) => <li>{ask}</li>)}
+          </ul>
         </article>
       </div>
     </section>
 
-    <section class="cards">
-      <article class="wide agent" aria-labelledby="agent-title">
-        <div>
-          <div>
-            <h2 id="agent-title">Ask your agent.</h2>
-            <p>Noodle teaches it the format and the commands, so it can write, organize, and run your collection. <a href="/docs/guides/ai-agent-skills/" aria-label="Works with these coding agents">Works with</a> Claude, Cursor, Codex, OpenCode, and more.</p>
-          </div>
-          <CopyCommand command="noodle agent install" />
-        </div>
-        <ul class="silk" aria-label="Things to ask">
-          {asks.map((ask) => <li>{ask}</li>)}
-        </ul>
-      </article>
-    </section>
-
-    <section aria-labelledby="capability-title">
+    <section id="features" aria-labelledby="capability-title">
       <header>
         <h2 id="capability-title">The rest of the workflow.</h2>
-        <p>Focused enough to stay fast, complete enough to handle real API work.</p>
+        <p>HTTP today. GraphQL, gRPC, and WebSocket are planned. <a href="/compare/">Compare Noodle</a> with Postman, Bruno, Yaak, and Posting.</p>
       </header>
       <div class="capabilities">
         {Object.entries(capabilities).map(([group, items]) => (
@@ -369,18 +377,32 @@ const homeStructuredData = {
     text-decoration: none;
   }
 
-  :is(h3, h4) a:hover {
+  /* An arrow, so a linked heading shows it is a link without a pointer. */
+  :is(h3, h4) a::after {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-left: 0.4em;
+    background: var(--muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9.5l7-7M4 2.5h5.5V8'/%3E%3C/svg%3E") center / contain no-repeat;
+    content: "";
+  }
+
+  :is(h3, h4) a:hover,
+  .capabilities li:hover a {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 
-  .cards p a {
+  :is(.cards, header) p a,
+  .hero small a {
     color: var(--accent);
     text-decoration: none;
   }
 
-  .cards p a:hover {
+  :is(.cards, header) p a:hover,
+  .hero small a:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -433,7 +455,21 @@ const homeStructuredData = {
   }
 
   .import :global(.copy-command) {
-    margin-block: 1.5rem 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .cards b {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .cards code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .cards .needs {
+    font-size: 1rem;
   }
 
   .cards .agent {
@@ -472,6 +508,7 @@ const homeStructuredData = {
     border-radius: 12px;
     font-size: 1.0625rem;
     line-height: 1.45;
+    text-wrap: balance;
   }
 
   .prompt {
@@ -489,11 +526,12 @@ const homeStructuredData = {
   }
 
   .landing :global(pre) {
-    overflow-x: auto;
     font-family: var(--font-mono);
     font-size: 0.875rem;
     line-height: 1.75;
-    scrollbar-width: none;
+    /* Wrapped, so no command is cut off at the edge. */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   /* What Noodle prints: dim for the prompt, green for what passed. */
@@ -524,7 +562,15 @@ const homeStructuredData = {
   }
 
   .capabilities li {
+    position: relative;
     padding-top: 1.25rem;
+  }
+
+  /* The whole entry is the link, so it is easy to tap. */
+  .capabilities a::before {
+    position: absolute;
+    inset: 0.625rem 0 -0.625rem;
+    content: "";
   }
 
   h4 {
@@ -541,6 +587,8 @@ const homeStructuredData = {
   }
 
   .landing > .closing {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -548,6 +596,16 @@ const homeStructuredData = {
     padding: 6.25rem 1.5rem 6.5rem;
     border-radius: 16px;
     text-align: center;
+  }
+
+  /* Keeps the pale streaks of the silk away from the text at every width. */
+  .closing::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    border-radius: inherit;
+    content: "";
   }
 
   .closing h2 {
@@ -599,9 +657,6 @@ const homeStructuredData = {
 
     .landing :global(pre) {
       font-size: clamp(0.7rem, 3vw, 0.8rem);
-      /* Wrapped, so no command is cut off at the edge. */
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
     }
 
     .landing :global(.content) {

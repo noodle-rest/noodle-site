@@ -45,6 +45,7 @@ const { command } = Astro.props
   button {
     flex: none;
     min-width: 5rem;
+    padding-inline: 0.75rem;
     min-height: 44px;
     color: var(--accent);
     background: none;
@@ -75,14 +76,17 @@ const { command } = Astro.props
         await navigator.clipboard.writeText(button.dataset.copy!)
         button.textContent = "Copied"
         status.textContent = "Command copied."
-        clearTimeout(timeout)
-        timeout = setTimeout(() => {
-          button.textContent = "Copy"
-          status.textContent = ""
-        }, 1800)
       } catch {
-        status.textContent = "Copy failed. Select the command and copy it."
+        // Selected, so the keyboard or a long press can copy it.
+        getSelection()?.selectAllChildren(button.previousElementSibling!)
+        button.textContent = "Copy failed"
+        status.textContent = "Copy failed. The command is selected, so you can copy it yourself."
       }
+      clearTimeout(timeout)
+      timeout = setTimeout(() => {
+        button.textContent = "Copy"
+        status.textContent = ""
+      }, 1800)
     })
   })
 </script>

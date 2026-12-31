@@ -200,6 +200,13 @@ import { stars } from "../lib/stars"
       transform: translateY(-3.75px) rotate(-45deg);
     }
   }
+
+  /* The menu button stays on the screen, also at 400% zoom. */
+  @media (max-width: 370px) {
+    .github-link {
+      display: none;
+    }
+  }
 </style>
 
 <script>
@@ -217,8 +224,17 @@ import { stars } from "../lib/stars"
       const isOpen = nav.classList.toggle("menu-open")
       toggle.setAttribute("aria-expanded", String(isOpen))
       toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu")
+      // The links come before the button, so Tab would skip them.
+      if (isOpen) nav.querySelector<HTMLAnchorElement>(".nav-pages a")?.focus()
     })
-    document.addEventListener("keydown", (event) => event.key === "Escape" && close())
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !nav.classList.contains("menu-open")) return
+      close()
+      toggle.focus()
+    })
+    document.addEventListener("click", (event) => {
+      if (!nav.contains(event.target as Node)) close()
+    })
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", close))
   }
 </script>

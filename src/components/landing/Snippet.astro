@@ -9,9 +9,11 @@ interface Props {
 }
 
 const [dark, light] = syntaxThemes
+// Shiki makes each block a tab stop, but these wrap, so there is nothing to scroll.
+const noTabStop = { pre: (node: { properties: Record<string, unknown> }) => { delete node.properties.tabindex } }
 ---
 
-<Code {...Astro.props} themes={{ dark: dark!, light: light! }} defaultColor={false} />
+<Code {...Astro.props} themes={{ dark: dark!, light: light! }} defaultColor={false} transformers={[noTabStop]} />
 
 <style is:global>
   .astro-code span {

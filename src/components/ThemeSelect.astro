@@ -4,9 +4,13 @@
 </button>
 
 <script>
-  document.querySelectorAll("[data-theme-toggle]").forEach((button) => button.addEventListener("click", () => {
-    const root = document.documentElement
+  const root = document.documentElement
+  const buttons = document.querySelectorAll("[data-theme-toggle]")
+  const label = () => buttons.forEach((button) => button.setAttribute("aria-label", `Switch to ${root.dataset.theme === "light" ? "dark" : "light"} mode`))
+  label()
+  buttons.forEach((button) => button.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light"
+    label()
     try { localStorage.setItem("noodle-theme", root.dataset.theme) } catch { /* Keep switching usable without storage. */ }
   }))
 </script>

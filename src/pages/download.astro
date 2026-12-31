@@ -19,7 +19,7 @@ const more = [
   <main class="download">
     <section class="pick">
       <img src={icon.src} width="112" height="112" alt="" />
-      {systems.map(({ id, name, needs, button, href, others, note }) => (
+      {systems.map(({ id, name, needs, button, href, others, note, noteLink }) => (
         <div class="system" data-system={id}>
           <h1>Noodle for {name}</h1>
           <p>{version}, desktop beta. {needs}.</p>
@@ -28,18 +28,25 @@ const more = [
             {button}
           </a>
           <div class="others">{others.map(([label, link]) => <a href={link}>{label}</a>)}</div>
-          <p class="note">{note}</p>
+          <p class="note">{note}{noteLink && <> <a href={noteLink[1]}>{noteLink[0]}</a>.</>}</p>
+          <p class="next">Then <a href="/docs/getting-started/quick-start/">send your first request</a> or <a href="/docs/import/import/">import from Postman</a>.</p>
         </div>
       ))}
+      {/* Phones, and any system that is not recognized. */}
+      <div class="system" data-system="">
+        <h1>Noodle runs on macOS, Windows, and Linux</h1>
+        <p>Open this page on your computer to download it, or pick a system below.</p>
+        <a class="button" href="/docs/getting-started/quick-start/">See the quick start</a>
+      </div>
       <div class="switch" role="group" aria-label="Operating system">
-        {systems.map(({ id, name }) => <button type="button" data-pick={id} aria-pressed={id === "macos" ? "true" : "false"}>{name}</button>)}
+        {systems.map(({ id, name }) => <button type="button" data-pick={id} aria-pressed="false">{name}</button>)}
       </div>
     </section>
 
     <section aria-labelledby="all-title">
       <header>
         <h2 id="all-title">All downloads</h2>
-        {systems.map(({ id, command }) => <div class="system command" data-system={id}><CopyCommand command={command} /></div>)}
+        {systems.map(({ id, command }) => <div class="system command" data-system={id}><p>Install the terminal version</p><CopyCommand command={command} /></div>)}
       </header>
         <table aria-labelledby="all-title">
           <thead><tr><th scope="col">System</th><th scope="col">Processor</th><th scope="col">Desktop app</th><th scope="col">Terminal only</th></tr></thead>
@@ -75,7 +82,7 @@ const more = [
     root.dataset.os = system
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pick === system)))
   }
-  show(root.dataset.os ?? "macos")
+  if (root.dataset.os) show(root.dataset.os)
   buttons.forEach((button) => button.addEventListener("click", () => show(button.dataset.pick!)))
 </script>
 
@@ -102,7 +109,7 @@ const more = [
     align-items: center;
   }
 
-  :global(:root:not([data-os])) [data-system="macos"],
+  :global(:root:not([data-os])) [data-system=""],
   :global([data-os="windows"]) [data-system="windows"],
   :global([data-os="macos"]) [data-system="macos"],
   :global([data-os="linux"]) [data-system="linux"] {
@@ -178,6 +185,16 @@ const more = [
     text-wrap: balance;
   }
 
+  .pick .next {
+    padding-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .pick p a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
   .switch {
     display: inline-flex;
     margin-top: 2.25rem;
@@ -188,7 +205,7 @@ const more = [
   }
 
   .switch button {
-    min-height: 40px;
+    min-height: 44px;
     padding-inline: 1.25rem;
     color: var(--muted);
     background: none;
@@ -226,7 +243,14 @@ const more = [
   }
 
   .command {
+    gap: 0.4rem;
     width: min(28rem, 100%);
+    align-items: start;
+  }
+
+  .command p {
+    color: var(--muted);
+    font-size: 0.9375rem;
   }
 
   table {

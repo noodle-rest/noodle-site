@@ -11,8 +11,8 @@ import Shot from "./Shot.astro"
 import Window from "./Window.astro"
 
 const tabs = {
-  Desktop: "A native app for macOS, Windows, and Linux.",
-  TUI: "The full client, driven from the keyboard.",
+  Desktop: "A native app for macOS, Windows, and Linux, in beta.",
+  Terminal: "The full client in your terminal, driven from the keyboard.",
   CLI: "Send one request, or run a whole folder.",
   CI: "Exit codes, with JSON and JUnit reports.",
   Agent: "A skill that teaches your agent the collection.",
@@ -22,13 +22,24 @@ const sizes = "(min-width: 1280px) 1216px, calc(100vw - 36px)"
 
 const desktopAlt = "The Noodle desktop app with the request Create order open, its JSON body, and the 201 Created response"
 
-const workflow = `- uses: noodle-rest/setup-noodle@v1
-  with:
-    version: ${version}
-- run: noodle collection run ./api orders/
-    --env ci
-    --reporter junit
-    --output results.xml`
+const workflow = `name: API checks
+on: pull_request
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    env:
+      api_token: \${{ secrets.API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: noodle-rest/setup-noodle@v1
+        with:
+          version: ${version}
+      - run: >
+          noodle collection run ./api orders/
+          --env ci
+          --reporter junit
+          --output results.xml`
 ---
 
 <div class="stage">
@@ -38,20 +49,20 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
     ))}
   </div>
 
-  <div class="panel" role="tabpanel" id="panel-Desktop" aria-labelledby="tab-Desktop">
+  <div class="panel" role="tabpanel" tabindex="0" id="panel-Desktop" aria-labelledby="tab-Desktop">
     <p>{tabs.Desktop}</p>
     <div class="frame">
       <Shot class="dark-only" image={desktopDark} phone={desktopPhoneDark} alt={desktopAlt} widths={widths} sizes={sizes} />
       <Shot class="light-only" image={desktopLight} phone={desktopPhoneLight} alt={desktopAlt} widths={widths} sizes={sizes} />
     </div>
   </div>
-  <div class="panel" role="tabpanel" id="panel-TUI" aria-labelledby="tab-TUI" hidden>
-    <p>{tabs.TUI}</p>
+  <div class="panel" role="tabpanel" tabindex="0" id="panel-Terminal" aria-labelledby="tab-Terminal" hidden>
+    <p>{tabs.Terminal}</p>
     <div class="frame">
       <Shot image={tui} phone={tuiPhone} alt="Noodle in the terminal with the same collection, the same request, and the same response" widths={widths} sizes={sizes} />
     </div>
   </div>
-  <div class="panel" role="tabpanel" id="panel-CLI" aria-labelledby="tab-CLI" hidden>
+  <div class="panel" role="tabpanel" tabindex="0" id="panel-CLI" aria-labelledby="tab-CLI" hidden>
     <p>{tabs.CLI}</p>
     <div class="frame split">
       <Window terminal title="api/orders/create-order.yml" code={requestFile} />
@@ -61,7 +72,7 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
       </div>
     </div>
   </div>
-  <div class="panel" role="tabpanel" id="panel-CI" aria-labelledby="tab-CI" hidden>
+  <div class="panel" role="tabpanel" tabindex="0" id="panel-CI" aria-labelledby="tab-CI" hidden>
     <p>{tabs.CI}</p>
     <div class="frame split">
       <Window terminal title=".github/workflows/api.yml" code={workflow} />
@@ -71,7 +82,7 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
       </div>
     </div>
   </div>
-  <div class="panel" role="tabpanel" id="panel-Agent" aria-labelledby="tab-Agent" hidden>
+  <div class="panel" role="tabpanel" tabindex="0" id="panel-Agent" aria-labelledby="tab-Agent" hidden>
     <p>{tabs.Agent}</p>
     <div class="frame split">
       <Window terminal title="api/orders/cancel-order.yml" code={newRequest} />
@@ -121,7 +132,7 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
   }
 
   .tabs button {
-    min-height: 40px;
+    min-height: 44px;
     padding-inline: 1.25rem;
     color: var(--muted);
     background: none;
@@ -186,10 +197,16 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
     font-size: clamp(0.75rem, 1.12vw, 1rem);
   }
 
-  @media (min-width: 901px) {
+  @media (min-width: 1101px) {
     /* The size of the two captures, so the page stays still between tabs. */
     .split {
       aspect-ratio: 1500 / 860;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -200,10 +217,6 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
 
     .frame {
       border-radius: 8px;
-    }
-
-    .split {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
