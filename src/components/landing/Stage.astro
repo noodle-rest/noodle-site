@@ -6,57 +6,79 @@ import desktopPhoneLight from "../../assets/landing/desktop-phone-light.png"
 import tui from "../../assets/landing/tui.png"
 import tuiPhone from "../../assets/landing/tui-phone.png"
 import { version } from "../../lib/downloads"
-import { agentChange, collectionRun, junitReport, requestFile, requestRun } from "./examples"
+import { collectionRun, junitReport, newRequest, newRequestRun, requestFile, requestRun } from "./examples"
 import Shot from "./Shot.astro"
 import Window from "./Window.astro"
 
-const tabs = ["Desktop", "TUI", "CLI", "CI", "Agent"]
+const tabs = {
+  Desktop: "A native app for macOS, Windows, and Linux.",
+  TUI: "The full client, driven from the keyboard.",
+  CLI: "Send one request, or run a whole folder.",
+  CI: "Exit codes, with JSON and JUnit reports.",
+  Agent: "A skill that teaches your agent the collection.",
+}
 const widths = [720, 1080, 1440, 1920, 2432, 3000]
 const sizes = "(min-width: 1280px) 1216px, calc(100vw - 36px)"
 
-const desktopAlt = "The Noodle desktop app with the request Get user open and its 200 OK response"
+const desktopAlt = "The Noodle desktop app with the request Create order open, its JSON body, and the 201 Created response"
 
 const workflow = `- uses: noodle-rest/setup-noodle@v1
   with:
     version: ${version}
-- run: noodle collection run ./api --env ci
+- run: noodle collection run ./api orders/
+    --env ci
     --reporter junit
     --output results.xml`
 ---
 
 <div class="stage">
   <div class="tabs" role="tablist" aria-label="The same collection in each tool">
-    {tabs.map((name, index) => (
+    {Object.keys(tabs).map((name, index) => (
       <button type="button" role="tab" id={`tab-${name}`} aria-controls={`panel-${name}`} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1}>{name}</button>
     ))}
   </div>
 
   <div class="panel" role="tabpanel" id="panel-Desktop" aria-labelledby="tab-Desktop">
-    <Shot class="dark-only" image={desktopDark} phone={desktopPhoneDark} alt={desktopAlt} widths={widths} sizes={sizes} />
-    <Shot class="light-only" image={desktopLight} phone={desktopPhoneLight} alt={desktopAlt} widths={widths} sizes={sizes} />
+    <p>{tabs.Desktop}</p>
+    <div class="frame">
+      <Shot class="dark-only" image={desktopDark} phone={desktopPhoneDark} alt={desktopAlt} widths={widths} sizes={sizes} />
+      <Shot class="light-only" image={desktopLight} phone={desktopPhoneLight} alt={desktopAlt} widths={widths} sizes={sizes} />
+    </div>
   </div>
   <div class="panel" role="tabpanel" id="panel-TUI" aria-labelledby="tab-TUI" hidden>
-    <Shot image={tui} phone={tuiPhone} alt="Noodle in the terminal with the same collection, the same request, and the same response" widths={widths} sizes={sizes} />
-  </div>
-  <div class="panel split" role="tabpanel" id="panel-CLI" aria-labelledby="tab-CLI" hidden>
-    <Window terminal title="api/users/get-user.yml" code={requestFile} />
-    <div>
-      <Window terminal title="One request"><pre set:html={requestRun} /></Window>
-      <Window terminal title="The whole collection"><pre set:html={collectionRun("dev")} /></Window>
+    <p>{tabs.TUI}</p>
+    <div class="frame">
+      <Shot image={tui} phone={tuiPhone} alt="Noodle in the terminal with the same collection, the same request, and the same response" widths={widths} sizes={sizes} />
     </div>
   </div>
-  <div class="panel split" role="tabpanel" id="panel-CI" aria-labelledby="tab-CI" hidden>
-    <Window terminal title=".github/workflows/api.yml" code={workflow} />
-    <div>
-      <Window terminal title="Run"><pre set:html={collectionRun("ci")} /></Window>
-      <Window terminal title="results.xml" code={junitReport} lang="xml" />
+  <div class="panel" role="tabpanel" id="panel-CLI" aria-labelledby="tab-CLI" hidden>
+    <p>{tabs.CLI}</p>
+    <div class="frame split">
+      <Window terminal title="api/orders/create-order.yml" code={requestFile} />
+      <div>
+        <Window terminal title="One request"><pre set:html={requestRun} /></Window>
+        <Window terminal title="A whole folder"><pre set:html={collectionRun("dev")} /></Window>
+      </div>
     </div>
   </div>
-  <div class="panel split" role="tabpanel" id="panel-Agent" aria-labelledby="tab-Agent" hidden>
-    <Window terminal title="api/users/get-user.yml" code={requestFile} />
-    <div>
-      <Window terminal title="Agent"><pre set:html={agentChange} /></Window>
-      <Window terminal title="Terminal"><pre set:html={collectionRun("dev")} /></Window>
+  <div class="panel" role="tabpanel" id="panel-CI" aria-labelledby="tab-CI" hidden>
+    <p>{tabs.CI}</p>
+    <div class="frame split">
+      <Window terminal title=".github/workflows/api.yml" code={workflow} />
+      <div>
+        <Window terminal title="Run"><pre set:html={collectionRun("ci")} /></Window>
+        <Window terminal title="results.xml" code={junitReport} lang="xml" />
+      </div>
+    </div>
+  </div>
+  <div class="panel" role="tabpanel" id="panel-Agent" aria-labelledby="tab-Agent" hidden>
+    <p>{tabs.Agent}</p>
+    <div class="frame split">
+      <Window terminal title="api/orders/cancel-order.yml" code={newRequest} />
+      <div>
+        <Window terminal title="Agent"><p>Add a request that cancels an order.</p><pre><b>+</b> api/orders/cancel-order.yml</pre></Window>
+        <Window terminal title="Terminal"><pre set:html={newRequestRun} /></Window>
+      </div>
     </div>
   </div>
 </div>
@@ -87,7 +109,7 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .tabs {
@@ -125,6 +147,15 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
 
   .panel {
     width: 100%;
+  }
+
+  .panel > p {
+    padding-bottom: 1.5rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .frame {
     overflow: hidden;
     border-radius: 14px;
     box-shadow: 0 0 0 1px var(--border), 0 40px 80px -30px rgb(20 14 50 / 0.35);
@@ -167,7 +198,7 @@ const workflow = `- uses: noodle-rest/setup-noodle@v1
       padding-inline: clamp(0.5rem, 3vw, 1rem);
     }
 
-    .panel {
+    .frame {
       border-radius: 8px;
     }
 

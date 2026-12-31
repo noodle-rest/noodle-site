@@ -1,9 +1,11 @@
 ---
+import assertDark from "../assets/landing/assert-dark.png"
+import assertLight from "../assets/landing/assert-light.png"
 import networkDark from "../assets/landing/network-dark.png"
 import networkLight from "../assets/landing/network-light.png"
 import icon from "../assets/noodle/icon.svg"
 import CopyCommand from "../components/CopyCommand.astro"
-import { collectionRun, environmentFile, requestFile, scripts } from "../components/landing/examples"
+import { collectionRun, collectionTree, environmentFile, importCommand, importRun, requestFile, scripts, secretSet, statusDiff, totalDiff } from "../components/landing/examples"
 import Shot from "../components/landing/Shot.astro"
 import Snippet from "../components/landing/Snippet.astro"
 import Stage from "../components/landing/Stage.astro"
@@ -11,44 +13,51 @@ import Window from "../components/landing/Window.astro"
 import BaseLayout from "../layouts/BaseLayout.astro"
 import { systems, version } from "../lib/downloads"
 
-const tools = [
-  ["Desktop", "A native app for macOS, Windows, and Linux."],
-  ["TUI", "The full client, driven from the keyboard."],
-  ["CLI", "Send one request, or run a whole folder."],
-  ["CI", "Exit codes, with JSON and JUnit reports."],
-  ["Agents", "A skill that teaches them your collection."],
-]
-
+const panel = { widths: [560, 840, 1120, 1448], sizes: "(min-width: 1280px) 518px, (min-width: 901px) 40vw, 86vw" }
+const assertAlt = "The Assert tab of Create order in the desktop app, with two checks: status equals 201, and body.status equals pending"
 const networkAlt = "The Network tab of a response, with the time spent on DNS, connecting, waiting, and downloading, and the events of the request"
 
 const scripting = [
-  ["Script the request", "Sign or change it before it goes.", scripts.before, "js", "/docs/guides/pre-request-scripting/"],
-  ["Script the response", "Save a value for the next request.", scripts.after, "js", "/docs/guides/pre-request-scripting/#process-a-response"],
-  ["Run them all", "In order, once per CSV or JSON row.", scripts.data, "sh", "/docs/guides/collection-runner/"],
-  ["Test the response", "JavaScript with test() and expect().", scripts.test, "js", "/docs/guides/scripted-tests/"],
+  ["Before", "Sign or change the request before it goes.", scripts.before, "js", "/docs/guides/pre-request-scripting/"],
+  ["After", "Save a value from the response for the next request.", scripts.after, "js", "/docs/guides/pre-request-scripting/#process-a-response"],
+  ["Test", "Check the response in JavaScript, with test() and expect().", scripts.test, "js", "/docs/guides/scripted-tests/"],
+  ["Repeat", "Run the folder in order, once per CSV or JSON row.", scripts.data, "sh", "/docs/guides/collection-runner/"],
 ] as const
 
-const capabilities = [
-  ["Requests", "URL, params, headers, body, and auth", "/docs/guides/using-the-request-pane/"],
-  ["Authentication", "OAuth, bearer, API key, AWS SigV4, and NTLM, set once per collection", "/docs/guides/authentication/"],
-  ["Responses", "Text, image previews, binary downloads, headers, cookies, and results", "/docs/guides/using-the-response-pane/"],
-  ["Collections", "Folders, inherited context, and Git-friendly files", "/docs/guides/collections/"],
-  ["Environments", "Switchable variables and secure values", "/docs/guides/using-environments/"],
-  ["History", "Earlier sends saved with each request, known secrets masked", "/docs/guides/using-the-response-pane/#timeline"],
-  ["cURL and code", "Paste a cURL command as a request, or turn a request into client code", "/docs/guides/using-the-request-pane/#importing-and-generating-code"],
-  ["Portability", "Import OpenAPI, Swagger, Postman, and Insomnia. Export OpenAPI and Postman.", "/docs/import/import/"],
-  ["Transport", "Proxy, TLS, and mTLS", "/docs/guides/proxies-and-tls/"],
-  ["Cookies", "A cookie jar for each collection, sent and updated for you", "/docs/guides/cookies/"],
-  ["Streaming", "Watch Server-Sent Events and NDJSON as they arrive", "/docs/guides/using-the-response-pane/#streaming-responses"],
-  ["Visualization", "Search and explore JSON or XML responses as trees and tables", "/docs/guides/using-the-response-pane/#source-and-visual"],
-  ["Chaining", "Capture response values and reuse them in later requests", "/docs/guides/captures/"],
-  ["Assertions", "Check status, headers, timing, and JSON values without code", "/docs/guides/assertions/"],
-  ["Automation", "GitHub Actions setup, CLI exit codes, and JSON or JUnit reports", "/docs/guides/automation/"],
+const asks = [
+  "Add a request that cancels an order.",
+  "Move the headers these requests share to their folder.",
+  "Run the orders and tell me why one fails.",
+  "Turn this OpenAPI file into a collection.",
 ]
+
+const capabilities = {
+  Send: [
+    ["Requests", "URL, params, headers, body, and auth", "/docs/guides/using-the-request-pane/"],
+    ["Authentication", "OAuth, bearer, API key, AWS SigV4, and NTLM, set once per collection", "/docs/guides/authentication/"],
+    ["Environments", "Switchable variables and secure values", "/docs/guides/using-environments/"],
+    ["cURL and code", "Paste a cURL command as a request, or turn a request into client code", "/docs/guides/using-the-request-pane/#importing-and-generating-code"],
+    ["Cookies", "A cookie jar for each collection, sent and updated for you", "/docs/guides/cookies/"],
+    ["Transport", "Proxy, TLS, and mTLS", "/docs/guides/proxies-and-tls/"],
+  ],
+  Inspect: [
+    ["Responses", "Text, image previews, binary downloads, headers, cookies, and results", "/docs/guides/using-the-response-pane/"],
+    ["Visualization", "Search and explore JSON or XML responses as trees and tables", "/docs/guides/using-the-response-pane/#source-and-visual"],
+    ["Streaming", "Watch Server-Sent Events and NDJSON as they arrive", "/docs/guides/using-the-response-pane/#streaming-responses"],
+    ["History", "Earlier sends saved with each request, known secrets masked", "/docs/guides/using-the-response-pane/#timeline"],
+  ],
+  Automate: [
+    ["Collections", "Folders, inherited context, and Git-friendly files", "/docs/guides/collections/"],
+    ["Chaining", "Capture response values and reuse them in later requests", "/docs/guides/captures/"],
+    ["Assertions", "Check status, headers, timing, and JSON values without code", "/docs/guides/assertions/"],
+    ["Automation", "GitHub Actions setup, CLI exit codes, and JSON or JUnit reports", "/docs/guides/automation/"],
+    ["Portability", "Import OpenAPI, Swagger, Postman, and Insomnia. Export OpenAPI and Postman.", "/docs/import/import/"],
+  ],
+}
 
 const site = Astro.site ?? Astro.url
 const homeUrl = new URL("/", site).href
-const homeDescription = "Keep API requests, scripts, and tests versioned in Git alongside your code. Use the same collection from the desktop app, TUI, CLI, CI, or a coding agent."
+const homeDescription = "Noodle is a free, open source API client that keeps requests, scripts, and tests in Git beside your code. Use the same collection from the desktop app, TUI, CLI, CI, or a coding agent."
 const homeStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -92,51 +101,86 @@ const homeStructuredData = {
   <main class="landing">
     <header class="hero">
       <h1>The repository is the workspace.</h1>
-      <p>Keep one collection of plain files beside your code, and use it wherever you happen to be working.</p>
+      <p>Noodle is a free, open source API client. Your requests are plain files in your repo, so the desktop app, the terminal, CI, and your coding agent all use the same ones.</p>
       <div class="actions">
         <a class="button" href="/download/">Download {systems.map(({ id, name }) => <span data-for-os={id}>for {name}</span>)}<span data-for-os="">Noodle</span></a>
         <a class="button quiet" href="/docs/getting-started/quick-start/">Quick start</a>
       </div>
+      <small>No account needed.</small>
     </header>
 
     <Stage />
 
-    <ul class="tools">
-      {tools.map(([name, body]) => <li><h2>{name}</h2><p>{body}</p></li>)}
-    </ul>
+    <section aria-labelledby="change-title">
+      <header>
+        <h2 id="change-title">One change, every tool.</h2>
+        <p>Add a check to a request once. It is saved in a file, so every other tool already has it.</p>
+      </header>
+      <ol class="cards">
+        <li>
+          <h3>Add it in the app.</h3>
+          <p>A new order should start as pending.</p>
+          <div class="proof shot">
+            <Shot class="dark-only" image={assertDark} alt={assertAlt} {...panel} />
+            <Shot class="light-only" image={assertLight} alt={assertAlt} {...panel} />
+          </div>
+        </li>
+        <li>
+          <h3>Review it in Git.</h3>
+          <p>Three lines that anyone on the team can read.</p>
+          <div class="proof"><Window terminal title="Terminal"><pre set:html={statusDiff} /></Window></div>
+        </li>
+        <li>
+          <h3><a href="/docs/guides/automation/">Let CI run it.</a></h3>
+          <p>The same folder, now with two checks.</p>
+          <div class="proof"><Window terminal title="CI"><pre set:html={collectionRun("ci", 2)} /></Window></div>
+        </li>
+        <li>
+          <h3><a href="/docs/guides/ai-agent-skills/">Have your agent add the next.</a></h3>
+          <p>It edits the file you just reviewed.</p>
+          <div class="proof"><Window terminal title="Agent"><p class="prompt">Also check that the total is a number.</p><pre set:html={totalDiff} /></Window></div>
+        </li>
+      </ol>
+    </section>
 
     <section id="features" aria-labelledby="features-title">
       <header>
         <h2 id="features-title">Your API lives in the repo.</h2>
-        <p>Requests, environments, and tests are files beside your code. Send them from the app or the terminal, then run them in CI.</p>
+        <p>Requests, environments, and tests are files beside your code. Branch them, review them, and merge them with the change they belong to.</p>
       </header>
       <div class="cards">
-        <article class="wide">
-          <div class="copy">
+        <article class="wide files">
+          <div>
             <h3><a href="/docs/reference/collection-format/">Requests are files.</a></h3>
-            <p>Plain YAML, versioned in Git.</p>
+            <p>One readable YAML file for each request, in folders you name.</p>
+            <pre set:html={collectionTree} />
           </div>
-          <div class="silk"><Window title="api/users/get-user.yml" code={requestFile} /></div>
+          <Window title="api/orders/create-order.yml" code={requestFile} />
         </article>
         <article>
-          <div class="proof"><Window title=".environments/dev.env" code={environmentFile} lang="dotenv" /></div>
           <h3><a href="/docs/guides/using-environments/">Secrets stay out of Git.</a></h3>
-          <p>They live in your OS vault.</p>
+          <p>The file keeps the name. Your system's vault keeps the value.</p>
+          <div class="proof stack">
+            <Window title="api/.environments/dev.env" code={environmentFile} lang="dotenv" />
+            <Window terminal title="Terminal"><pre set:html={secretSet} /></Window>
+          </div>
         </article>
         <article>
-          <div class="proof"><Window terminal title="Terminal"><pre set:html={collectionRun("dev")} /></Window></div>
-          <h3><a href="/docs/guides/automation/">Run it anywhere.</a></h3>
-          <p>On the desktop, in the TUI, the CLI, CI, or an agent.</p>
+          <h3><a href="/docs/guides/using-the-response-pane/">See the whole exchange.</a></h3>
+          <p>Body, headers, cookies, and where the time went.</p>
+          <div class="proof shot">
+            <Shot class="dark-only" image={networkDark} alt={networkAlt} {...panel} />
+            <Shot class="light-only" image={networkLight} alt={networkAlt} {...panel} />
+          </div>
         </article>
-        <article class="wide">
-          <div class="copy">
-            <h3><a href="/docs/guides/using-the-response-pane/">See the whole exchange.</a></h3>
-            <p>Body, headers, cookies, timing.</p>
+        <article class="wide import" aria-labelledby="import-title">
+          <div>
+            <h3 id="import-title">Bring your collection.</h3>
+            <p><a href="/docs/import/import/">Import</a> from Postman, Insomnia, OpenAPI, or Swagger, and get plain YAML files you can edit. <a href="/docs/import/export/">Export</a> back to OpenAPI or Postman anytime.</p>
+            <CopyCommand command={importCommand} />
+            <p>Still choosing? <a href="/compare/">Compare Noodle</a> with Postman, Bruno, Yaak, and Posting.</p>
           </div>
-          <div class="silk network">
-            <Shot class="dark-only" image={networkDark} alt={networkAlt} widths={[616, 924, 1232]} sizes="(min-width: 700px) 600px, 86vw" />
-            <Shot class="light-only" image={networkLight} alt={networkAlt} widths={[616, 924, 1232]} sizes="(min-width: 700px) 600px, 86vw" />
-          </div>
+          <Window terminal title="Terminal"><pre set:html={importRun} /></Window>
         </article>
       </div>
     </section>
@@ -146,40 +190,29 @@ const homeStructuredData = {
         <h2 id="scripting-title">JavaScript before and after.</h2>
         <p>Change a request before it goes out, use what comes back, then test it.</p>
       </header>
-      <div class="cards">
+      <ol class="script">
         {scripting.map(([title, body, code, lang, href]) => (
-          <article class="script">
+          <li>
             <h3><a href={href}>{title}</a></h3>
             <p>{body}</p>
             <Snippet code={code} lang={lang} />
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
 
     <section class="cards">
-      <article class="wide" aria-labelledby="agent-title">
-        <div class="copy spread">
+      <article class="wide agent" aria-labelledby="agent-title">
+        <div>
           <div>
             <h2 id="agent-title">Ask your agent.</h2>
-            <p>Tell it what you need, and it writes the file in your repo. <a href="/docs/guides/ai-agent-skills/" aria-label="Works with these coding agents">Works with</a> Claude, Cursor, Codex, OpenCode, and more.</p>
+            <p>Noodle teaches it the format and the commands, so it can write, organize, and run your collection. <a href="/docs/guides/ai-agent-skills/" aria-label="Works with these coding agents">Works with</a> Claude, Cursor, Codex, OpenCode, and more.</p>
           </div>
           <CopyCommand command="noodle agent install" />
         </div>
-        <div class="silk">
-          <Window terminal title="Agent">
-            <p class="prompt">Add a GET request for user profiles.</p>
-            <pre><b>+</b> users/user-profiles.yml</pre>
-            <Snippet code={"name: User profiles\nmethod: GET\nurl: $base_url/users/profiles"} lang="yaml" />
-          </Window>
-        </div>
-      </article>
-      <article class="wide import" aria-labelledby="import-title">
-        <div>
-          <h2 id="import-title">Bring your collection.</h2>
-          <p><a href="/docs/import/import/">Import</a> from Postman, Insomnia, OpenAPI, or Swagger, and get plain YAML files you can edit. <a href="/docs/import/export/">Export</a> back to OpenAPI or Postman anytime.</p>
-        </div>
-        <CopyCommand command="noodle import ./openapi.json --output ./collection" />
+        <ul class="silk" aria-label="Things to ask">
+          {asks.map((ask) => <li>{ask}</li>)}
+        </ul>
       </article>
     </section>
 
@@ -189,11 +222,13 @@ const homeStructuredData = {
         <p>Focused enough to stay fast, complete enough to handle real API work.</p>
       </header>
       <div class="capabilities">
-        {capabilities.map(([title, body, href]) => (
-          <article>
-            <h3><a href={href}>{title}</a></h3>
-            <p>{body}</p>
-          </article>
+        {Object.entries(capabilities).map(([group, items]) => (
+          <div>
+            <h3>{group}</h3>
+            <ul>
+              {items.map(([title, body, href]) => <li><h4><a href={href}>{title}</a></h4><p>{body}</p></li>)}
+            </ul>
+          </div>
         ))}
       </div>
     </section>
@@ -224,7 +259,7 @@ const homeStructuredData = {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(3.5rem, 6vw, 5.25rem) 0 clamp(3rem, 5.5vw, 4.75rem);
+    padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
     text-align: center;
   }
 
@@ -235,7 +270,7 @@ const homeStructuredData = {
   }
 
   .hero p {
-    max-width: 34em;
+    max-width: 38em;
     padding: 1.15rem 0 1.9rem;
     color: var(--muted);
     font-size: 1.1875rem;
@@ -248,6 +283,12 @@ const homeStructuredData = {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.625rem;
+  }
+
+  .hero small {
+    padding-top: 1rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
   }
 
   .button {
@@ -289,28 +330,6 @@ const homeStructuredData = {
     display: inline;
   }
 
-  .tools {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.6rem 2rem;
-    padding-top: 2.75rem;
-    list-style: none;
-  }
-
-  .tools h2,
-  .script h3 {
-    font-size: 1.15rem;
-    line-height: 1.4;
-    letter-spacing: -0.015em;
-  }
-
-  .tools p,
-  .capabilities p {
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
   section h2 {
     font-size: clamp(1.75rem, 2.8vw, 2.4rem);
   }
@@ -328,13 +347,21 @@ const homeStructuredData = {
     line-height: 1.5;
   }
 
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+    counter-reset: step;
   }
 
-  .cards article {
+  .cards > * {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -343,21 +370,29 @@ const homeStructuredData = {
     border-radius: 16px;
   }
 
-  .cards h3 {
+  h3 {
     font-size: 1.44rem;
     line-height: 1.3;
+  }
+
+  ol.cards h3::before {
+    margin-right: 0.6em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    content: counter(step);
+    counter-increment: step;
   }
 
   .cards h3 + p {
     padding-top: 0.4rem;
   }
 
-  h3 a {
+  :is(h3, h4) a {
     color: inherit;
     text-decoration: none;
   }
 
-  h3 a:hover {
+  :is(h3, h4) a:hover {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
@@ -373,44 +408,72 @@ const homeStructuredData = {
     text-underline-offset: 0.2em;
   }
 
+  .proof {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1.75rem;
+  }
+
+  .proof > :global(.window:last-child) {
+    flex: 1;
+  }
+
+  .shot > :global(picture) {
+    margin-block: auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+
   .cards .wide {
+    --command-bg: var(--bg-card);
     display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 2rem 3.5rem;
+  }
+
+  .files > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .files pre {
+    margin-top: auto;
+    padding-top: 2rem;
+    color: var(--muted);
+  }
+
+  .landing .files pre > :global(b) {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .import {
+    align-items: center;
+  }
+
+  .import :global(.copy-command) {
+    margin-block: 1.5rem 0.75rem;
+  }
+
+  .cards .agent {
+    gap: 0;
     padding: 0;
     overflow: hidden;
   }
 
-  .copy {
-    align-self: end;
-    padding: 2.5rem 1.5rem 2.5rem 2.5rem;
-  }
-
-  .spread {
-    --command-bg: var(--bg-card);
+  .agent > div {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    align-self: stretch;
-    gap: 2rem;
-  }
-
-  .proof {
-    display: flex;
-    flex: 1;
-    min-height: 15.5rem;
-    padding-bottom: 1.6rem;
-  }
-
-  .proof > :global(*) {
-    width: 100%;
+    gap: 2.5rem;
+    padding: 2.5rem;
   }
 
   .silk {
-    display: grid;
-    place-items: center;
-    min-height: 31rem;
-    padding: 2.75rem 1.5rem;
     background: url("../assets/landing/silk-dark.avif") center / cover;
   }
 
@@ -418,46 +481,59 @@ const homeStructuredData = {
     background-image: url("../assets/landing/silk-light.avif");
   }
 
-  .silk > :global(.window),
-  .network > :global(picture) {
-    width: min(100%, 32rem);
-    box-shadow: 0 1px 2px rgb(20 14 50 / 0.18), 0 24px 60px -12px rgb(20 14 50 / 0.42);
+  .agent ul {
+    display: grid;
+    align-content: center;
+    gap: 0.75rem;
+    padding: 3.5rem 2.5rem;
   }
 
-  .network {
-    background-position: 90% 20%;
-  }
-
-  .network > :global(picture) {
-    width: min(100%, 37.5rem);
-    overflow: hidden;
+  .agent li {
+    justify-self: start;
+    padding: 0.9rem 1.25rem;
+    background: var(--bg-card);
     border-radius: 12px;
+    font-size: 1.0625rem;
+    line-height: 1.45;
   }
 
-  .cards .script {
-    padding: 2rem 2.25rem 2.1rem;
+  .script {
+    padding-inline: 2.5rem;
+    background: var(--bg-elevated);
+    border-radius: 16px;
   }
 
-  .script > :global(pre) {
-    padding-top: 1.25rem;
+  .script li {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 0.4rem 3.5rem;
+    padding-block: 2.25rem;
   }
 
-  .cards .import {
-    --command-bg: var(--bg-card);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: 1.5rem 4rem;
-    padding: 2.5rem;
+  .script li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .script p {
+    max-width: 24em;
+    color: var(--muted);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .script :global(pre) {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+  }
+
+  .prompt {
+    padding-bottom: 1rem;
   }
 
   .cards .prompt {
-    padding: 0.25rem 0 1.1rem;
+    padding-top: 0;
     color: inherit;
-    font-size: 1.0625rem;
-  }
-
-  .prompt + pre {
-    padding-bottom: 0.6rem;
+    font-size: 1rem;
   }
 
   .landing :global(pre code) {
@@ -483,16 +559,37 @@ const homeStructuredData = {
     font-weight: 400;
   }
 
+  /* Each word of a command stays whole when it wraps. */
+  .landing :global(pre > span) {
+    display: inline-block;
+  }
+
   .capabilities {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.1rem 3.5rem;
+    gap: 2.5rem 3.5rem;
   }
 
-  .capabilities h3 {
+  .capabilities ul {
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .capabilities li {
+    padding-top: 1.25rem;
+  }
+
+  h4 {
     font-size: 1.0625rem;
+    font-weight: 550;
     line-height: 1.5;
     letter-spacing: -0.01em;
+  }
+
+  .capabilities p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   .landing > .closing {
@@ -527,48 +624,55 @@ const homeStructuredData = {
       padding-inline: 1.125rem;
     }
 
-    .tools,
-    .capabilities {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.6rem 1.5rem;
-    }
-
     .cards,
-    .cards .wide {
+    .cards .wide,
+    .capabilities {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .cards article,
-    .cards .import,
-    .copy {
+    .cards > *,
+    .agent > div {
       padding: 1.75rem 1.5rem;
     }
 
-    .cards .script {
-      padding: 1.5rem;
-    }
-
-    .silk {
-      min-height: 0;
+    .agent ul {
       padding: 2rem 1.125rem;
     }
 
-    .proof {
-      min-height: 0;
-      padding-bottom: 1.5rem;
+
+    .script {
+      padding-inline: 1.5rem;
+    }
+
+    .script li {
+      display: block;
+      padding-block: 1.75rem;
+    }
+
+    .script :global(pre) {
+      padding-top: 1.25rem;
     }
   }
 
   @media (max-width: 520px) {
-    .capabilities {
-      grid-template-columns: minmax(0, 1fr);
+    .cards > *,
+    .script {
+      padding-inline: 1.125rem;
+    }
+
+    .files pre {
+      display: none;
     }
 
     .landing :global(pre) {
-      font-size: 0.8rem;
+      font-size: clamp(0.7rem, 3vw, 0.8rem);
       /* Wrapped, so no command is cut off at the edge. */
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+
+    .landing :global(.content) {
+      padding-inline: 1rem;
     }
   }
 </style>

@@ -7,7 +7,8 @@ const { command } = Astro.props
 ---
 
 <div class="copy-command">
-  <code tabindex="0">{command}</code>
+  {/* Each word stays whole when the command wraps; an address can break after a slash. */}
+  <code>{command.split(" ").map((word, index) => <>{index > 0 && " "}<span>{word.split(/(?<=\/)/).map((part) => <>{part}<wbr /></>)}</span></>)}</code>
   <button type="button" data-copy={command} aria-label={`Copy: ${command}`}>Copy</button>
   <span class="copy-status" aria-live="polite"></span>
 </div>
@@ -28,13 +29,17 @@ const { command } = Astro.props
     flex: 1;
     min-width: 0;
     padding: 0.75rem 0 0.75rem 1rem;
-    overflow-x: auto;
     color: var(--fg);
     font-family: var(--font-mono);
     font-size: 0.84rem;
     line-height: 1.5;
-    white-space: nowrap;
-    scrollbar-width: none;
+    text-align: left;
+  }
+
+  code span {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   button {
