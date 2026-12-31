@@ -2,6 +2,10 @@
   command = "bun run build"
   publish = "dist"
 
+# Stops a release of the site while a file on the download page is missing.
+[context.production]
+  command = "bun scripts/check-site.ts && bun run build"
+
 [build.environment]
   BUN_VERSION = "1"
 
