@@ -14,7 +14,9 @@ auth:
 body_type: json
 body: |-
   {
+    "reference": "$random.uuid",
     "customer_id": 42,
+    "placed_at": "$time.iso",
     "items": [
       { "sku": "keyboard-75", "quantity":\u00a01\u00a0},
       { "sku": "desk-mat", "quantity":\u00a02\u00a0}
@@ -62,7 +64,8 @@ export const totalDiff = `<i>api/orders/create-order.yml</i>
 
 export const collectionTree = `api/
 ├─ .environments/
-│  └─ dev.env
+│  ├─ dev.env
+│  └─ Production.env
 ├─ auth/
 │  ├─ log-in.yml
 │  └─ refresh-token.yml
@@ -79,14 +82,15 @@ export const collectionTree = `api/
 ├─ health.yml
 └─ settings.yml`
 
-export const environmentFile = `base_url=https://api.example.com
+export const environmentFile = `_color=primary
+base_url=https://api.example.com
 # @secret api_token
 api_token=`
 
 export const secretSet = `${command("noodle secret set api_token")} \\
-    --env dev --collection ./api
+    --env Production --collection ./api
 Secret value:
-${ok} Stored api_token securely for dev`
+${ok} Stored api_token securely for Production`
 
 export const importCommand = "noodle import ./postman.json --output ./api"
 export const importRun = `${command(importCommand)}
