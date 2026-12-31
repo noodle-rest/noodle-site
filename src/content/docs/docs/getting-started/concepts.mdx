@@ -107,21 +107,22 @@ substitution.
 
 ```
 # .environments/development.env
+_color=info
 API_URL=http://localhost:3000
 # @secret API_KEY
 API_KEY=
-_color=info
 ```
 
 ```
 # .environments/production.env
+_color=success
 API_URL=https://api.example.com
 # @secret API_KEY
 API_KEY=
-_color=success
 ```
 
-The `_color` key is special: it sets the badge color in the sidebar.
+The `_color` key is special: it sets the badge color in the sidebar. Keep it on
+the first line, where Noodle looks for it.
 Ordinary keys are stored in the file. `# @secret NAME` followed by a blank
 `NAME=` placeholder declares a secure value stored in the OS credential vault;
 a same-named process environment value takes precedence. Both kinds are
