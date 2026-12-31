@@ -5,9 +5,8 @@ import networkDark from "../assets/landing/network-dark.png"
 import networkLight from "../assets/landing/network-light.png"
 import icon from "../assets/noodle/icon.svg"
 import CopyCommand from "../components/CopyCommand.astro"
-import { collectionRun, collectionTree, environmentFile, importCommand, importRun, requestFile, scripts, secretSet, statusDiff, totalDiff } from "../components/landing/examples"
+import { collectionRun, collectionTree, environmentFile, importCommand, importRun, requestFile, secretSet, statusDiff, totalDiff } from "../components/landing/examples"
 import Shot from "../components/landing/Shot.astro"
-import Snippet from "../components/landing/Snippet.astro"
 import Stage from "../components/landing/Stage.astro"
 import Window from "../components/landing/Window.astro"
 import BaseLayout from "../layouts/BaseLayout.astro"
@@ -16,13 +15,6 @@ import { systems, version } from "../lib/downloads"
 const panel = { widths: [560, 840, 1120, 1448], sizes: "(min-width: 1280px) 518px, (min-width: 901px) 40vw, 86vw" }
 const assertAlt = "The Assert tab of Create order in the desktop app, with two checks: status equals 201, and body.status equals pending"
 const networkAlt = "The Network tab of a response, with the time spent on DNS, connecting, waiting, and downloading, and the events of the request"
-
-const scripting = [
-  ["Before", "Sign or change the request before it goes.", scripts.before, "js", "/docs/guides/pre-request-scripting/"],
-  ["After", "Save a value from the response for the next request.", scripts.after, "js", "/docs/guides/pre-request-scripting/#process-a-response"],
-  ["Test", "Check the response in JavaScript, with test() and expect().", scripts.test, "js", "/docs/guides/scripted-tests/"],
-  ["Repeat", "Run the folder in order, once per CSV or JSON row.", scripts.data, "sh", "/docs/guides/collection-runner/"],
-] as const
 
 const asks = [
   "Add a request that cancels an order.",
@@ -48,8 +40,10 @@ const capabilities = {
   ],
   Automate: [
     ["Collections", "Folders, inherited context, and Git-friendly files", "/docs/guides/collections/"],
+    ["Runner", "Run a folder in order, once per CSV or JSON row", "/docs/guides/collection-runner/"],
     ["Chaining", "Capture response values and reuse them in later requests", "/docs/guides/captures/"],
     ["Assertions", "Check status, headers, timing, and JSON values without code", "/docs/guides/assertions/"],
+    ["Scripting", "JavaScript before and after a request, and tests with test() and expect()", "/docs/guides/pre-request-scripting/"],
     ["Automation", "GitHub Actions setup, CLI exit codes, and JSON or JUnit reports", "/docs/guides/automation/"],
     ["Portability", "Import OpenAPI, Swagger, Postman, and Insomnia. Export OpenAPI and Postman.", "/docs/import/import/"],
   ],
@@ -183,22 +177,6 @@ const homeStructuredData = {
           <Window terminal title="Terminal"><pre set:html={importRun} /></Window>
         </article>
       </div>
-    </section>
-
-    <section aria-labelledby="scripting-title">
-      <header>
-        <h2 id="scripting-title">JavaScript before and after.</h2>
-        <p>Change a request before it goes out, use what comes back, then test it.</p>
-      </header>
-      <ol class="script">
-        {scripting.map(([title, body, code, lang, href]) => (
-          <li>
-            <h3><a href={href}>{title}</a></h3>
-            <p>{body}</p>
-            <Snippet code={code} lang={lang} />
-          </li>
-        ))}
-      </ol>
     </section>
 
     <section class="cards">
@@ -497,35 +475,6 @@ const homeStructuredData = {
     line-height: 1.45;
   }
 
-  .script {
-    padding-inline: 2.5rem;
-    background: var(--bg-elevated);
-    border-radius: 16px;
-  }
-
-  .script li {
-    display: grid;
-    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: 0.4rem 3.5rem;
-    padding-block: 2.25rem;
-  }
-
-  .script li + li {
-    border-top: 1px solid var(--border);
-  }
-
-  .script p {
-    max-width: 24em;
-    color: var(--muted);
-    font-size: 1.125rem;
-    line-height: 1.5;
-  }
-
-  .script :global(pre) {
-    grid-area: 1 / 2 / span 2;
-    align-self: center;
-  }
-
   .prompt {
     padding-bottom: 1rem;
   }
@@ -639,24 +588,10 @@ const homeStructuredData = {
       padding: 2rem 1.125rem;
     }
 
-
-    .script {
-      padding-inline: 1.5rem;
-    }
-
-    .script li {
-      display: block;
-      padding-block: 1.75rem;
-    }
-
-    .script :global(pre) {
-      padding-top: 1.25rem;
-    }
   }
 
   @media (max-width: 520px) {
-    .cards > *,
-    .script {
+    .cards > * {
       padding-inline: 1.125rem;
     }
 

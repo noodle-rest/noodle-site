@@ -103,17 +103,3 @@ assert:
   - expression: status
     operator: equals
     value: 200`
-
-export const scripts = {
-  before: `const now = noodle.time.now()
-noodle.request.headers.set(
-  "X-Timestamp", noodle.time.iso(now))`,
-  after: `const order = noodle.response.json()
-noodle.run.set("order_id", order.id)`,
-  test: `test("the order has a total", () => {
-  const { total } = noodle.response.json()
-  expect(total).toBeGreaterThan(0)
-})`,
-  data: `noodle collection run ./api orders/ \\
-  --data orders.csv`,
-}
