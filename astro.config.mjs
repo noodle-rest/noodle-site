@@ -45,8 +45,7 @@ export default defineConfig({
       description:
         "Terminal REST client for inspecting, sending, and iterating on HTTP requests from YAML files on disk.",
       logo: {
-        dark: "./src/assets/noodle/logo-kraken-neutral.svg",
-        light: "./src/assets/noodle/logo-kraken-dark.svg",
+        src: "./src/assets/noodle/icon.svg",
         alt: "Noodle",
       },
       expressiveCode: {
@@ -59,14 +58,14 @@ export default defineConfig({
           frame: "none",
         },
       },
-      favicon: "/favicon.ico?v=4",
+      favicon: "/favicon.ico?v=5",
       head: [
         {
           tag: "link",
           attrs: {
             rel: "apple-touch-icon",
             sizes: "180x180",
-            href: "/apple-touch-icon.png?v=4",
+            href: "/apple-touch-icon.png?v=5",
           },
         },
         {
@@ -75,7 +74,7 @@ export default defineConfig({
             rel: "icon",
             type: "image/png",
             sizes: "32x32",
-            href: "/favicon-32x32.png?v=4",
+            href: "/favicon-32x32.png?v=5",
           },
         },
         {
@@ -84,14 +83,14 @@ export default defineConfig({
             rel: "icon",
             type: "image/png",
             sizes: "16x16",
-            href: "/favicon-16x16.png?v=4",
+            href: "/favicon-16x16.png?v=5",
           },
         },
         {
           tag: "link",
           attrs: {
             rel: "manifest",
-            href: "/site.webmanifest?v=4",
+            href: "/site.webmanifest?v=5",
           },
         },
         {
