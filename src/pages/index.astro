@@ -131,9 +131,9 @@ const homeStructuredData = {
             <p>In the TUI, the desktop app, the CLI, CI, or an agent.</p>
           </div>
           <div class="feature-proof team">
-            <svg viewBox="0 0 480 292" role="img" aria-label="Three small robots labeled TUI, CLI, and CI beside a larger one labeled Agent">
+            <svg viewBox="0 0 576 292" role="img" aria-label="Four small robots labeled TUI, Desktop, CLI, and CI beside a larger one labeled Agent">
               <g class="robots">
-                {["TUI", "CLI", "CI"].map((name, index) => (
+                {["TUI", "Desktop", "CLI", "CI"].map((name, index) => (
                   <g class="helper" transform={`translate(${14 + index * 96})`}>
                     <path class="wire antenna" stroke-width="5" d="M42 150V126" /><circle class="antenna" cx="42" cy="126" r="7" />
                     <rect y="146" width="84" height="66" rx="16" /><rect class="screen" x="12" y="158" width="60" height="38" rx="9" />
@@ -142,7 +142,7 @@ const homeStructuredData = {
                     <text x="42" y="264">{name}</text>
                   </g>
                 ))}
-                <g class="agent">
+                <g class="agent" transform="translate(96)">
                   <path class="wire antenna" stroke-width="8.4" d="M386 66V32" /><circle class="antenna" cx="386" cy="32" r="12" />
                   <rect class="joint" x="296" y="96" width="24" height="44" rx="8" /><rect class="joint" x="452" y="96" width="24" height="44" rx="8" />
                   <rect x="308" y="58" width="156" height="118" rx="28" /><rect class="screen" x="325" y="76" width="122" height="74" rx="15" />
@@ -481,6 +481,10 @@ const homeStructuredData = {
     place-items: end center;
   }
 
+  .team svg {
+    max-width: 36rem;
+  }
+
   .helper {
     fill: color-mix(in srgb, var(--accent) 32%, var(--bg-elevated));
   }
@@ -522,7 +526,7 @@ const homeStructuredData = {
 
   .team text {
     fill: var(--fg);
-    font-size: 18px;
+    font-size: 16px;
     text-anchor: middle;
   }
 
