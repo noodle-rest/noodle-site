@@ -1,164 +1,40 @@
-// Local snapshots of Noodle's theme-data.ts; no sibling repo is required.
-// Add a labeled palette to siteThemes to include it in the site-wide palette menu.
-export const noodleTheme = {
-  name: "noodle",
-  primary: "#59c9be",
-  secondary: "#f2c65a",
-  accent: "#ef7b63",
-  error: "#ef7b63",
-  warning: "#f0a96b",
-  success: "#9dcb82",
-  info: "#89b4fa",
-  text: "#f3efe7",
-  textMuted: "#aaa39a",
-  background: "#181714",
-  backgroundPanel: "#181714",
-  backgroundElement: "#24211d",
-  borderDimmest: "#302b26",
-  border: "#3b3630",
-  borderActive: "#59c9be",
-  borderSubtle: "#514a42",
+// The Noodle theme of the apps: dark from src/ui/theme-data.ts, light from gui/src/lightThemes.ts.
+const dark = {
+  primary: "#c7a2fe",
+  secondary: "#ff90d1",
+  accent: "#7cface",
+  error: "#ff7c86",
+  warning: "#ffe154",
+  success: "#78f56c",
+  info: "#72d1fe",
+  text: "#f7fafe",
+  textMuted: "#9ab3d8",
+  background: "#19273d",
+  backgroundElement: "#22334c",
+  border: "#33445e",
+  borderSubtle: "#3a4c67",
 }
 
-export type ThemePalette = typeof noodleTheme
-export const defaultSiteTheme = "dracula"
+export type ThemePalette = typeof dark
 
-export const siteThemes: { label: string; theme: ThemePalette }[] = [
-  { label: "Noodle", theme: noodleTheme },
-  { label: "Aura", theme: {
-      name: "aura",
-      primary: "#a277ff",
-      secondary: "#f694ff",
-      accent: "#a277ff",
-      error: "#ff6767",
-      warning: "#ffca85",
-      success: "#61ffca",
-      info: "#a277ff",
-      text: "#edecee",
-      textMuted: "#6d6d6d",
-      background: "#0f0f0f",
-      backgroundPanel: "#15141b",
-      borderDimmest: "#19181e",
-      backgroundElement: "#282633",
-      border: "#2d2d2d",
-      borderActive: "#6d6d6d",
-      borderSubtle: "#2d2d2d",
-    } },
-  { label: "Carbonfox", theme: {
-      name: "carbonfox",
-      primary: "#33b1ff",
-      secondary: "#78a9ff",
-      accent: "#ff7eb6",
-      error: "#ee5396",
-      warning: "#f1c21b",
-      success: "#25be6a",
-      info: "#78a9ff",
-      text: "#f2f4f8",
-      textMuted: "#7d848f",
-      background: "#161616",
-      backgroundPanel: "#1a1a1a",
-      borderDimmest: "#1f1f1f",
-      backgroundElement: "#2a2a2a",
-      border: "#303030",
-      borderActive: "#33b1ff",
-      borderSubtle: "#303030",
-    } },
-  { label: "Catppuccin", theme: {
-      name: "catppuccin",
-      primary: "#cba6f7",
-      secondary: "#89b4fa",
-      accent: "#f5c2e7",
-      error: "#f38ba8",
-      warning: "#fab387",
-      success: "#a6e3a1",
-      info: "#89dceb",
-      text: "#cdd6f4",
-      textMuted: "#6c7086",
-      background: "#1e1e2e",
-      backgroundPanel: "#181825",
-      borderDimmest: "#313244",
-      backgroundElement: "#313244",
-      border: "#45475a",
-      borderActive: "#585b70",
-      borderSubtle: "#313244",
-    } },
-  { label: "Claude Code", theme: {
-      name: "claude-code",
-      primary: "#da7756",
-      secondary: "#b1b9f9",
-      accent: "#6a9bcc",
-      error: "#ef6f6c",
-      warning: "#e0a458",
-      success: "#7a8f5f",
-      info: "#6a9bcc",
-      text: "#ffffff",
-      textMuted: "#a0a0a0",
-      background: "#1f1f1f",
-      backgroundPanel: "#1f1f1f",
-      borderDimmest: "#292929",
-      backgroundElement: "#373737",
-      border: "#505050",
-      borderActive: "#da7756",
-      borderSubtle: "#3f3f3f",
-    } },
-  { label: "Cobalt2", theme: {
-      name: "cobalt2",
-      primary: "#0088ff",
-      secondary: "#9a5feb",
-      accent: "#2affdf",
-      error: "#ff0088",
-      warning: "#ffc600",
-      success: "#9eff80",
-      info: "#ff9d00",
-      text: "#ffffff",
-      textMuted: "#adb7c9",
-      background: "#193549",
-      backgroundPanel: "#122738",
-      borderDimmest: "#1c405a",
-      backgroundElement: "#1f4662",
-      border: "#1f4662",
-      borderActive: "#0088ff",
-      borderSubtle: "#1c405a",
-    } },
-  { label: "Dracula", theme: {
-      name: "dracula",
-      primary: "#bd93f9",
-      secondary: "#ff79c6",
-      accent: "#8be9fd",
-      error: "#ff5555",
-      warning: "#f1fa8c",
-      success: "#50fa7b",
-      info: "#ffb86c",
-      text: "#f8f8f2",
-      textMuted: "#6272a4",
-      background: "#282a36",
-      backgroundPanel: "#21222c",
-      borderDimmest: "#3e4051",
-      backgroundElement: "#44475a",
-      border: "#44475a",
-      borderActive: "#bd93f9",
-      borderSubtle: "#383b48",
-    } },
-  { label: "Synthwave84", theme: {
-      name: "synthwave84",
-      primary: "#36f9f6",
-      secondary: "#ff7edb",
-      accent: "#b084eb",
-      error: "#fe4450",
-      warning: "#fede5d",
-      success: "#72f1b8",
-      info: "#ff8b39",
-      text: "#ffffff",
-      textMuted: "#848bbd",
-      background: "#262335",
-      backgroundPanel: "#1e1a29",
-      borderDimmest: "#292038",
-      backgroundElement: "#332a45",
-      border: "#495495",
-      borderActive: "#36f9f6",
-      borderSubtle: "#495495",
-    } },
-]
+const light: ThemePalette = {
+  primary: "#7b2bcf",
+  secondary: "#bd118a",
+  accent: "#01735c",
+  error: "#cd003b",
+  warning: "#826100",
+  success: "#0b7700",
+  info: "#0068a5",
+  text: "#172846",
+  textMuted: "#546783",
+  background: "#f6f9fe",
+  // The app mixes these three from the text and the background.
+  backgroundElement: "#e4e8ef",
+  border: "#d2d8e1",
+  borderSubtle: "#bcc3ce",
+}
+
+export const siteThemes = { dark, light }
 
 // Web text needs stronger contrast than some of the native terminal's muted roles.
 const channels = (hex: string) => [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16))
@@ -178,43 +54,38 @@ function readable(color: string, backgrounds: string[]) {
 }
 
 export function siteVariables(theme: ThemePalette): Record<string, string> {
-  const noodle = theme.name === "noodle"
-  const bg = noodle ? "#181613" : theme.background
-  const elevated = noodle ? "#201d19" : theme.backgroundPanel
-  const panel = theme.backgroundElement
-  const surfaces = [bg, elevated, panel]
+  const { background: bg, backgroundElement: panel, border, text } = theme
+  const surfaces = [bg, panel]
   const accent = readable(theme.primary, surfaces)
   const muted = readable(theme.textMuted, surfaces)
-  const paper = noodle ? "#eee7da" : mix(theme.text, theme.primary, 0.08)
-  const ink = noodle ? "#211e1a" : bg
-  const accentLow = mix(bg, accent, 0.18)
+  const secondary = readable(theme.secondary, surfaces)
+  const orange = readable(theme.warning, surfaces)
+  const green = readable(theme.success, surfaces)
   const variables: Record<string, string> = {
-    "--bg": bg, "--bg-elevated": elevated, "--bg-card": panel, "--panel": panel,
-    "--fg": theme.text, "--muted": muted, "--accent": accent,
-    "--accent-dim": noodle ? "#3daaa1" : mix(accent, theme.text, 0.12),
+    "--bg": bg, "--bg-elevated": bg, "--bg-card": panel, "--panel": panel,
+    "--fg": text, "--muted": muted, "--accent": accent,
+    "--accent-dim": mix(accent, text, 0.12),
     "--accent-text": bg, "--accent-glow": "transparent",
-    "--border": theme.border, "--border-hover": noodle ? "#514a42" : mix(theme.border, theme.text, 0.25),
-    "--rule": `color-mix(in srgb, ${theme.text} 12%, transparent)`,
-    "--violet": readable(noodle ? theme.primary : theme.secondary, surfaces), "--cyan": accent,
-    "--green": readable(theme.success, surfaces), "--orange": readable(theme.warning, surfaces),
-    "--noodle": readable(theme.secondary, surfaces), "--coral": readable(theme.accent, surfaces),
-    "--coral-ink": readable(noodle ? "#9b3f31" : theme.accent, [paper]),
-    "--ivory": paper, "--ivory-ink": ink,
-    "--color-orange": readable(theme.warning, surfaces), "--color-green": readable(theme.success, surfaces),
-    "--color-blue": readable(theme.info, surfaces), "--color-red": readable(noodle ? "#f38ba8" : theme.error, surfaces),
-    "--color-purple": readable(noodle ? theme.primary : theme.secondary, surfaces), "--color-yellow": readable(noodle ? "#f9e2af" : theme.warning, surfaces),
-    "--sl-color-accent-low": accentLow, "--sl-color-accent": accent, "--sl-color-accent-high": mix(accent, theme.text, 0.75),
-    "--sl-color-white": theme.text, "--sl-color-black": bg,
-    "--sl-color-gray-1": noodle ? "#d7d1c8" : mix(theme.text, muted, 0.2),
+    "--border": border, "--border-hover": mix(border, text, 0.25),
+    "--rule": `color-mix(in srgb, ${text} 12%, transparent)`,
+    "--green": green, "--orange": orange,
+    "--noodle": secondary, "--coral": readable(theme.accent, surfaces),
+    "--ivory": theme === light ? bg : mix(text, theme.primary, 0.08), "--ivory-ink": bg,
+    "--color-orange": orange, "--color-green": green,
+    "--color-blue": readable(theme.info, surfaces), "--color-red": readable(theme.error, surfaces),
+    "--color-purple": secondary,
+    "--sl-color-accent-low": mix(bg, accent, 0.18), "--sl-color-accent": accent, "--sl-color-accent-high": mix(accent, text, 0.75),
+    "--sl-color-white": text, "--sl-color-black": bg,
+    "--sl-color-gray-1": mix(text, muted, 0.2),
     "--sl-color-gray-2": muted, "--sl-color-gray-3": muted,
-    "--sl-color-gray-4": mix(bg, theme.text, 0.4), "--sl-color-gray-5": theme.border,
-    "--sl-color-gray-6": noodle ? "#302b26" : theme.backgroundElement,
-    "--sl-color-bg": bg, "--sl-color-bg-nav": noodle ? "#1a1815" : elevated,
-    "--sl-color-bg-sidebar": noodle ? "#1d1a17" : elevated, "--sl-color-bg-inline-code": panel,
-    "--sl-color-bg-accent": accent, "--sl-color-text": theme.text,
+    "--sl-color-gray-4": mix(bg, text, 0.4), "--sl-color-gray-5": border,
+    "--sl-color-gray-6": panel,
+    "--sl-color-bg": bg, "--sl-color-bg-nav": bg,
+    "--sl-color-bg-sidebar": bg, "--sl-color-bg-inline-code": panel,
+    "--sl-color-bg-accent": accent, "--sl-color-text": text,
     "--sl-color-text-accent": accent, "--sl-color-text-invert": bg,
-    "--sl-color-hairline-light": theme.border, "--sl-color-hairline-shade": theme.borderSubtle,
-    "--sl-color-border": theme.border, "--sl-color-border-accent": accent,
+    "--sl-color-hairline-light": border, "--sl-color-hairline-shade": theme.borderSubtle,
+    "--sl-color-border": border, "--sl-color-border-accent": accent,
     "--sl-color-hero": accent,
   }
   for (const [name, color] of Object.entries({ orange: theme.warning, green: theme.success, blue: theme.primary, red: theme.error, purple: theme.secondary })) {
@@ -223,16 +94,16 @@ export function siteVariables(theme: ThemePalette): Record<string, string> {
     variables[`--sl-color-${name}-high`] = readable(color, [...surfaces, low])
     variables[`--sl-color-${name}-low`] = low
   }
-  variables["--page-pattern"] = pagePattern(variables["--noodle"]!, accent, theme.text)
-  variables["--header-pattern"] = headerPattern(variables["--noodle"]!, accent)
+  variables["--page-pattern"] = pagePattern(secondary, accent, text)
+  variables["--header-pattern"] = headerPattern(secondary, accent)
   return variables
 }
 
-export const syntaxThemes = siteThemes.toSorted((a, b) => Number(b.theme.name === defaultSiteTheme) - Number(a.theme.name === defaultSiteTheme)).map(({ theme }) => ({
-  name: theme.name,
-  type: "dark" as const,
+export const syntaxThemes = (["dark", "light"] as const).map((type) => [type, siteThemes[type]] as const).map(([type, theme]) => ({
+  name: `noodle-${type}`,
+  type,
   colors: {
-    "editor.background": siteVariables(theme)["--bg-elevated"]!,
+    "editor.background": theme.background,
     "editor.foreground": theme.text,
     "editorLineNumber.foreground": theme.textMuted,
     "editor.selectionBackground": theme.backgroundElement,
@@ -248,10 +119,11 @@ export const syntaxThemes = siteThemes.toSorted((a, b) => Number(b.theme.name ==
   ],
 }))
 
-export const siteThemeCSS = siteThemes.map(({ theme }) => {
-  const selector = `${theme.name === defaultSiteTheme ? ":root," : ""}:root[data-site-theme="${theme.name}"]`
-  return `${selector}{${Object.entries(siteVariables(theme)).map(([key, value]) => `${key}:${value}`).join(";")}}`
-}).join("\n") + `\n:root{color-scheme:dark;--font-mono:'JetBrains Mono','Fira Code',monospace}`
+const css = (theme: ThemePalette) => Object.entries(siteVariables(theme)).map(([key, value]) => `${key}:${value}`).join(";")
+// The dark colors also apply to any element with data-theme="dark", such as the terminal view.
+export const siteThemeCSS = `:root{--font-mono:'JetBrains Mono','Fira Code',monospace}
+:root,[data-theme="dark"]{color-scheme:dark;${css(dark)}}
+:root[data-theme="light"]{color-scheme:light;${css(light)}}`
 
 function pagePattern(noodle: string, accent: string, text: string) {
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg viewBox='0 0 1600 1500' xmlns='http://www.w3.org/2000/svg'><g fill='none' stroke-linecap='round'><path d='M-180 310C260 20 470 610 910 420S1390 610 1780 190' stroke='${noodle}' stroke-width='28' opacity='.075'/><path d='M1780 1080C1330 820 1160 1390 720 1190S210 910-180 1310' stroke='${accent}' stroke-width='20' opacity='.055'/><path d='M-180 330C260 40 470 630 910 440S1390 630 1780 210' stroke='${text}' stroke-width='3' opacity='.035'/></g></svg>`)}")`

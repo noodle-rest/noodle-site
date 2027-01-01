@@ -1,17 +1,13 @@
 ---
-import { defaultSiteTheme, siteThemes, siteThemeCSS } from "../lib/themes"
-const names = siteThemes.map(({ theme }) => theme.name)
+import { siteThemeCSS } from "../lib/themes"
 ---
 
 <style is:inline set:html={siteThemeCSS} />
-<script is:inline define:vars={{ names, defaultSiteTheme }}>
+<script is:inline>
   (() => {
-    let theme = defaultSiteTheme
-    try {
-      const saved = localStorage.getItem("noodle-site-theme")
-      if (names.includes(saved)) theme = saved
-    } catch { /* Storage may be unavailable; the default remains usable. */ }
-    document.documentElement.dataset.siteTheme = theme
-    document.documentElement.dataset.theme = "dark"
+    let theme
+    try { theme = localStorage.getItem("noodle-site-theme") } catch { /* Storage may be unavailable; follow the system. */ }
+    if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
+    document.documentElement.dataset.theme = theme
   })()
 </script>

@@ -50,10 +50,8 @@ export default defineConfig({
       },
       expressiveCode: {
         themes: syntaxThemes,
-        useStarlightDarkModeSwitch: false,
         useStarlightUiThemeColors: false,
-        useDarkModeMediaQuery: false,
-        themeCssSelector: (theme) => `[data-site-theme='${theme.name}']`,
+        styleOverrides: { frames: { frameBoxShadowCssValue: "none" } },
         defaultProps: {
           frame: "none",
         },
