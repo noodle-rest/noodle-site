@@ -88,19 +88,24 @@ the header to open the switcher.
 | -------------- | ------------------------------------------------------------- |
 | **Ctrl+Alt+N** | New folder                                                    |
 | **Ctrl+W**     | Delete folder and all requests inside                         |
-| **←**/**→**    | Switch folder pane tabs (General / Headers / Auth / Activity) |
+| **←**/**→**    | Switch the visible tabs of the folder pane                     |
 | **Ctrl+Alt+E** | Edit raw `folder.yml` in the code editor                      |
 
 ## Folder Pane
 
-When a folder is selected, the folder pane shows four tabs:
+When a folder is selected, the folder pane shows these tabs, and the script and
+documentation tabs that are in use:
 
-- **General**: folder name and sort order
+- **General**: folder name, tags, and directory
 - **Headers**: headers inherited by child requests
 - **Auth**: auth config inherited by child requests
-- **Activity**: per-request stats (OK%, avg time, last sent)
+- **Activity**: typical and slowest times, recent failures, and requests never sent
 
-Headers and auth set on a folder apply to all requests inside it.
+Headers and auth set on a folder apply to all requests inside it. See
+[Folders and inheritance](/docs/guides/using-folders/).
+
+Folders come first, then requests. Set `seq` to
+[change the order](/docs/guides/using-folders/#order).
 
 ## Environments
 

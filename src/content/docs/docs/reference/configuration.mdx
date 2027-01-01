@@ -31,6 +31,11 @@ proxy:
 | `confirm_undo_all` | boolean | `true` | `true`, `false` | Show confirmation before `Ctrl+Z` undo-all |
 | `format_on_save` | boolean | `false` | `true`, `false` | Format inline scripts/tests and JSON bodies through TUI saves; preserve external files, XML, and invalid source |
 | `external_editor` | string | First detected editor | `zed`, `vscode`, `sublime`, `cursor`, `windsurf`, `vscodium` | Editor used to open collection and application settings directories or validated external scripts |
+| `theme_mode` | string | `dark` | `dark`, `light`, `system` | Desktop app only: dark or light look, or that of the computer |
+| `gui_font_size` | number | `14` | `12` to `18` | Desktop app only: size of the text |
+| `gui_shortcuts` | boolean | `true` | `true`, `false` | Desktop app only: show keys in the interface |
+| `gui_last_status` | boolean | `false` | `true`, `false` | Desktop app only: show the last status of each request in the sidebar |
+| `gui_git_changes` | boolean | `false` | `true`, `false` | Desktop app only: show in the sidebar what changed since the last Git commit |
 | `collections` | string[] | `[]` | List of absolute paths | Previously-used collection directories. Managed by the collection switcher (`Ctrl+O`); listed in most-recently-used order. |
 | `proxy` | object | System proxy | `system`, `off`, `custom` | Global request-routing policy. A custom proxy needs an HTTP or HTTPS `url` and may include a string-array `bypass` list. |
 

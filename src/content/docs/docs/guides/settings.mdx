@@ -14,7 +14,8 @@ current collection.
 Press <kbd>F4</kbd> from any Noodle workspace to open Settings. Alternatively,
 press <kbd>Ctrl</kbd>+<kbd>P</kbd>, search for **Open Settings**, and press
 <kbd>Enter</kbd>. Settings opens on the global **Appearance** section; use the
-scope switcher to reach settings for the active collection.
+scope switcher to reach settings for the active collection, or press
+<kbd>F6</kbd> to open them at once.
 
 The command palette also lists every application and collection Settings
 category, so searches such as **Keyboard**, **Proxy**, or **Certificates** open
@@ -39,7 +40,7 @@ the same way in every section:
 | <kbd>Tab</kbd> | Save the edit and move to the next row |
 | <kbd>Esc</kbd> | Cancel the edit |
 
-In **Description**, <kbd>Enter</kbd> adds a line and <kbd>Tab</kbd> saves. In
+In **Documentation**, <kbd>Enter</kbd> adds a line and <kbd>Tab</kbd> saves. In
 **Register collection**, <kbd>Enter</kbd> registers the path. The
 [script editor](/docs/guides/code-editor/) keeps its own keys. Leaving a field
 also saves it. If a value is not valid, it stays on the row with an error until
@@ -97,7 +98,7 @@ Collection settings apply only to the active collection and are saved in its
 
 ### General
 
-Set a display name and description for the collection. You can also set
+Set a display name for the collection. You can also set
 `timeline_max_entries`, which retains 50 responses per request by default.
 Lowering the value removes older entries; set it to `0` to disable response
 history for the collection.
@@ -115,6 +116,11 @@ attempted after failures, including fail-fast; cancellation skips it. Manual
 sends and `request run` do not automatically run these hooks. Unassign a hook
 before renaming or deleting its request, or deleting its containing folder,
 in the TUI. See [Collection Runner](/docs/guides/collection-runner/#setup-and-teardown).
+
+### Documentation
+
+Write what the collection is for, in Markdown. It is saved as `description` in
+`settings.yml` and shown formatted until you edit it.
 
 ### Auth
 

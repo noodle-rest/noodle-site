@@ -30,16 +30,20 @@ Continue with [Inspect and save responses](/docs/guides/using-the-response-pane/
 
 ## Optional tabs
 
-Empty **Assert**, **Capture**, **Pre Script**, **Post Script**, and **Tests**
-tabs stay behind the **+** menu at the right
+Empty **Assert**, **Capture**, **Pre Script**, **Post Script**, **Tests**, and
+**Documentation** tabs stay behind the **+** menu at the right
 of the tab bar. Choose a tab to reveal it; tabs that already contain declarations
 are always visible. Revealed tabs remain available for that request during the
 session, and already visible tabs are disabled in the menu.
 
 Click **+**, or press **g** then **o** to focus it and **Return** to open it.
 The existing **g** then **v** and **g** then **c** shortcuts reveal Assert and
-Capture directly. Use **g** then **d**, **f**, or **j** for visible Pre Script,
-Post Script, or Tests tabs. Arrow navigation skips hidden tabs.
+Capture directly. Use **g** then **d**, **f**, **j**, or **w** for visible Pre Script,
+Post Script, Tests, or Documentation tabs. Arrow navigation skips hidden tabs.
+
+**Documentation** holds the Markdown `description` of the request. **Return** edits
+it, **Tab** keeps the edit, and **Ctrl+S** saves the request. It is never sent, and
+variables in it stay as text.
 
 Script tabs support inline code or external `.js` references, completion,
 diagnostics, and execution-order inspection. See
@@ -302,7 +306,8 @@ bodies, forms, uploads, redirects, and timeouts.
 With a selected request, choose **Generate Code** in the command palette to
 create a client snippet. Choose a language and, where applicable, a library;
 press **i** to interpolate the active environment and **c** to copy the
-generated snippet.
+generated snippet. Interpolation also fills in the `$random` and `$time` values of
+the body, and needs no environment for that.
 
 Code generation is unavailable for NTLMv2, AWS SigV4, OAuth 1.0a, and OAuth
 2.0 requests because those schemes require a connection exchange,

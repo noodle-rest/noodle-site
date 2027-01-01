@@ -1,0 +1,40 @@
+---
+title: Import from OpenAPI and Swagger
+description: What an OpenAPI or Swagger document keeps in Noodle, and how to redo each part that an import warning names.
+---
+
+Noodle imports OpenAPI 3.0, OpenAPI 3.1, and Swagger 2.0 from a file or from a
+running server:
+
+```bash
+noodle import http://localhost:8000/openapi.json --dry-run
+noodle import http://localhost:8000/openapi.json --output ./collections
+```
+
+See [Import](/docs/import/import/) for the same steps in the TUI and the desktop
+app.
+
+## What is imported
+
+Each operation under `paths` becomes a request, in a folder named after its first
+tag. Parameters, request bodies, security, servers, and the descriptions of the
+document, its tags, and its operations come along. The `summary` is the name of
+the request.
+
+## What is not imported
+
+Each warning names the operation and the field:
+
+| Field | What to do |
+| --- | --- |
+| `requestBody` | The media type or schema is unsupported, or its example could not be used. Write the body in the **Body** tab. |
+| `parameters` | The parameter has an unsupported location, an object or array value, or a reference that Noodle could not resolve. Add it by hand. |
+| `security` | Noodle could not represent the scheme, or the operation needs several at once. Set the [auth](/docs/guides/authentication/) yourself. Send a cookie API key as a `Cookie` header, and add a [client certificate](/docs/guides/proxies-and-tls/#tls-and-mutual-tls) for mutual TLS. |
+| `servers` | The operation has its own server. Review the URL of the request. |
+| `tags` | Only the first tag becomes a folder. |
+| `callbacks`, `webhooks` | They describe incoming calls, which Noodle does not receive. |
+| `method`, `path` | `TRACE` operations, and paths that do not start with `/`, are skipped. |
+| `description` | Descriptions of parameters and body fields are dropped. Write them in the **Documentation** tab of the request. |
+
+References to other files or URLs are never loaded. Bundle the document into one
+file first when it has them.

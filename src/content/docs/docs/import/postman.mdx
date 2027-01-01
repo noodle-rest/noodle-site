@@ -1,0 +1,98 @@
+---
+title: Import from Postman
+description: What a Postman collection keeps in Noodle, and how to redo each part that an import warning names.
+---
+
+Export the collection from Postman as Collection v2.1, then preview it before
+you write any file:
+
+```bash
+noodle import ./collection.json --dry-run
+noodle import ./collection.json --output ./collections
+```
+
+See [Import](/docs/import/import/) for the same steps in the TUI and the desktop
+app.
+
+## What is imported
+
+Requests, folders, auth, headers, query parameters, bodies, collection
+variables, redirect settings, and descriptions. Collection auth becomes the
+`auth` of the new collection's `settings.yml`, and folder auth stays on its
+folder. `{{name}}` becomes `$name`.
+
+## What is not imported
+
+Each part that Noodle finds and cannot import gets a warning with a link to its
+section here. Descriptions of single parameters, headers, or form fields are
+dropped, with one warning per request. Write them in the **Documentation** tab of
+the request if you still need them.
+
+## Methods
+
+Noodle sends `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, and `OPTIONS`. A
+request with any other method, such as `PURGE`, is skipped.
+
+## Authentication
+
+| In Postman | What to do |
+| --- | --- |
+| Digest, Hawk, Akamai EdgeGrid, ASAP, JWT Bearer | The auth is set to none. A token made elsewhere can go in **Bearer**, and a [pre script](/docs/guides/pre-request-scripting/) can sign a request. |
+| OAuth 1.0 with another signature method | Noodle sets its default method. Choose the one that your API expects in the **Auth** tab. |
+| OAuth 2.0 with another grant | Noodle sets authorization code. Choose the grant again. |
+| OAuth 2.0 with PKCE | Turn PKCE on in the **Auth** tab. |
+| Saved access tokens and extra parameters | Get a new token in Noodle. |
+
+Move credentials into [secret variables](/docs/guides/using-environments/) after
+the import.
+
+## Bodies
+
+| In Postman | What to do |
+| --- | --- |
+| GraphQL | The body is omitted. Add a JSON body with `query` and `variables`. |
+| Plain text | Noodle has no plain text type. Set the `Content-Type` header yourself. |
+| A form field with several files | Only the first file is imported. Add a field with the same name for each other file. |
+| A form field with its own content type or file name | The content type and file name are not imported. |
+| A file stored inside the export | Save it to disk and choose its path in the **Body** tab. |
+| A disabled body | It is active in Noodle. Choose **None** if it should not be sent. |
+
+## Headers
+
+Noodle keeps one value per header name. When a header is listed more than once,
+only the last one is kept.
+
+## Variables
+
+Noodle has environments, and no variables on a folder or request. Add those to an
+[environment](/docs/guides/using-environments/). A disabled collection variable
+becomes an active one. A value that refers to another variable stays as text, so
+enter the full value.
+
+## Settings
+
+Redirect settings are imported. The warning names the others, such as
+`disableUrlEncoding` or `protocolVersion`. A certificate or proxy on a single
+request has no place in Noodle either: set both for the whole collection in its
+[settings](/docs/guides/proxies-and-tls/).
+
+## Saved examples
+
+Saved responses are not imported. Send the request once, and its response stays
+in the [Timeline](/docs/reference/timeline/).
+
+## Scripts
+
+Noodle copies a script only when it already uses Noodle's own API or plain
+JavaScript. Scripts with `pm.*` need a rewrite:
+
+| Postman | Noodle |
+| --- | --- |
+| `pm.environment.get("name")` | `noodle.env.get("name")` |
+| `pm.variables.set("name", value)` | `noodle.run.set("name", value)` |
+| `pm.response.json()` | `noodle.response.json()` |
+| `pm.test("name", () => {})` | `test("name", () => {})` in **Tests** |
+| `pm.expect(value).to.equal(1)` | `expect(value).toBe(1)` |
+
+See [Script compatibility](/docs/import/import/#script-compatibility) for the
+checks, and the [Script API](/docs/reference/script-api/) for the rest.

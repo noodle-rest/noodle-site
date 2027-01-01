@@ -59,17 +59,24 @@ noodle import ./api-spec.json                           # auto-detect
 noodle import ./postman_collection.json -i postman      # force format
 noodle import ./insomnia-export.json -i insomnia        # force format
 noodle import ./spec.json -o ./my-apis                  # custom output dir
+noodle import http://localhost:8000/openapi.json        # from a server
+noodle import ./api-spec.json --dry-run                 # preview, write nothing
 ```
 
 | Argument | Description                      |
 | -------- | -------------------------------- |
-| `source` | OpenAPI/Swagger JSON or YAML spec, or Postman/Insomnia JSON export |
+| `source` | File path or `http(s)://` URL of an OpenAPI/Swagger JSON or YAML spec, or Postman/Insomnia JSON export |
 
 | Flag       | Short | Default         | Description            |
 | ---------- | ----- | --------------- | ---------------------- |
 | `--format` | `-i`  | auto-detect     | `openapi`, `swagger`, `postman`, or `insomnia` |
 | `--output` | `-o`  | `./collections` | Output directory       |
+| `--dry-run` | | `false` | Print the counts, planned files, and warnings without writing; exits `1` on conflicts |
 | `--json` | | `false` | Write a JSON result envelope |
+
+The JSON result has the detected `format`, `counts` for `requests`, `folders`,
+`environments`, `warnings`, and `skipped`, and a `docsUrl` in each warning. A dry
+run adds `dryRun`, `paths`, `replaces`, `updates`, and `conflicts`.
 
 After writing the collection, import canonicalizes each request's YAML and
 pretty-prints valid JSON bodies. Its JSON result includes the number of
@@ -156,8 +163,10 @@ noodle agent install --force
 ```
 
 The command writes the managed copy to `~/.agents/skills/noodle-use` and links
-detected Claude, Cursor, Codex, and OpenCode skill directories to it. It refuses
-to replace unmanaged directories at those paths and reports all conflicts before
+detected Claude, Cursor, Codex, and OpenCode skill directories to it. An agent
+whose skills folder is itself a link to `~/.agents/skills` needs no link of its
+own. The command refuses to replace unmanaged directories, or your own links to
+another folder, at those paths and reports all conflicts before
 changing anything. Use `--force` only when every reported copy should be
 replaced; the installer keeps backups until all targets succeed and rolls back
 completed replacements if a later target fails. JSON mode returns the action,
@@ -192,6 +201,7 @@ collection directories.
 | `noodle collection list <path>` | `--json` | Print the collection tree |
 | `noodle collection inspect <path>` | `--json` | Inspect metadata, environments, and requests; collection auth is not printed |
 | `noodle collection format <path>` | `--json` | Canonicalize request YAML and pretty-print valid JSON bodies |
+| `noodle collection activity <path> [<target>...]` | `--env/-e <name>`, `--json` | Show times, recent failures, and requests never sent from the saved history; sends nothing |
 | `noodle collection audit <path>` | `--fix`, `--json` | Validate files and compile script/test syntax without executing it; `--fix` canonicalizes valid files |
 
 `create` requires a new destination. `init` requires an existing directory that

@@ -21,7 +21,9 @@ noodle export ./collections --format openapi --output ./specs/openapi.yml
 
 The document includes enabled request parameters and headers, request-body
 examples, folders as tags, supported authentication schemes, and each enabled,
-nonempty environment `base_url` as a server. Other environment values and
+nonempty environment `base_url` as a server. Descriptions of the collection,
+its folders, and its requests are included; when folders share a name, only the
+first description is kept. Other environment values and
 response timeline data are not exported.
 
 XML bodies export as literal string examples. Explicit XML MIME types such as
@@ -58,7 +60,7 @@ Noodle-specific TLS settings and OS-vault credentials are not translated into
 OpenAPI or Postman output.
 
 Postman output uses its matching `ntlm`, `awsv4`, `oauth1`, and `oauth2` auth
-representations and includes collection-level auth. OAuth configuration is preserved, but cached OAuth 2 tokens
+representations and includes collection-level auth and descriptions. OAuth configuration is preserved, but cached OAuth 2 tokens
 and generated OAuth 1 signatures are not exported. XML bodies use Postman's raw
 XML representation. Discovery-backed OAuth 2 must supply every endpoint required
 by the selected grant before Postman export; Postman has no discovery field.

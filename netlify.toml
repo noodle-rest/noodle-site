@@ -16,23 +16,8 @@
   status = 301
 
 [[redirects]]
-  from = "/docs/import/openapi/"
-  to = "/docs/import/import/#openapi-30"
-  status = 301
-
-[[redirects]]
   from = "/docs/import/swagger/"
-  to = "/docs/import/import/#swagger-20"
-  status = 301
-
-[[redirects]]
-  from = "/docs/import/postman/"
-  to = "/docs/import/import/#postman"
-  status = 301
-
-[[redirects]]
-  from = "/docs/import/insomnia/"
-  to = "/docs/import/import/#insomnia"
+  to = "/docs/import/openapi/"
   status = 301
 
 [[headers]]
@@ -47,5 +32,10 @@
 
 [[headers]]
   for = "/update.json"
+  [headers.values]
+    Cache-Control = "s-maxage=300, stale-while-revalidate=600"
+
+[[headers]]
+  for = "/desktop.json"
   [headers.values]
     Cache-Control = "s-maxage=300, stale-while-revalidate=600"

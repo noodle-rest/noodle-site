@@ -46,7 +46,7 @@ can inspect the trace again after the response is complete.
 
 The **Headers** tab lists received headers first. Under **Sent**, it shows the
 headers of the request as it left Noodle, including the ones Noodle adds, such as
-`Host` and `Accept-Encoding`, with known secrets hidden. After a redirect or an
+`Host`, `Accept-Encoding`, and `User-Agent: noodle-rest/<version>`, with known secrets hidden. After a redirect or an
 authentication exchange, the list belongs to the final request.
 
 ## Timings and connection details
@@ -212,12 +212,14 @@ body.
 ## Timeline
 
 Manual sends create timeline entries, subject to collection retention settings.
-CLI automation and the TUI Runner do not create timeline history.
+CLI automation and the Runner do not create timeline history, only the records
+behind a folder's [Activity](/docs/guides/using-folders/#activity).
 
 | Key | Action |
 |-----|--------|
 | **↑**/**↓** | Navigate entries |
-| **Return** | Expand entry: shows full request and response snapshots |
+| **Return** | Open the entry, with tabs for its response, request, headers, results, and network |
+| **n** / **o** | Show the newer or older entry while the details are open |
 
 Entries with errors show `ERR` in red; interrupted sends show `cancelled`.
 If HTTP completed before cancellation, its response and finished diagnostics

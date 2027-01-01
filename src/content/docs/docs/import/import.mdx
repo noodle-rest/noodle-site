@@ -4,17 +4,34 @@ description: Bring an OpenAPI, Swagger, Postman, or Insomnia collection into Noo
 ---
 
 Convert an OpenAPI, Swagger, Postman, or Insomnia export into editable Noodle
-requests. You need the source file on disk. In the TUI, start from an initialized
-collection; the CLI can create the imported collection directly.
+requests. The source can be a file or an `http://` or `https://` address. In the
+TUI, start from an initialized collection; the desktop app and the CLI can create
+the imported collection directly.
+
+What each format keeps, and how to redo the rest, is in its own guide:
+[OpenAPI and Swagger](/docs/import/openapi/), [Postman](/docs/import/postman/),
+and [Insomnia](/docs/import/insomnia/).
+
+## Import in the desktop app
+
+1. Choose **Import a collection** on the start page. If a collection is already
+   open, press **⌘P** (**Ctrl+P** on Windows and Linux) and choose **Import
+   collection**.
+2. Choose your OpenAPI, Swagger, Postman, or Insomnia file, or paste a link. Noodle
+   detects the format and shows the requests it found, with a warning for each part
+   it cannot import. Nothing is written yet.
+3. Check the folder it goes to, then choose **Import**.
 
 ## Import in the TUI
 
 1. Open a collection, press **Ctrl+P**, and choose **Import Collection**.
-2. Enter the export path in **Source File**. The format is detected automatically.
+2. Enter the path or URL of the source. The format is detected automatically.
 3. Choose **New collection** or **Current collection** as the **Destination**.
    For a new collection, choose a **Parent Folder** outside the current collection.
    Save all pending changes before importing into the current collection.
-4. Press **Ctrl+S** to import.
+4. Press **Ctrl+S** to see the preview: the format, the destination, the number of
+   requests, folders, and environments, and every warning.
+5. Press **Ctrl+S** again to import, or **Esc** to go back and change the fields.
 
 The current collection reloads after a successful import. A new collection is
 saved in a folder named from the source collection and added to **Ctrl+O**.
@@ -37,8 +54,31 @@ noodle import ./api.yaml --output ./collections
 noodle import ./collection.json --format postman --output ./collections
 ```
 
+Add `--dry-run` to see the result first. It prints the format, counts, planned
+files, and warnings, writes nothing, and exits `1` when files are in the way.
+Warnings alone do not change the exit status:
+
+```bash
+noodle import ./api.yaml --output ./collections --dry-run
+```
+
 The command prints the created directory under `./collections`. Open that exact
 directory with `noodle <printed-path>`, then follow the checks below.
+
+## Import from a URL
+
+```bash
+noodle import http://localhost:8000/openapi.json --output ./collections
+```
+
+Noodle downloads that one document and never follows its references to other
+files. Relative servers, and documents that name no server, get a `base_url` from
+the address of the document.
+
+A download may take 30 seconds and have up to 20 MiB and five redirects. Redirects
+from HTTPS to HTTP are refused, and TLS certificates are always verified. It uses
+the global proxy settings, not those of the open collection. Custom headers are not
+supported: when a document needs them, download it another way and import the file.
 
 ## OpenAPI 3.0 and 3.1
 
@@ -58,17 +98,17 @@ OAuth 1.0a.
 
 ### Import a FastAPI document
 
-Save the API's `/openapi.json` locally. Noodle detects OpenAPI 3.1 in JSON or
-YAML. For an API titled Inventory, run:
+FastAPI serves its document at `/openapi.json`. For an API titled Inventory that
+runs on port 8000:
 
 ```bash
-noodle import ./openapi.json --output ./collections --json
-noodle environment set base_url http://127.0.0.1:8000 --env default --collection ./collections/inventory
+noodle import http://127.0.0.1:8000/openapi.json --output ./collections
 noodle collection list ./collections/inventory
 ```
 
-When the document omits `servers`, the imported requests use `$base_url` and
-the default environment starts with that variable empty. For JSON bodies,
+The imported requests use `$base_url`, which the default environment sets to
+`http://127.0.0.1:8000`. When you import the document from a file and it has no
+`servers`, that variable starts empty. For JSON bodies,
 Noodle takes the media type's `example`, then the first available
 `examples.*.value`, then the schema's first `examples` entry or `example`.
 Otherwise it builds an editable body from the schema, including nested objects,
@@ -76,8 +116,7 @@ arrays, and nullable fields.
 
 Noodle resolves references within the document. For external files and URLs,
 ambiguous body schemas, or unsupported authentication, read the operation and
-field in the import warnings before sending. In the CLI these are available in
-`data.warnings` with `--json`. The TUI displays them after import. Noodle
+field in the import warnings before sending. Noodle
 chooses the first security alternative it can represent completely. Cookie API
 keys and mutual TLS need manual configuration. Webhooks and callbacks describe
 incoming traffic and are omitted. A document needs at least one supported
@@ -125,7 +164,9 @@ Supported OAuth 1.0a and OAuth 2.0 fields map to Noodle's matching auth types.
 New requests from OpenAPI, Swagger, and Insomnia inherit auth unless the source
 sets it. OpenAPI operations without declared security inherit; `security: []`,
 an empty requirement, or a requirement Noodle cannot map imports as no auth.
-When you import into an existing collection, Noodle copies the source collection
+When you import into an existing collection, Noodle refuses the import if it would
+change the auth or headers of requests that are already in one of its folders.
+Import it as a new collection instead. Otherwise Noodle copies the source collection
 auth, or `none` when the source has none, to the imported top-level folders and
 requests that would inherit. Imported requests never send the destination
 collection's credentials.
@@ -152,6 +193,25 @@ Duplicate Postman phases, disabled events, non-JavaScript event types, and
 external/package sources also produce warnings. Some valid Noodle scripts need
 manual review because import checks are deliberately narrower than runtime
 capabilities.
+
+## Import warnings
+
+Noodle reports each part that it finds and cannot import. A warning names the
+request or folder, the field, and what to do, and links to the section of the
+guide that explains it. In the CLI they are printed after the import and are in
+`data.warnings` with `--json`, each with a `docsUrl`. The result also has the
+number of requests, folders, environments, warnings, and skipped items. Warnings
+contain no values from the source.
+
+Descriptions of requests, folders, and the collection are imported as written. An
+import into an existing collection leaves the description of that collection as it
+is.
+
+## Cleanup warnings
+
+Noodle writes an import to a temporary folder first. When it cannot delete that
+folder afterwards, the import is complete and the warning says what is left. You
+can delete it yourself.
 
 ## Script warnings
 

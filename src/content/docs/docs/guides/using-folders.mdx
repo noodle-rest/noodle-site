@@ -1,6 +1,6 @@
 ---
 title: Folders and inheritance
-description: Organize requests with folders, overrides, and activity stats
+description: Group requests in folders, share headers, auth, and scripts with them, and see how they have been doing.
 ---
 import { Image } from 'astro:assets';
 import folderAuth from '../../../../assets/folder-auth.png';
@@ -37,17 +37,22 @@ for that part of the collection.
 ## Folder Pane
 
 Select a folder to see its main tabs. Navigate with **←**/**→**; the **+** menu
-reveals empty script and test tabs, while populated tabs remain visible:
+reveals empty script, test, and documentation tabs, while populated tabs remain
+visible. Each folder reopens on the tab you last used:
 
 | Tab | Content |
 |-----|---------|
-| **General** | Folder name and sort order |
+| **General** | Folder name, tags that every request inside inherits, and its directory |
 | **Headers** | Headers inherited by child requests |
 | **Auth** | Auth inherited by child requests |
-| **Activity** | Per-request stats table |
+| **Activity** | Times, recent failures, and requests never sent |
 | **Pre Script** | Inline or external preparation script inherited by child requests |
 | **Post Script** | Inline or external response script inherited by child requests |
 | **Tests** | Inline or external response tests inherited by child requests |
+| **Documentation** | Markdown `description` of the folder |
+
+The name is a label: changing it does not rename the directory. Press **Return** on
+the location to open the directory in your external editor.
 
 ### Keybindings
 
@@ -77,23 +82,39 @@ Folder scripts and tests run once for each applicable request. Save changes
 with **Ctrl+S**. See [Scripting](/docs/guides/pre-request-scripting/#author-scripts-in-the-tui)
 for the editors and [inherited execution order](/docs/guides/scripted-tests/#inherited-scripts-and-tests).
 
-## Activity Tab
+## Activity
 
-Stats are computed from the request timeline:
+The **Activity** tab shows how each request in the folder, and in the folders
+inside it, has been doing in the active environment.
 
-| Column | Description |
-|--------|-------------|
-| Method | HTTP method |
-| Name | Request name |
-| OK% | Percentage of completed sends that passed, green ≥90%, yellow ≥50%, red below |
-| Avg | Average response time for HTTP 2xx/3xx attempts |
-| Last | Number of calls + time since last send |
+![The Activity tab of a folder in the desktop app, with a time bar for each request, two recent failures, and one request that was never sent](../../../../assets/desktop/activity.png)
 
-Only direct child requests with timeline entries show data. Cancelled attempts
-remain in the call count and last-send time but are excluded from OK% and Avg.
-HTTP, transport, script, capture, assertion, and test failures count against OK%.
-Older timeline entries use the HTTP status and the diagnostics recorded for that send.
-Open Results to inspect a failure.
+- The first list has the typical (median) and slowest time of each request, a bar
+  to compare it with the others, and when it was last sent. Only HTTP 2xx and 3xx
+  responses count.
+- **Recent failures** has the 5 newest ones, with a short reason and whether each
+  came from a manual send, the Runner, or the CLI.
+- **Never sent** lists the requests without a result in this environment.
+
+Use **↑**/**↓** to select a row and **Return** to open its request. A failed manual
+send opens at its entry in the Timeline. Press **x** to export the table as CSV. The
+file has one row per request and no URLs, headers, or bodies. The TUI saves it in
+your Downloads folder, and the desktop app asks where.
+
+A run of the Runner, `collection run`, or `request run` counts as one result per
+request, with all its data rows. Cancelled sends do not count. A `+`, as in `50+`,
+means that a request reached the history limit and older results are gone. See
+[Activity records](/docs/reference/timeline/#activity-records) for what is saved.
+
+The same numbers are in the terminal with [`noodle collection
+activity`](/docs/guides/automation/#see-how-requests-have-been-doing).
+
+## Order
+
+Folders come before requests. Both follow `seq`, lowest first, then those without
+one by name: `meta.seq` in `folder.yml`, and `seq` in the file of a request.
+Collection runs use the same order. In the desktop app, drag a row, and Noodle
+writes the numbers.
 
 ## Creating and Deleting
 

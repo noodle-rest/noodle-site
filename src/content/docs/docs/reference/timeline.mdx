@@ -16,8 +16,9 @@ One file per request, mirroring the request ID structure.
 │   ├── get-users.yml          # Timeline for request "get-users"
 │   ├── get-users.yml.bodies/  # Compressed bodies larger than 10 KB
 │   │   └── <entry-id>-response.gz
-│   └── users/
-│       └── login.yml          # Timeline for request "users/login"
+│   ├── users/
+│   │   └── login.yml          # Timeline for request "users/login"
+│   └── .runs/                 # Activity records of runs
 ```
 
 ## File Format
@@ -27,7 +28,11 @@ Each timeline file is a YAML array of entries. Max 50 entries, newest first
 in a sibling `.yml.bodies/` directory as gzip-compressed sidecars, so the full
 textual body remains available without bloating the YAML file. Binary responses
 retain redacted metadata only, with no body or sidecar. CLI automation and the
-TUI Runner do not create timeline entries.
+Runner do not create timeline entries, only [Activity records](#activity-records).
+
+Renaming or moving a request in Noodle moves its history, and renaming an
+environment updates the entries that name it. Changes outside Noodle leave the
+history where it was.
 
 ```yaml
 - timestamp: 1783374564216
@@ -73,6 +78,11 @@ averages. Legacy entries without the flag remain readable.
 | `scripts` | object | Optional bounded, redacted pre/post diagnostics, persistence outcomes, origins, and child-call summaries |
 | `tests` | object | Optional bounded, redacted scripted-test results, logs, block errors, and origins |
 
+The `request` of an entry has the enabled form fields in `formData` and the path of
+a binary body in `filePath`, without file contents. Entries saved before Noodle
+1.2.0 do not have them, and their details say that the body was not saved.
+`captureFailed: true` marks a send with a failed capture.
+
 ### Response Fields
 
 | Field | Type | Description |
@@ -93,6 +103,18 @@ averages. Legacy entries without the flag remain readable.
 
 `timings` and `transfer` use the [same fields as CLI results](/docs/guides/automation/#timings-and-transfer-size).
 Entries saved before Noodle 1.1.2 do not have these three fields.
+
+### Timeline details
+
+Press **Return** on an entry to open it. The name, URL, status, time, environment,
+and any error stay on top, and the rest is in five tabs: **Response**, **Request**,
+**Headers**, **Results**, and **Network**. **n** and **o** show the newer and older
+entry on the same tab. **e** exports the whole entry with both bodies to a new YAML
+file. The [keys](/docs/reference/keybindings/#timeline-and-runner-details) are the
+same for Runner results.
+
+In the desktop app, select two entries and press **C** to compare their bodies and
+headers.
 
 ### Script diagnostics
 
@@ -121,6 +143,17 @@ and runtime values are excluded. See [Scripted Tests](/docs/guides/scripted-test
 | Field | Type | Description |
 |-------|------|-------------|
 | `message` | string | Error description |
+
+## Activity records
+
+The Runner, `noodle collection run`, and `noodle request run` save one small record
+per request and run in `.timeline/.runs/`, for the [Activity
+tab](/docs/guides/using-folders/#activity) of a folder. It has the time, source,
+environment, number of sends and failures, median and slowest time, and the first
+failure reason without URLs. It has no request or response.
+
+`timeline_max_entries` limits them per request, apart from the Timeline. Nothing is
+saved when `CI` is set or the limit is `0`.
 
 ## Security
 

@@ -16,6 +16,8 @@ One request per file. Extension must be `.yml` (not `.yaml`).
 | `method`          | string  | yes      | Required | `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` |
 | `url`             | string  | yes      | Required | Full URL, supports `$VAR` substitution                     |
 | `timeout`         | number  | no       | `0`     | Request timeout in ms. `0` = no timeout                    |
+| `description`     | string  | no       | None     | Markdown documentation; never sent, and variables in it stay as text |
+| `seq`             | number  | no       | None     | Order in the folder: lower first, then requests without one by filename |
 | `tags`            | array   | no       | `[]`    | Case-sensitive suite tags                                  |
 | `followRedirects` | boolean | no       | `true`  | Follow HTTP redirects                                      |
 | `maxRedirects`    | number  | no       | `5`     | Max redirect chain length                                  |
@@ -33,6 +35,21 @@ One request per file. Extension must be `.yml` (not `.yaml`).
 | `capture`         | map     | no       | None     | Response capture objects for manual and automated runs     |
 | `assert`          | array   | no       | None     | Response assertions for manual and automated runs          |
 | `tests`           | string  | no       | None     | Inline JavaScript or `./file.js` read-only tests after assertions |
+
+### Description and order
+
+Noodle 1.1.3 and earlier reject a request or folder file with `description`, and a
+request file with `seq`. Everyone who shares a collection needs 1.2.0 before you add
+one.
+
+```yaml
+name: Create order
+description: |-
+  Creates a **pending** order. Needs the `orders:write` scope.
+seq: 1
+method: POST
+url: $base_url/orders
+```
 
 ### Suite Tags
 
@@ -506,6 +523,7 @@ auth:
 | `meta`      | object | no       | Display metadata                             |
 | `meta.name` | string | no       | Display name (defaults to directory name)    |
 | `meta.seq`  | number | no       | Sort order (lower = first, undefined = last) |
+| `description` | string | no     | Markdown documentation of the folder         |
 | `tags`      | array  | no       | Suite tags inherited by descendants          |
 | `headers`   | map    | no       | Inherited headers (merge additively)         |
 | `auth`      | object | no       | Inherited auth                               |

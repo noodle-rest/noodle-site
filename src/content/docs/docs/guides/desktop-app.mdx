@@ -1,0 +1,110 @@
+---
+title: Desktop app
+description: Install the Noodle desktop app on macOS, Windows, or Linux, and use it with the same collections as the terminal app.
+---
+
+The desktop app is Noodle in a window of its own. It works on the same files as the
+terminal app, so you can use either one, or both at the same time. It is in
+**beta**.
+
+![The Noodle desktop app with a collection in the sidebar, the JSON body of a request, and its response beside it](../../../../assets/desktop/workspace.png)
+
+## Install
+
+Download the file for your system. Each link leads to the latest release:
+
+| System | File |
+| --- | --- |
+| macOS 13 or later, Apple silicon | [`.dmg` for arm64](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-macos-arm64.dmg) |
+| macOS 13 or later, Intel | [`.dmg` for x86_64](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-macos-x86_64.dmg) |
+| Windows x64 | [Installer](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-windows-x86_64-setup.exe) |
+| Linux x86_64 | [AppImage](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-linux-x86_64.AppImage), [`.deb`](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-linux-x86_64.deb), [`.rpm`](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-linux-x86_64.rpm) |
+| Linux arm64 | [AppImage](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-linux-arm64.AppImage), [`.deb`](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-linux-arm64.deb), [`.rpm`](https://github.com/noodle-rest/noodle/releases/latest/download/Noodle-Desktop-beta-linux-arm64.rpm) |
+
+`SHA256SUMS` in the [release](https://github.com/noodle-rest/noodle/releases/latest)
+has the checksum of each file.
+
+### The first start
+
+Apple has not notarized the app, and its Windows installer has no certificate yet,
+so the system stops it the first time.
+
+- On macOS, try to open the app once. Then choose **Open Anyway** in **System
+  Settings > Privacy & Security**.
+- On Windows, choose **More info**, then **Run anyway**.
+- On Linux, an AppImage must be executable: `chmod +x Noodle-Desktop-beta-*.AppImage`.
+
+## Open a collection
+
+Without a collection, the app shows a start page where you create one, open a
+folder, or [import](/docs/import/import/) from another tool. You can also drop a
+folder on the window. Later, **⌘O** (**Ctrl+O** on Windows and Linux) switches
+between collections.
+
+When a YAML file cannot be read, it shows in the sidebar with its problem and opens
+for repair. The other requests keep working.
+
+## What both apps share
+
+Collections, environments, secrets, cookies, response history, `config.yml`, and
+`keybinds.yml` belong to both apps. A theme or shortcut that you change in one is
+changed in the other.
+
+The shortcuts are those of the terminal app, with **⌘** in place of **Ctrl** on a
+Mac. **F1** lists them, and **⌘P** opens the command palette. See
+[Keybindings](/docs/reference/keybindings/).
+
+## Edit a request as YAML
+
+Press **⌘⌥E**, or **Ctrl+Alt+E** on Windows and Linux, to switch the tabs of a
+request or folder to its file. The editor completes fields, values, variables, and
+paths. The form and the YAML show the same draft, so a change in one shows in the
+other. A change in the form writes the file again without its comments.
+
+![The YAML of a request in the light look of the desktop app, beside its response](../../../../assets/desktop/yaml.png)
+
+## Compare two responses
+
+In the **Timeline** tab of a response, select two entries with **Space** or their
+checkboxes and press **C**. The window shows what changed in the body and the
+headers, the older entry first.
+
+![Two sends of one request compared, with the changed lines marked](../../../../assets/desktop/compare.png)
+
+## Run a collection
+
+Press **F5** to open the [Runner](/docs/guides/collection-runner/). Filter the
+requests by name, folder, or `#tag`, choose which ones to run, and press
+**⌘Return**. Each result opens beside the list. Press **O** on a failed check to
+open the place where it is written.
+
+![The Runner with a failed assertion open beside the results](../../../../assets/desktop/runner.png)
+
+## Settings
+
+**F4** opens the settings of the app, and **F6** those of the collection. These are
+only for the desktop app:
+
+| Setting | What it does |
+| --- | --- |
+| **Mode** | Dark, light, or the look of the system |
+| **Font size** | 12 to 18, also with **⌘+** and **⌘-** |
+| **Show shortcuts** | Shows or hides the keys in the interface |
+| **Show last status** | Marks each request in the sidebar with the status of its last send |
+| **Show Git changes** | Marks what changed since the last commit |
+
+They are saved in [`config.yml`](/docs/reference/configuration/).
+
+## Use noodle in the terminal too
+
+Choose **Install noodle in the terminal** in the command palette. It copies the
+`noodle` command for the [CLI](/docs/getting-started/cli/) and the terminal app,
+and leaves one that you already have as it is.
+
+## Updates
+
+The app looks for a new version when it starts and shows an **Update** button in
+the title bar. **Settings > About** has the same button. An update downloads and
+installs after you click, and a restart asks about unsaved changes first. A `.deb`
+or `.rpm` installation asks for your password. The `noodle` command in your
+terminal updates [on its own](/docs/getting-started/installation/#updating).

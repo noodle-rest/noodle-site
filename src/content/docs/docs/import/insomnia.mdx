@@ -1,0 +1,86 @@
+---
+title: Import from Insomnia
+description: What an Insomnia export keeps in Noodle, and how to redo each part that an import warning names.
+---
+
+Export the workspace from Insomnia as v4 or v5 JSON, then preview it before you
+write any file:
+
+```bash
+noodle import ./insomnia-export.json --dry-run
+noodle import ./insomnia-export.json --output ./collections
+```
+
+See [Import](/docs/import/import/) for the same steps in the TUI and the desktop
+app.
+
+## What is imported
+
+Workspaces, folders, requests, environments, headers, parameters, bodies,
+request auth, redirect settings, and descriptions. `{{ _.name }}` becomes
+`$name`.
+
+## What is not imported
+
+Each part that Noodle finds and cannot import gets a warning with a link to its
+section here. Descriptions of single parameters, headers, or form fields are
+dropped, with one warning per request. Write them in the **Documentation** tab of
+the request if you still need them.
+
+## Methods
+
+Noodle sends `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, and `OPTIONS`. A
+request with any other method is skipped.
+
+## Skipped items
+
+These items are skipped: gRPC, WebSocket, Socket.IO, and MCP requests, API design
+documents, proto files, mock servers, certificates, saved cookies, and saved
+responses. Add certificates in the [settings of the
+collection](/docs/guides/proxies-and-tls/#tls-and-mutual-tls). A request in a
+missing folder, or in folders that contain each other, is skipped too.
+
+## Authentication
+
+| In Insomnia | What to do |
+| --- | --- |
+| Digest, Hawk, AWS IAM, ASAP, Netrc | The auth is set to none. For AWS IAM, choose **AWS SigV4** in the **Auth** tab and enter the keys again. |
+| Auth on a folder | It is not imported. Set it in the folder's **Auth** tab, and its requests inherit it. |
+| API key in a cookie | The key becomes a header. Add a `Cookie` header instead if your API reads only cookies. |
+| OAuth 1.0 with another signature method | Noodle sets its default method. Choose the one that your API expects. |
+| OAuth 2.0 with another grant | Noodle sets authorization code. Choose the grant again. |
+| A bearer prefix other than `Bearer` | Noodle always sends `Bearer`. Write the whole `Authorization` header instead. |
+
+## Bodies
+
+Text that is not JSON or XML has no body type in Noodle. Set its `Content-Type`
+header yourself.
+
+## Headers
+
+Noodle keeps one value per header name. When a header is listed more than once,
+only the last one is kept. Folder headers are not imported: set them in the
+folder's **Headers** tab.
+
+## Variables
+
+Folder variables are not imported. Add them to an
+[environment](/docs/guides/using-environments/). Template tags, filters, and
+nested names, such as `{% uuid %}`, are copied as written and need a replacement.
+In a body, [`$random` and `$time`](/docs/guides/using-the-request-pane/#random-and-time-body-values)
+cover most of them. A value that refers to another variable stays as text, so
+enter the full value.
+
+## Settings
+
+Redirect settings are imported. The warning names the others, such as
+`settingEncodeUrl` or `settingSendCookies`. To stop sending cookies with a
+request, turn off **Send Cookies** in its **Settings** tab.
+
+## Scripts
+
+A `preRequestScript` or `afterResponseScript` of a request is copied only when it
+already uses Noodle's own API or plain JavaScript. Scripts with `insomnia.*`, the
+scripts of a folder or workspace, and unit tests need a rewrite. See
+[Script compatibility](/docs/import/import/#script-compatibility) for the checks,
+and the [Script API](/docs/reference/script-api/).
