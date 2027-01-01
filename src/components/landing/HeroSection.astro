@@ -20,7 +20,7 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
 <header class="hero">
   <div class="hero-grid">
     <div class="hero-copy">
-      <h1>API workflows,<br /><em>untangled.</em></h1>
+      <h1>One collection, <em>rule <span>them all.</span></em></h1>
     </div>
 
     <div class="hero-intro">
@@ -35,7 +35,8 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
       )}
       <p>
         The REST client that lives where you work.
-        Send requests from your terminal or the desktop app, commit them with your code, and hand them to CI or your coding agent.
+        Send requests from your terminal or the desktop app, commit them with your code, and hand them to CI or your coding agent.{" "}
+        <strong>Free, open source, and no account.</strong>
       </p>
       <fieldset class="app-switch">
         <legend>Choose how you run Noodle</legend>
@@ -52,15 +53,13 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
       </fieldset>
       <div class="way for-desktop">
         <a class="get-app" href="/docs/guides/desktop-app/#install">Get the desktop app</a>
-        <p class="supported-platforms">Beta for macOS 13+ · Windows x64 · Linux</p>
+        <p class="supported-platforms">Beta for macOS 13+ · Windows x64 · Linux · <a href="/docs/guides/desktop-app/#the-first-start">Blocked on first open?</a></p>
       </div>
       <div class="way for-terminal">
-        <InstallPill id="hero-install" command="curl -LsSf https://noodlerest.dev/install.sh | sh" />
-        <p class="supported-platforms">
-          macOS · Linux · Windows <span aria-hidden="true">·</span>{" "}<a href="/docs/getting-started/installation/">All install options</a>
-        </p>
+        <InstallPill id="hero-install" command="curl -LsSf https://noodlerest.dev/install.sh | sh" platforms />
       </div>
-      <a class="quick-start-link" href="/docs/getting-started/quick-start/">Explore the quick start <span aria-hidden="true">→</span></a>
+      <a class="quick-start-link for-desktop" href="/docs/getting-started/quick-start/#in-the-desktop-app">Explore the quick start <span aria-hidden="true">→</span></a>
+      <a class="quick-start-link for-terminal" href="/docs/getting-started/quick-start/#in-the-terminal">Explore the quick start <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -117,8 +116,7 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
 
   .release-badge strong {
     padding: 0.25rem 0.7rem;
-    color: var(--accent-text);
-    background: var(--accent);
+    background: var(--bg-card);
     border-radius: 999px;
     font-weight: 600;
   }
@@ -148,19 +146,23 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
   h1 {
     color: var(--fg);
     font-family: var(--font-display);
-    font-size: clamp(4rem, 8vw, 7.5rem);
+    font-size: clamp(4rem, 7.5vw, 6.75rem);
     font-weight: 400;
     letter-spacing: -0.045em;
     line-height: 0.82;
   }
 
   h1 em {
-    position: relative;
     color: var(--accent);
     font-weight: 400;
   }
 
-  h1 em::after {
+  h1 em span {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  h1 em span::after {
     position: absolute;
     right: 0;
     bottom: 0.02em;
@@ -181,6 +183,11 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
     line-height: 1.65;
   }
 
+  .hero-intro strong {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
   .supported-platforms {
     margin-top: 0.75rem;
     color: var(--muted);
@@ -191,7 +198,7 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
 
   .supported-platforms a {
     color: var(--fg);
-    text-decoration: none;
+    text-underline-offset: 0.25em;
   }
 
   .quick-start-link {
@@ -331,6 +338,14 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
     from {
       clip-path: inset(0 0 12% 0 round 16px);
       translate: 0 18px;
+    }
+  }
+
+  @media (min-width: 901px) {
+    .hero-copy {
+      align-self: center;
+      /* Room for the underline, so the headline looks centered with it. */
+      padding-bottom: 1.75rem;
     }
   }
 

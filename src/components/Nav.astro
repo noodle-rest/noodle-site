@@ -20,6 +20,11 @@ import appIcon from "../assets/noodle/icon.svg"
       <span class="brand-name">noodle</span>
     </a>
 
+    {/* Before the links, so Tab goes from the open menu button into the menu. */}
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
     <div class="nav-links" id="primary-navigation">
       <div class="nav-pages">
         <a href="/docs/">Docs</a>
@@ -39,10 +44,6 @@ import appIcon from "../assets/noodle/icon.svg"
     </div>
 
     <a class="install-link" href="/docs/getting-started/installation/">Install<span>&nbsp;Noodle</span></a>
-
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
-      <span></span><span></span>
-    </button>
   </div>
 </nav>
 
@@ -212,7 +213,7 @@ import appIcon from "../assets/noodle/icon.svg"
 
     .nav-links {
       display: none;
-      order: 1;
+      order: 3;
       width: 100%;
       padding: 0 0.25rem 0.5rem;
       border-top: 1px solid var(--rule);
@@ -241,6 +242,7 @@ import appIcon from "../assets/noodle/icon.svg"
     }
 
     .install-link {
+      order: 1;
       margin-left: auto;
       padding-inline: 0.875rem;
     }
@@ -251,6 +253,7 @@ import appIcon from "../assets/noodle/icon.svg"
 
     .menu-toggle {
       display: block;
+      order: 2;
       margin-left: 0.25rem;
     }
 
@@ -280,7 +283,11 @@ import appIcon from "../assets/noodle/icon.svg"
       toggle.setAttribute("aria-expanded", String(isOpen))
       toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu")
     })
-    document.addEventListener("keydown", (event) => event.key === "Escape" && close())
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !nav.classList.contains("menu-open")) return
+      close()
+      toggle.focus()
+    })
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", close))
   }
 </script>

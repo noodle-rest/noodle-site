@@ -1,13 +1,39 @@
 ---
 title: Your first request
-description: Create my-api, send a GET request in the TUI, and find the saved YAML file.
+description: Create my-api, send a GET request in the desktop app or the terminal, and find the saved YAML file.
 ---
 
 You will create a collection named `my-api`, save a GET request, and inspect
-its response. [Install Noodle](/docs/getting-started/installation/) first.
-This example calls the public httpbin service and needs internet access.
+its response. Follow the steps for the [desktop app](#in-the-desktop-app) or the
+[terminal](#in-the-terminal). Both make the same files. This example calls the
+public httpbin service and needs internet access.
 
-## Create and open a collection
+## In the desktop app
+
+You need the [desktop app](/docs/guides/desktop-app/#install), which is in beta. On
+Windows and Linux, press **Ctrl** where these steps say **⌘**.
+
+1. Open Noodle and choose **New collection**. If a collection is already open,
+   press **⌘P** and choose **New collection** there.
+2. Name it `my-api`, pick the folder where you keep API work, and choose
+   **Create**. The collection opens with a request named **Example**.
+3. Press **⌘N**. Name the request `Example Request`, keep the method on `GET`,
+   enter `https://httpbin.org/get` as the URL, and choose **Create**.
+4. Press **⌘Return** to send it. The response shows status `200`, its size and
+   time, and a JSON body. Open **Headers** or **Network** beside **Body** to see
+   the rest of the exchange.
+
+Your request is now a file, `my-api/example-request.yml`. See
+[what just happened](#what-just-happened).
+
+To use the same collection from a terminal, press **⌘P** and choose **Install
+noodle in the terminal**.
+
+## In the terminal
+
+You need the [`noodle` command](/docs/getting-started/installation/).
+
+### Create and open a collection
 
 In a directory where you keep API work, run:
 
@@ -27,7 +53,7 @@ read-only browse or empty mode, press **Ctrl+P** and choose
 Bare `noodle` opens the first existing registered collection, or the current
 directory when none is available. It does not always open an empty workspace.
 
-## Create a GET request
+### Create a GET request
 
 1. Press **Ctrl+N** to open **New Request**.
 2. Keep the request at the collection root and enter these values:
@@ -42,7 +68,7 @@ directory when none is available. It does not always open an empty workspace.
 
 ![The new request overlay](../../../../assets/new-request.png)
 
-## Send and inspect
+### Send and inspect
 
 Press **Ctrl+Return** or click **Send**. A successful call shows status `200`,
 response headers, timing, and a JSON body in the response pane.
@@ -59,7 +85,7 @@ If the request fails, use the **Network** tab and
 
 Your request is saved at `./my-api/example-request.yml`. Its request ID is
 `example-request`, the path relative to the collection without `.yml`.
-You can edit the file directly or keep using the TUI.
+You can edit the file directly or keep using the app or the TUI.
 
 To send the same saved request from the CLI:
 
