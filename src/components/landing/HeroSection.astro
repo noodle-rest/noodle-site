@@ -2,6 +2,9 @@
 import type { CollectionEntry } from "astro:content"
 import InstallPill from "../InstallPill.astro"
 import NoodleDemo from "./NoodleDemo.astro"
+import { Image } from "astro:assets"
+import appIcon from "../../assets/noodle/icon.svg"
+import desktopCapture from "../../assets/desktop/workspace.png"
 
 interface Props {
   latestRelease?: CollectionEntry<"blog">
@@ -32,19 +35,46 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
       )}
       <p>
         The REST client that lives where you work.
-        Send requests from your terminal, commit them with your code, and hand them to CI or your coding agent.
+        Send requests from your terminal or the desktop app, commit them with your code, and hand them to CI or your coding agent.
       </p>
-      <div class="hero-install">
-        <InstallPill id="hero-install" command="curl -LsSf https://noodlerest.dev/install.sh | sh" />
+      <fieldset class="app-switch">
+        <legend>Choose how you run Noodle</legend>
+        <label>
+          <input type="radio" name="hero-app" value="terminal" checked />
+          <svg class="prompt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.5 17H19" /></svg>
+          <span>Terminal</span>
+        </label>
+        <label>
+          <input type="radio" name="hero-app" value="desktop" />
+          <Image class="app-icon" src={appIcon} width={36} height={36} alt="" loading="eager" />
+          <span>Desktop app</span>
+        </label>
+      </fieldset>
+      <div class="way for-desktop">
+        <a class="get-app" href="/docs/guides/desktop-app/#install">Get the desktop app</a>
+        <p class="supported-platforms">Beta for macOS 13+ · Windows x64 · Linux</p>
       </div>
-      <p class="supported-platforms">
-        macOS · Linux · Windows <span aria-hidden="true">·</span>{" "}<a href="/docs/getting-started/installation/">All install options</a>
-      </p>
+      <div class="way for-terminal">
+        <InstallPill id="hero-install" command="curl -LsSf https://noodlerest.dev/install.sh | sh" />
+        <p class="supported-platforms">
+          macOS · Linux · Windows <span aria-hidden="true">·</span>{" "}<a href="/docs/getting-started/installation/">All install options</a>
+        </p>
+      </div>
       <a class="quick-start-link" href="/docs/getting-started/quick-start/">Explore the quick start <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
-  <NoodleDemo version={latestVersion} />
+  <figure class="stage for-desktop">
+    <Image
+      src={desktopCapture}
+      alt="The Noodle desktop app: a collection in the sidebar, the JSON body of a Create order request, and its 201 Created response"
+      widths={[780, 1160, 1560, 2320, 3120]}
+      sizes="(max-width: 680px) 970px, min(1152px, 100vw)"
+      quality={90}
+      loading="lazy"
+    />
+  </figure>
+  <figure class="stage for-terminal"><NoodleDemo version={latestVersion} /></figure>
 </header>
 
 <style>
@@ -151,8 +181,9 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
     line-height: 1.65;
   }
 
-  .hero-intro > .supported-platforms {
+  .supported-platforms {
     margin-top: 0.75rem;
+    color: var(--muted);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     line-height: 1.5;
@@ -179,8 +210,128 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
     color: var(--accent);
   }
 
-  .hero-install {
+  .app-switch {
+    display: flex;
+    gap: 4px;
     margin-top: 1.5rem;
+    padding: 4px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+
+  .app-switch legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .app-switch label {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding-inline: 0.75rem;
+    color: var(--muted);
+    border-radius: 8px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .app-switch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .app-switch label:hover {
+    color: var(--fg);
+  }
+
+  .app-switch label:has(:checked) {
+    color: var(--fg);
+    background: var(--bg-card);
+  }
+
+  .app-switch label:has(:focus-visible) {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  .app-icon {
+    flex: none;
+  }
+
+  .prompt-icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .way {
+    margin-top: 1rem;
+  }
+
+  .get-app {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    color: var(--accent-text);
+    background: var(--accent);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .get-app:hover {
+    background: var(--accent-dim);
+  }
+
+  .hero:has([value="desktop"]:checked) .for-terminal,
+  .hero:has([value="terminal"]:checked) .for-desktop {
+    display: none;
+  }
+
+  .stage {
+    margin-top: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    box-shadow: 0 28px 70px color-mix(in srgb, var(--bg) 28%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stage {
+      animation: stage-in 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  @keyframes stage-in {
+    from {
+      clip-path: inset(0 0 12% 0 round 16px);
+      translate: 0 18px;
+    }
   }
 
   @media (max-width: 900px) {
@@ -195,6 +346,13 @@ const [latestVersion, latestTitle] = (latestReleaseLabel ?? "").split(" · ")
   }
 
   @media (max-width: 680px) {
+    /* The whole window is unreadable on a phone, so show its response pane. */
+    .stage img {
+      height: 560px;
+      object-fit: cover;
+      object-position: 100% 0;
+    }
+
     .hero {
       padding: 3rem 1rem 0;
     }

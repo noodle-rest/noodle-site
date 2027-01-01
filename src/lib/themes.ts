@@ -160,14 +160,6 @@ export const siteThemes: { label: string; theme: ThemePalette }[] = [
     } },
 ]
 
-export function themeVariables(theme: ThemePalette): Record<string, string> {
-  const variables = Object.entries(theme)
-    .filter(([key]) => key !== "name")
-    .map(([key, value]) => [`--demo-${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`, value])
-  const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6"><path fill="${theme.text}" d="M0 0h10L5 6z"/></svg>`
-  return { ...Object.fromEntries(variables), "--demo-select-chevron": `url("data:image/svg+xml,${encodeURIComponent(chevron)}")` }
-}
-
 // Web text needs stronger contrast than some of the native terminal's muted roles.
 const channels = (hex: string) => [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16))
 const mix = (a: string, b: string, amount: number) => "#" + channels(a).map((value, index) => Math.round(value + (channels(b)[index]! - value) * amount).toString(16).padStart(2, "0")).join("")
@@ -197,7 +189,6 @@ export function siteVariables(theme: ThemePalette): Record<string, string> {
   const ink = noodle ? "#211e1a" : bg
   const accentLow = mix(bg, accent, 0.18)
   const variables: Record<string, string> = {
-    ...themeVariables(theme),
     "--bg": bg, "--bg-elevated": elevated, "--bg-card": panel, "--panel": panel,
     "--fg": theme.text, "--muted": muted, "--accent": accent,
     "--accent-dim": noodle ? "#3daaa1" : mix(accent, theme.text, 0.12),
