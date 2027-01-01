@@ -25,7 +25,7 @@ const contract = `
   <!--
     THESIS: Noodle owns the violet of its app icon instead of a generic dark developer card.
     OWN-WORLD: violet ground, white octopus, restrained pink or lilac rules, Bodoni promise, Avenir explanation.
-    STORY: recognize Noodle, understand the terminal REST client, then visit noodlerest.dev.
+    STORY: recognize Noodle, understand the REST client for the terminal and desktop, then visit noodlerest.dev.
     FIRST VIEWPORT: message left, complete octopus right, generous margins, URL anchored low.
     FORM: the Saffron Field layout, recolored to the app icon.
     FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
@@ -63,7 +63,7 @@ const cards = [
     svg: frame(1200, 630, `
       <text x="72" y="231" class="display" fill="${colors.ink}" font-size="76">API workflows,</text>
       <text x="72" y="318" class="display" fill="${colors.ink}" font-size="86" font-style="italic">untangled.</text>
-      <text x="76" y="386" class="sans" fill="${colors.ink}" font-size="20">Readable files. Live requests. Any terminal.</text>
+      <text x="76" y="386" class="sans" fill="${colors.ink}" font-size="20">Readable files. Live requests. Terminal or desktop.</text>
       <line x1="76" y1="494" x2="560" y2="494" stroke="${colors.ink}" opacity="0.35"/>
       <text x="76" y="538" class="mono" fill="${colors.ink}" font-size="14">noodlerest.dev</text>
       ${logo(730, 68, 430, 384)}
@@ -78,7 +78,7 @@ const cards = [
       <text x="72" y="108" class="mono" fill="${colors.ink}" font-size="18">NOODLE RELEASES</text>
       <text x="72" y="236" class="display" fill="${colors.ink}" font-size="76">What shipped,</text>
       <text x="72" y="322" class="display" fill="${colors.ink}" font-size="86" font-style="italic">and why.</text>
-      <text x="76" y="393" class="sans" fill="${colors.ink}" font-size="18">Release notes from the terminal REST client.</text>
+      <text x="76" y="393" class="sans" fill="${colors.ink}" font-size="18">Release notes from the Noodle REST client.</text>
       <line x1="76" y1="494" x2="560" y2="494" stroke="${colors.ink}" opacity="0.35"/>
       <text x="76" y="538" class="mono" fill="${colors.ink}" font-size="14">noodlerest.dev/releases</text>
       ${logo(730, 68, 430, 384)}
@@ -105,7 +105,7 @@ const cards = [
     svg: frame(1280, 640, `
       <text x="80" y="235" class="display" fill="${colors.ink}" font-size="78">API workflows,</text>
       <text x="80" y="324" class="display" fill="${colors.ink}" font-size="88" font-style="italic">untangled.</text>
-      <text x="84" y="394" class="sans" fill="${colors.ink}" font-size="20">Readable files. Live requests. Any terminal.</text>
+      <text x="84" y="394" class="sans" fill="${colors.ink}" font-size="20">Readable files. Live requests. Terminal or desktop.</text>
       <line x1="84" y1="502" x2="586" y2="502" stroke="${colors.ink}" opacity="0.35"/>
       <text x="84" y="548" class="mono" fill="${colors.ink}" font-size="14">noodlerest.dev</text>
       ${logo(786, 80, 430, 380)}
@@ -119,7 +119,7 @@ const cards = [
       ${logo(240, 62, 600, 536)}
       <text x="540" y="768" class="display" fill="${colors.ink}" font-size="78" text-anchor="middle">API workflows,</text>
       <text x="540" y="861" class="display" fill="${colors.ink}" font-size="90" font-style="italic" text-anchor="middle">untangled.</text>
-      <text x="540" y="936" class="sans" fill="${colors.ink}" font-size="20" text-anchor="middle">Readable files. Live requests. Any terminal.</text>
+      <text x="540" y="936" class="sans" fill="${colors.ink}" font-size="20" text-anchor="middle">Readable files. Live requests. Terminal or desktop.</text>
       <text x="540" y="1012" class="mono" fill="${colors.ink}" font-size="14" text-anchor="middle">noodlerest.dev</text>
     `),
   },
@@ -130,7 +130,7 @@ const cards = [
     svg: frame(1500, 500, `
       <text x="120" y="188" class="display" fill="${colors.ink}" font-size="76">API workflows,</text>
       <text x="120" y="278" class="display" fill="${colors.ink}" font-size="86" font-style="italic">untangled.</text>
-      <text x="124" y="343" class="sans" fill="${colors.ink}" font-size="18">Readable files. Live requests. Any terminal.</text>
+      <text x="124" y="343" class="sans" fill="${colors.ink}" font-size="18">Readable files. Live requests. Terminal or desktop.</text>
       <text x="124" y="411" class="mono" fill="${colors.ink}" font-size="14">noodlerest.dev</text>
       ${logo(968, 40, 440, 393)}
     `),
@@ -143,7 +143,7 @@ const cards = [
       <rect x="0" y="0" width="74" height="700" fill="${colors.pink}"/>
       <text x="820" y="302" class="display" fill="${colors.ink}" font-size="146">API workflows,</text>
       <text x="820" y="466" class="display" fill="${colors.ink}" font-size="164" font-style="italic">untangled.</text>
-      <text x="832" y="568" class="sans" fill="${colors.ink}" font-size="34">Readable files. Live requests. Any terminal.</text>
+      <text x="832" y="568" class="sans" fill="${colors.ink}" font-size="34">Readable files. Live requests. Terminal or desktop.</text>
       <text x="832" y="632" class="mono" fill="${colors.ink}" font-size="22">noodlerest.dev</text>
       ${logo(3030, 44, 620, 554)}
     `),

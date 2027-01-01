@@ -31,7 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Noodle Blog</title>
-    <description>Updates, architecture, and feature deep-dives from the creators of the Noodle terminal REST client.</description>
+    <description>Updates, architecture, and feature deep-dives from the creators of the Noodle REST client.</description>
     <link>${homeUrl}</link>
     <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />
     <language>en</language>

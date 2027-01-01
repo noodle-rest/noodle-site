@@ -8,7 +8,7 @@
 
 # noodle
 
-Terminal REST client for inspecting, sending, and iterating on HTTP requests from YAML files on disk. Built with OpenTUI on Bun.
+REST client for the terminal and desktop, for inspecting, sending, and iterating on HTTP requests from YAML files on disk.
 
 ## Development
 

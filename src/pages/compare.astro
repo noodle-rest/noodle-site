@@ -10,9 +10,10 @@ const sections = [
     title: "The short version",
     description: "Each tool is strong for a different reason. Noodle's distinction is architectural: the repository is the workspace.",
     rows: [
-      ["Best at", "Repo-native terminal API workflow, automation, and agents", "Focused interactive terminal HTTP workflow", "Modern local desktop client with broad protocols", "Full API testing and automation platform"],
+      ["Best at", "Repo-native API workflow, automation, and agents", "Focused interactive terminal HTTP workflow", "Modern local desktop client with broad protocols", "Full API testing and automation platform"],
       ["Requests are true files", "✅ Yes, core architecture", "✅ Yes", "◐ Optional synchronized representation", "✅ Yes"],
       ["Terminal-first", "✅ Yes", "✅ Yes", "❌ No", "❌ No"],
+      ["Desktop app", "🧪 Beta for macOS, Windows, and Linux", "❌ No", "✅ Yes", "✅ Yes"],
       ["Protocol breadth", "◐ HTTP today", "◐ HTTP today, more in v3 beta", "✅ Very high", "✅ Very high"],
       ["Auth and networking", "✅ Very high", "◐ Basic, Digest, and Bearer; OAuth 2.0 in v3 beta", "✅ Very high", "✅ Very high"],
       ["Scripting and testing today", "✅ Async scripts + assertions + scripted tests", "◐ Python scripts in v2, not yet in v3 beta", "◐ Chaining and templates, no arbitrary scripting", "✅ Most complete"],
@@ -26,7 +27,7 @@ const sections = [
     title: "Where the work lives",
     description: "All four products work offline. Their storage and interaction models are very different.",
     rows: [
-      ["Primary experience", "Terminal TUI + non-interactive CLI", "Terminal TUI; CLI in v3 beta", "Desktop GUI + CLI", "Desktop GUI + CLI"],
+      ["Primary experience", "Terminal TUI + CLI; desktop app in beta", "Terminal TUI; CLI in v3 beta", "Desktop GUI + CLI", "Desktop GUI + CLI"],
       ["Core philosophy", "Repository-first; requests live beside code", "Terminal-first HTTP client", "Local-first desktop API client", "Git-friendly offline API development and testing"],
       ["Canonical request storage", "✅ One readable .yml file per request", "✅ .posting.yaml files", "◐ Local app database; optional YAML sync", "✅ OpenCollection .yml files; .bru deprecated"],
       ["Git-friendly", "✅ Native consequence of file model", "✅ Native consequence of file model", "✅ YAML sync + built-in Git actions", "✅ File-native + built-in Git UI"],
@@ -83,7 +84,7 @@ const sections = [
   {
     id: "automation",
     title: "Testing and automation",
-    description: "Noodle runs scripts, tests, and data-driven collections in the terminal and in CI. Bruno offers a broader testing platform, and parallel runs are still on Noodle's roadmap.",
+    description: "Noodle runs scripts, tests, and data-driven collections in the terminal, the desktop app, and CI. Bruno offers a broader testing platform, and parallel runs are still on Noodle's roadmap.",
     rows: [
       ["Pre-request scripts", "✅ Bounded async JS; inline or .js files", "✅ Python in v2; not yet in v3 beta", "🧭 Arbitrary scripts under consideration", "✅ JavaScript"],
       ["Post-response scripts", "✅ Bounded async JS; inline or .js files", "✅ Python in v2; not yet in v3 beta", "🧭 Arbitrary scripts under consideration", "✅ JavaScript"],
@@ -94,7 +95,7 @@ const sections = [
       ["Run folders and collections headlessly", "✅ Selective folders/full runs; CLI cancellation", "🧪 v3 beta", "✅ Workspace or folder, HTTP only", "✅"],
       ["Parallel and batch execution", "◐ Batch + Runner; parallel planned", "◐ Sequential batch in v3 beta", "✅ CLI --parallel", "✅ Runner and CLI; parallel is paid in the desktop app"],
       ["Dedicated runner/results UI", "✅ Live results, Stop, session retention, source navigation", "❌", "❌ No runner UI; bulk runs via CLI", "✅"],
-      ["Data-driven CSV/JSON runs", "✅ CLI + TUI Runner", "❌", "🧭 Under consideration", "◐ CSV/JSON; paid in the desktop app"],
+      ["Data-driven CSV/JSON runs", "✅ CLI + Runner in both apps", "❌", "🧭 Under consideration", "◐ CSV/JSON; paid in the desktop app"],
       ["CI-friendly structured output", "✅ JSON and JUnit XML, including partial runs", "🧪 JSON in v3 beta", "◐ JSON per response; text run summary", "✅ CLI + JUnit/reports"],
       ["Docker runner", "❌ No official image", "❌", "❔ Web app image only; no CLI image found", "✅ Official CLI images"],
       ["GitHub Action", "✅ setup-noodle installs a checksum-verified CLI release", "❌", "❔ No dedicated action found", "✅ Official action"],
@@ -148,14 +149,14 @@ const parseCell = (value: string) => {
 }
 
 const bestFits = [
-  ["Noodle", "if your code is home.", "YAML in your repo, shared by the terminal, CI, and agents."],
+  ["Noodle", "if your code is home.", "YAML in your repo, shared by the terminal, the desktop app, CI, and agents."],
   ["Posting", "if you script in Python.", "A terminal client with your own editor."],
-  ["Yaak", "if you want a desktop app.", "Local and visual, with GraphQL and gRPC."],
+  ["Yaak", "if you need more protocols.", "A local desktop app with GraphQL, gRPC, and WebSocket."],
   ["Bruno", "if testing comes first.", "JavaScript test suites, run in the app and in CI."],
 ]
 
 const comparisonSources = [
-  ["Noodle", [["Documentation", "/docs/"], ["Scripting", "/docs/guides/pre-request-scripting/"], ["Tests", "/docs/guides/scripted-tests/"], ["Runner", "/docs/guides/collection-runner/"], ["CI reports", "/docs/guides/automation/#save-a-collection-report"], ["Setup action", "https://github.com/noodle-rest/setup-noodle"], ["Cancellation", "/docs/guides/automation/#interrupt-a-collection-run"], ["Body templates", "/docs/guides/using-the-request-pane/#random-and-time-body-values"], ["Response visualization", "/docs/guides/using-the-response-pane/#source-and-visual"], ["GitHub", "https://github.com/noodle-rest/noodle"]]],
+  ["Noodle", [["Documentation", "/docs/"], ["Desktop app", "/docs/guides/desktop-app/"], ["Scripting", "/docs/guides/pre-request-scripting/"], ["Tests", "/docs/guides/scripted-tests/"], ["Runner", "/docs/guides/collection-runner/"], ["CI reports", "/docs/guides/automation/#save-a-collection-report"], ["Setup action", "https://github.com/noodle-rest/setup-noodle"], ["Cancellation", "/docs/guides/automation/#interrupt-a-collection-run"], ["Body templates", "/docs/guides/using-the-request-pane/#random-and-time-body-values"], ["Response visualization", "/docs/guides/using-the-response-pane/#source-and-visual"], ["GitHub", "https://github.com/noodle-rest/noodle"]]],
   ["Posting", [["Website", "https://posting.sh/"], ["Guide", "https://posting.sh/guide/"], ["Importing", "https://posting.sh/guide/importing/"], ["Scripting", "https://posting.sh/guide/scripting/"], ["External pagers", "https://posting.sh/guide/external_tools/"], ["Version 3 beta", "https://github.com/darrenburns/posting/releases/tag/v3.0.0-beta.1"], ["Roadmap", "https://posting.sh/roadmap/"], ["GitHub", "https://github.com/darrenburns/posting"]]],
   ["Yaak", [["Documentation", "https://yaak.app/docs"], ["Scripting and templates", "https://yaak.app/docs/templating/pre-post-request-scripting"], ["Runner", "https://yaak.app/docs/advanced/running-multiple-requests"], ["Response views", "https://yaak.app/docs/request-types/http-requests"], ["CLI", "https://yaak.app/docs/getting-started/cli-usage"], ["MCP server", "https://yaak.app/docs/getting-started/mcp-server"], ["Pricing", "https://yaak.app/pricing"], ["GitHub", "https://github.com/mountain-loop/yaak"]]],
   ["Bruno", [["Documentation", "https://docs.usebruno.com/"], ["CLI data runs", "https://docs.usebruno.com/bru-cli/run/options"], ["CLI licensing", "https://www.usebruno.com/product/cli"], ["Dynamic variables", "https://docs.usebruno.com/testing/script/dynamic-variables"], ["Response views", "https://docs.usebruno.com/send-requests/res-data-cookies/res-data"], ["MCP server", "https://docs.usebruno.com/ai/mcp/overview"], ["Git features", "https://docs.usebruno.com/git-integration/using-gui/intro"], ["Pricing", "https://www.usebruno.com/pricing"], ["GitHub", "https://github.com/usebruno/bruno"]]],
@@ -182,7 +183,7 @@ const comparisonStructuredData = {
     <header class="comparison-hero">
       <h1>The repository<br />is the <em>workspace.</em></h1>
       <div class="hero-summary">
-        <p>Noodle is not trying to win every feature column. It is built for API work that belongs beside your code, from terminal exploration to CI and coding agents.</p>
+        <p>Noodle is not trying to win every feature column. It is built for API work that belongs beside your code, from the terminal or the desktop app to CI and coding agents.</p>
       </div>
     </header>
 
@@ -255,7 +256,7 @@ const comparisonStructuredData = {
 
     <section class="comparison-conclusion" aria-labelledby="conclusion-title">
       <h2 id="conclusion-title">Choose Noodle when your API client should live with your code.</h2>
-      <p>Plain YAML is the source of truth. The same collection works from the TUI, CLI, CI, and coding-agent workflow.</p>
+      <p>Plain YAML is the source of truth. The same collection works in the TUI, the desktop app, the CLI, CI, and your coding agent.</p>
       <InstallPill id="compare-install" command="curl -LsSf https://noodlerest.dev/install.sh | sh" />
       <a href="/docs/getting-started/quick-start/">Follow the quick start <span aria-hidden="true">→</span></a>
     </section>

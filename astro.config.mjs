@@ -43,7 +43,7 @@ export default defineConfig({
       title: "Noodle REST",
       plugins: [starlightLlmsTxt()],
       description:
-        "Terminal REST client for inspecting, sending, and iterating on HTTP requests from YAML files on disk.",
+        "REST client for the terminal and desktop, for inspecting, sending, and iterating on HTTP requests from YAML files on disk.",
       logo: {
         src: "./src/assets/noodle/icon.svg",
         alt: "Noodle",
@@ -127,7 +127,7 @@ export default defineConfig({
           tag: "meta",
           attrs: {
             property: "og:image:alt",
-            content: "Noodle REST terminal API client",
+            content: "Noodle REST, an API client for the terminal and desktop",
           },
         },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
@@ -143,7 +143,7 @@ export default defineConfig({
           tag: "meta",
           attrs: {
             name: "twitter:image:alt",
-            content: "Noodle REST terminal API client",
+            content: "Noodle REST, an API client for the terminal and desktop",
           },
         },
       ],
