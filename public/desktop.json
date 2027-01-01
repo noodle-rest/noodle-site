@@ -1,0 +1,41 @@
+{
+  "version": "1.2.0",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSDByZVNyNHlSMVBhaEpNV2d1ZVAvSTdEdWxKSXVkRFY3d0FULytvNlpKZlh1RDEzaURBY3NuT2hRcWlmMGErUkZSTC9HZEc1dmFkQ0owYVIzdlI0UlFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE3MDM1CWZpbGU6Tm9vZGxlLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjIuMAppdjllQzVGeGVyVS9IbVgrbjVueFIvRTR4K2RxMEFhNkZHcVgxYTN3YjdHQ21VZjFpUnQxbUVXc0s4WTRrcC9QcG5sYzJsS3plaVJ5Ni8wNFFCaHRBUT09Cg==",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-macos-arm64.app.tar.gz"
+    },
+    "darwin-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSDFwQ2M4N1p3Q29YbjlQZTBlTVdsdW1scDhYN0F2WUI5S25OaDhkQmdscUFDTytDYjROc1lxbmVZd1RHWUkvaUlzTTZwTll3NVV6SXEzbDN3em1ZVncwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE3MTA2CWZpbGU6Tm9vZGxlLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjIuMAo0djU4b3g3NHFtMVpJaTZYR0o0S3ZSbEZNM1NCcHJaa2FIeUMzVHFKQWVhRENMZm02WWNiWVFMMkpXeVNnU2NKeGdHMmhmNmh5U2s1UFVmSXJTME5BZz09Cg==",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-macos-x86_64.app.tar.gz"
+    },
+    "linux-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSDBnVVl4UTVoYzBJQXlKNi92c3JFb2tVbUJVWFlaYk1OZXAxNk9hVzRxZ2x0Ni93d3JKVzZhQVVVY2Fna05Ma1JLYTEvVXZmQ3dGOHh3NHBQQjdMZWdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE2Nzg1CWZpbGU6Tm9vZGxlXzEuMi4wX2FhcmNoNjQuQXBwSW1hZ2UJdmVyc2lvbjoxLjIuMApnVzZ6UUNZTzg3SzBYdlJKaGg2Yk1pRTJjZHRkOVllVHNROW5rSVNmY2syam13NmZPOFJCWVZYM0xHTTJBQjNtcXE0MG54MGtrMk1xa0Q5S1RNT0pCQT09Cg==",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-linux-arm64.AppImage"
+    },
+    "linux-aarch64-deb": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSDVYOXFqM1Q2Y0x3enN6NFFMLy9CdDNNRmlROWo5bFFvbWhHVjZzVFRFc0ZkcmFaQ2xBTFlvby9MQ214M1dUbUtGczlZQ3g2Z0tVSURYenl4azdVNFFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE2Nzg1CWZpbGU6Tm9vZGxlXzEuMi4wX2FybTY0LmRlYgl2ZXJzaW9uOjEuMi4wCkhxRExZNWpNZktiQlZwdTd2T3hRQjZzZXFMbTVXZHRTWmFKWVMvR2RkWGpxbVN3VExlOTRxamxFVVgrVkJDNUhTSWFYQ2J5MHNRREZaS2pJU09lSkRRPT0K",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-linux-arm64.deb"
+    },
+    "linux-aarch64-rpm": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSDZid0dwQThoMnNQWjByejBWUG5ySFNORnFoamo1MUt3NTFuYzByc0NzZW1VdmZwcm5iWER4ckUxc2RhT0hjdks0U0kwenhmZ0Yzcm10TzlWMm81dkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE2Nzg1CWZpbGU6Tm9vZGxlLTEuMi4wLTEuYWFyY2g2NC5ycG0JdmVyc2lvbjoxLjIuMAo5c2UzR1M5djE3QXNoUmNaZndQNTRNYS9lRk1keE1BMkxpS0JkMHhMaEp1U3FsMGlyUGcrWjdnTUZrazVvVGZZZktHNzM5SEZ5NTRKWmY5NVRDN2FEZz09Cg==",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-linux-arm64.rpm"
+    },
+    "linux-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSDI4MHVseEJ4VDNGS2dZb1lNbUhMN0h4V3Y1cmVKMENDMGxRempJUFoxdk41b3hhd2JEYmVpM21UZEZsUENWUm1SeVd6UmJkdWJvMXVUdmFWSGtSVlFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE2ODEyCWZpbGU6Tm9vZGxlXzEuMi4wX2FtZDY0LkFwcEltYWdlCXZlcnNpb246MS4yLjAKMDYrbDR5UXI2VnljcWlWZC9hSFA2WVB1cmhCVkZwQWw3aEQvMU5SUWFUZWY4MXZaV0lsbXZiSFpWQ0RXK1VONHVEZWpMajhpTWNKSkpjY1FoL3JLRGc9PQo=",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-linux-x86_64.AppImage"
+    },
+    "linux-x86_64-deb": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSHpVK0xTL1ZQb2JKbkFvYUJUL2JDdTRwYjNqNEc5VnhFdmZKUUpwa3B6dXp4WGxDcDRvdlRtTFBPSnVRa1FySXlWS3pCZlFadnZHTnVRaHZpWnlFbUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE2ODEyCWZpbGU6Tm9vZGxlXzEuMi4wX2FtZDY0LmRlYgl2ZXJzaW9uOjEuMi4wClBzd21DNGVLbzgrcVF6SXhqZmdPdzNkNFRKaiszSC9HNTBTK1FQVGk4MkYvMWlIVnRFcjNSMkpnc0xOcHhTYm1mL1FJbUhIMTdBT2hKWHVmN3NwZUJBPT0K",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-linux-x86_64.deb"
+    },
+    "linux-x86_64-rpm": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSDNNazl3ZXVqNHZGVXZLaHgyUGhaNStTcDZzbmpnMnVlVDMzYVBUV2ozQVJOQ01kSThVdFY0Q0ZjNURZMjhTaktMYVlsM2JuSzJ3ZXV5N2VrMWZPYWd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE2ODEyCWZpbGU6Tm9vZGxlLTEuMi4wLTEueDg2XzY0LnJwbQl2ZXJzaW9uOjEuMi4wCmtEOHVSbWlTY2ZueU9Ib0xOSGRocDhjL0xmZWpmU2IzOC9TRGxCNkN3TUpleVM1d2hmN0ZLMkRyWnVvRzN5a2N4WWlaMDFnaldZWitCSVhWVFowdkR3PT0K",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-linux-x86_64.rpm"
+    },
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNUZra2Q5SmJvSDYrdlpCOEFRTEluUys1TDZLVGJ4UHpvYXF6MnpjTy8zOGJPVTV1NDFiOFQvcHdmcjYwQnp3bVBGRk1Lck0rMXlSaUVYSlNOcnZVckZ1ZVA0WlFQQXdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODE2ODc5CWZpbGU6Tm9vZGxlXzEuMi4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjIuMApFN3UrQzNWbmZKZEtuQUlXQU41U05ZTEJsV2JibWRwV3A0Nnlaa3NmblhOUUxqRmFOZ0Q1UHJUdUpjTVVZbkpObUpIMnpXc2lVVDRacnM2dkhrdzlEUT09Cg==",
+      "url": "https://github.com/noodle-rest/noodle/releases/download/v1.2.0/Noodle-Desktop-beta-windows-x86_64-setup.exe"
+    }
+  }
+}
