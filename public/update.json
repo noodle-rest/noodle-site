@@ -1,20 +1,20 @@
 {
-  "version": "v1.1.3",
+  "version": "v1.2.0",
   "assets": {
     "macos-arm64": {
-      "sha256": "82a2081ef98d1bdde0693601471402e8502a671cdf6bad0ed725b7bec589828e"
+      "sha256": "a5b46db0a7414225b84dcc081b2834c8497a9a965d63cc0c61fe28bf58ecb02f"
     },
     "macos-x86_64": {
-      "sha256": "18af5af2c607a9473bcec6feaf685ff899248761976bce0c2df7e6d686f503f3"
+      "sha256": "634555f59e8f8e32d8a35b6fedaed0c9390029ff782ecba9df01ee554c742e3f"
     },
     "linux-arm64": {
-      "sha256": "b09107d5882ef8397774c2e3c28311eb8586429b2af9b55520bac3ccff40edb6"
+      "sha256": "cc52a5c0057a6e26ac04781669ac52672173d13d478be249750e736ea3e03746"
     },
     "linux-x86_64": {
-      "sha256": "4f6334c2a05973991cd3ce8152c8889e819d9a3a4ac559a97ad162708d9f0bc2"
+      "sha256": "42d8b509a579b43b54b15340fc061443c939b21d786991e336cea5065d974812"
     },
     "windows-x86_64": {
-      "sha256": "e086ccc0a31fa8a5aba9d125960dcfa73b51d94c9cb34ca20e1026ca411613bf"
+      "sha256": "70e2df86d23f33400b0175bdea66450a2f66933f1a237c16440c93fdb3c6a035"
     }
   }
 }
